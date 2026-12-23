@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "selected_method",
+    "rationale",
+    "allocation",
+    "weights",
+    "expected_return",
+    "ex_ante_vol",
+    "tracking_error",
+    "ips_check",
+    "deviations_for_committee",
+    "what_would_invalidate"
+  ],
+  "properties": {
+    "weights": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "number",
+        "minimum": -1e-09,
+        "maximum": 1.0000001
+      }
+    },
+    "ips_check": {
+      "type": "object",
+      "required": [
+        "hard_ok"
+      ],
+      "properties": {
+        "hard_ok": {
+          "const": true
+        }
+      }
+    }
+  },
+  "additionalProperties": true
+}

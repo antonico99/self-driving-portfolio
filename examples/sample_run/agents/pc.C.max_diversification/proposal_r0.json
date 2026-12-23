@@ -1,0 +1,72 @@
+{
+  "agent": "pc.C.max_diversification",
+  "method_id": "max_diversification",
+  "method": "Maximum Diversification",
+  "category": "C",
+  "category_name": "Risk-Structured",
+  "reference": "Choueifaty & Coignard (2008)",
+  "weights": {
+    "us_large_cap": 0.17274987429141447,
+    "us_small_cap": 0.011436742041068293,
+    "us_value": 2.188281036005514e-16,
+    "us_growth": 0.05647439326999269,
+    "intl_developed": 3.9331630416598797e-16,
+    "emerging_markets": 2.0738729549265337e-16,
+    "short_treasuries": 0.2918798435768344,
+    "intermediate_treasuries": 0.2921298902585703,
+    "long_treasuries": 0.07530254971488336,
+    "ig_corporates": 0.0,
+    "hy_corporates": 0.039531906001815977,
+    "intl_sovereigns": 0.0,
+    "intl_corporates": 0.0,
+    "usd_em_debt": 0.0,
+    "reits": 0.0,
+    "gold": 2.6895096056390616e-16,
+    "commodities": 0.0604948008454195,
+    "cash": 0.0
+  },
+  "raw_weights": {
+    "us_large_cap": 0.014484918899693324,
+    "us_small_cap": 0.01567321936440293,
+    "us_value": 2.9988792774304494e-16,
+    "us_growth": 0.07739402978695464,
+    "intl_developed": 5.390112579835658e-16,
+    "emerging_markets": 2.84209136131131e-16,
+    "short_treasuries": 0.4000000000000019,
+    "intermediate_treasuries": 0.2521718959150606,
+    "long_treasuries": 0.10319664255275797,
+    "ig_corporates": 0.0,
+    "hy_corporates": 0.05417558885515819,
+    "intl_sovereigns": 0.0,
+    "intl_corporates": 0.0,
+    "usd_em_debt": 0.0,
+    "reits": 0.0,
+    "gold": 3.6857764108415915e-16,
+    "commodities": 0.08290370462596901,
+    "cash": 0.0
+  },
+  "params": {},
+  "ips_repairs": [
+    "blended 27.0% toward 60/40 benchmark to meet TE limit (8.18% -> <= 6%)"
+  ],
+  "stats": {
+    "expected_return": 0.04969411807224936,
+    "ex_ante_vol": 0.048632462971454106,
+    "ex_ante_sharpe": 0.261021492571751,
+    "tracking_error": 0.05969999999999999,
+    "backtest": {
+      "ann_return": 0.053849387776966795,
+      "ann_vol": 0.04434929899509049,
+      "sharpe": 0.38681164205264673,
+      "max_drawdown": -0.09820505016460523,
+      "var95_monthly": 0.015179368389212964,
+      "cvar95_monthly": 0.022325892913102365
+    },
+    "enb": 3.384841811623378,
+    "effective_n": 4.660065518248723,
+    "max_weight": 0.2921298902585703
+  },
+  "rationale": "Maximum Diversification (Choueifaty & Coignard (2008)) in a late_cycle regime. Largest positions: intermediate_treasuries 29%, short_treasuries 29%, us_large_cap 17%. Ex-ante vol 4.9%, TE 6.0%. IPS repair: blended 27.0% toward 60/40 benchmark to meet TE limit (8.18% -> <= 6%)",
+  "revision": 0,
+  "revision_note": ""
+}

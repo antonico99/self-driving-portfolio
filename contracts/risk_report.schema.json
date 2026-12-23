@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "agent",
+    "metrics",
+    "ips",
+    "flags",
+    "commentary"
+  ],
+  "properties": {
+    "ips": {
+      "type": "object",
+      "required": [
+        "hard_ok",
+        "hard",
+        "soft",
+        "tracking_error"
+      ]
+    }
+  },
+  "additionalProperties": true
+}

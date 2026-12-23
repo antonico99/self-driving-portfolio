@@ -1,0 +1,66 @@
+{
+  "agent": "pc.E.adversarial_diversifier",
+  "method": "Adversarial Diversifier",
+  "revision": 0,
+  "metrics": {
+    "ex_ante_vol": 0.16334782628338465,
+    "backtest_vol": 0.1492359264529287,
+    "var95_monthly": 0.06256994988490239,
+    "cvar95_monthly": 0.08942884257438957,
+    "max_drawdown": -0.516084387782063,
+    "tracking_error": 0.10015784633269205,
+    "max_weight": 0.4000000000025814,
+    "hhi": 0.34192324657258544,
+    "enb": 1.4426887230513048,
+    "effective_n_assets": 2.924632969603353,
+    "top_risk_contributor": "emerging_markets",
+    "top_risk_share": 0.5814423069672094,
+    "equity_weight": 0.8689899486521733,
+    "equity_risk_share": 1.0249911342848568,
+    "portfolio_duration": 2.161665847237912
+  },
+  "ips": {
+    "hard_ok": false,
+    "hard": {
+      "universe": true,
+      "long_only": true,
+      "max_weight_per_asset": true,
+      "tracking_error_limit": false,
+      "fully_invested": true
+    },
+    "soft": {
+      "real_return_target": {
+        "ok": true,
+        "value": 0.06050510666846013,
+        "target": [
+          0.03,
+          0.04
+        ]
+      },
+      "volatility_band": {
+        "ok": false,
+        "value": 0.16334782628338465,
+        "target": [
+          0.08,
+          0.12
+        ]
+      },
+      "max_drawdown_limit": {
+        "ok": false,
+        "value": -0.516084387782063,
+        "target": -0.25
+      }
+    },
+    "compliance_score": 0.0,
+    "tracking_error": 0.10015784633269205,
+    "ex_ante_vol": 0.16334782628338465,
+    "expected_return": 0.08550510666846013
+  },
+  "flags": [
+    "HARD IPS BREACH: tracking_error_limit",
+    "soft target missed: volatility_band = 16.33% vs [0.08, 0.12]",
+    "soft target missed: max_drawdown_limit = -51.61% vs -0.25",
+    "risk concentration: emerging_markets contributes 58% of risk"
+  ],
+  "commentary": "Adversarial Diversifier: vol 16.3%, max DD -51.6%, TE 10.0%, eff. N 2.9, equity risk share 102%. Flags: HARD IPS BREACH: tracking_error_limit; soft target missed: volatility_band = 16.33% vs [0.08, 0.12]; soft target missed: max_drawdown_limit = -51.61% vs -0.25; risk concentration: emerging_markets contributes 58% of risk"
+}

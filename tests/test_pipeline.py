@@ -1,0 +1,102 @@
+"""End-to-end and governance tests.  Run:  python -m pytest -q"""
+import json
+import sys
+from collections import Counter
+from pathlib import Path
+
+import numpy as np
+import pytest
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+
+from sdp import workflow  # noqa: E402
+from sdp.agents import meta  # noqa: E402
+from sdp.agents.review import assign_reviewers  # noqa: E402
+from sdp.llm import LLMClient  # noqa: E402
+
+
+@pytest.fixture(scope="module")
+def offline_run(tmp_path_factory):
+    ctx = workflow.make_context("t-offline", "synthetic", runs_dir=tmp_path_factory.mktemp("runs"))
+    return ctx, workflow.run_pipeline(ctx)
+
+
+def test_agent_count_and_outputs(offline_run):
+    ctx, s = offline_run
+    man = json.loads((ctx.run_dir / "manifest.json").read_text())
+    assert man["n_agents"] == 44
+    assert len(list((ctx.run_dir / "agents").glob("ac.*/cma.json"))) == 18
+    assert len(list((ctx.run_dir / "agents").glob("pc.*/proposal_r0.json"))) == 21
+    assert (ctx.run_dir / "BOARD_MEMO.md").exists()
+
+
+def test_cma_within_method_range(offline_run):
+    for c in offline_run[1]["cmas"].values():
+        est = [m["estimate"] for m in c["method_estimates"].values()]
+        assert min(est) - 1e-12 <= c["expected_return"] <= max(est) + 1e-12
+
+
+def test_review_protocol(offline_run):
+    r = offline_run[1]["review"]
+    assert r["n_reviews"] == 42
+    kinds = Counter((x["target"], x["kind"]) for x in r["reviews"])
+    assert all(v == 1 for v in kinds.values())              # each target: 1 intra + 1 inter
+    for v in r["votes"]:
+        assert v["voter"] not in v["top5"] and v["voter"] != v["bottom"]
+        assert len(set(v["top5"])) == 5
+    cats = {x["agent"]: x["category"] for x in r["ranking"]}
+    assert len({cats[i] for i in r["top5"]}) >= 3              # diversity constraint
+    total = sum(x["vote"] for x in r["ranking"])
+    assert total == 21 * (15 - 2)                              # Borda points conserved
+
+
+def test_final_allocation_respects_hard_ips(offline_run):
+    ctx, s = offline_run
+    c = s["cio"]
+    w = np.array(list(c["weights"].values()))
+    assert abs(w.sum() - 1) < 1e-6 and (w >= -1e-9).all()
+    assert w.max() <= ctx.ips["max_weight_per_asset"] + 1e-6
+    assert c["tracking_error"] <= ctx.ips["tracking_error_limit"] + 1e-6
+    for k, v in c["ips_check"]["soft"].items():
+        if not v["ok"]:
+            assert any(d["target"] == k for d in c["deviations_for_committee"])
+
+
+def test_reviewer_assignment_is_seeded():
+    ids = [f"a{i}" for i in range(21)]
+    cats = {a: "ABCDE"[i % 5] for i, a in enumerate(ids)}
+    assert assign_reviewers(ids, cats, 1) == assign_reviewers(ids, cats, 1)
+
+
+def test_bad_llm_output_falls_back(tmp_path, monkeypatch):
+    """A provider that returns garbage / invalid choices must never break governance."""
+    calls = {"n": 0}
+
+    def fake(self, system, prompt):
+        calls["n"] += 1
+        if "cma-judge" in prompt:          # out-of-range weights -> clamped by code
+            return '{"choice":"single","weights":{"survey": 5, "made_up_method": 3},"rationale":"x"}'
+        if "Select one candidate" in prompt:
+            return '{"selected":"does_not_exist"}'   # invalid -> rule-based CIO
+        return "I refuse to output JSON."
+    monkeypatch.setattr(LLMClient, "_complete", fake)
+    ctx = workflow.make_context("t-llm", "synthetic", provider="anthropic", runs_dir=tmp_path)
+    s = workflow.run_pipeline(ctx)
+    assert calls["n"] > 60
+    assert s["cio"]["ips_check"]["hard_ok"]
+    log = [json.loads(l) for l in (ctx.run_dir / "llm_calls.jsonl").read_text().splitlines()]
+    assert any(r["source"] == "fallback" for r in log)
+    assert any(r["source"] == "anthropic" for r in log)    # the judge weights were accepted (then clamped)
+
+
+def test_meta_agent_cannot_touch_ips():
+    with pytest.raises(AssertionError):
+        meta.MetaAgent._propose(object.__new__(meta.MetaAgent), "config/ips.yaml", "text_append",
+                                {"append": "x"}, {}, "", True)
+
+
+def test_param_edit_preserves_comments():
+    txt = "cma:\n  # note\n  method_confidence_multiplier:\n    survey: 1.0\n"
+    out = meta._apply(txt, "param", {"path": ["cma", "method_confidence_multiplier", "survey"], "old": 1.0, "new": 0.9})
+    assert "# note" in out and "survey: 0.9" in out

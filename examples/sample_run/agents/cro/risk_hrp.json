@@ -1,0 +1,64 @@
+{
+  "agent": "pc.C.hrp",
+  "method": "Hierarchical Risk Parity",
+  "revision": 0,
+  "metrics": {
+    "ex_ante_vol": 0.05197104742778038,
+    "backtest_vol": 0.04750869174978307,
+    "var95_monthly": 0.01737679629799583,
+    "cvar95_monthly": 0.02543263900362129,
+    "max_drawdown": -0.11670232312260187,
+    "tracking_error": 0.059699999999999996,
+    "max_weight": 0.34802216366303274,
+    "hhi": 0.15872867482352615,
+    "enb": 2.0868604135812348,
+    "effective_n_assets": 6.300058896804851,
+    "top_risk_contributor": "us_large_cap",
+    "top_risk_share": 0.27156263162029226,
+    "equity_weight": 0.211426746151276,
+    "equity_risk_share": 0.60108305041901,
+    "portfolio_duration": 3.3524450607943694
+  },
+  "ips": {
+    "hard_ok": true,
+    "hard": {
+      "universe": true,
+      "long_only": true,
+      "max_weight_per_asset": true,
+      "tracking_error_limit": true,
+      "fully_invested": true
+    },
+    "soft": {
+      "real_return_target": {
+        "ok": false,
+        "value": 0.0253213804520157,
+        "target": [
+          0.03,
+          0.04
+        ]
+      },
+      "volatility_band": {
+        "ok": false,
+        "value": 0.05197104742778038,
+        "target": [
+          0.08,
+          0.12
+        ]
+      },
+      "max_drawdown_limit": {
+        "ok": true,
+        "value": -0.11670232312260187,
+        "target": -0.25
+      }
+    },
+    "compliance_score": 0.7000000000000001,
+    "tracking_error": 0.059699999999999996,
+    "ex_ante_vol": 0.05197104742778038,
+    "expected_return": 0.0503213804520157
+  },
+  "flags": [
+    "soft target missed: real_return_target = 2.53% vs [0.03, 0.04]",
+    "soft target missed: volatility_band = 5.20% vs [0.08, 0.12]"
+  ],
+  "commentary": "Hierarchical Risk Parity: vol 5.2%, max DD -11.7%, TE 6.0%, eff. N 6.3, equity risk share 60%. Flags: soft target missed: real_return_target = 2.53% vs [0.03, 0.04]; soft target missed: volatility_band = 5.20% vs [0.08, 0.12]"
+}

@@ -1,0 +1,84 @@
+{
+  "asset": "intermediate_treasuries",
+  "name": "Intermediate Treasuries",
+  "category": "fixed_income",
+  "expected_return": 0.046319419062098244,
+  "volatility": 0.059305775710912126,
+  "confidence": 0.7771493166817279,
+  "horizon_years": 3,
+  "method_estimates": {
+    "yield_based": {
+      "estimate": 0.04708333333333334,
+      "confidence": 0.75,
+      "components": {
+        "yield": 0.041,
+        "default_loss": 0.0,
+        "duration": 7.3,
+        "exp_yield_change": -0.0025,
+        "price_effect_pa": 0.006083333333333333
+      },
+      "rationale": "Starting yield less expected losses plus duration effect."
+    },
+    "historical": {
+      "estimate": 0.041315071495380495,
+      "confidence": 0.35,
+      "components": {},
+      "rationale": "Realized annualized return over full history."
+    },
+    "regime_adjusted": {
+      "estimate": 0.061,
+      "confidence": 0.45,
+      "components": {
+        "excess": 0.019999999999999997,
+        "regime_mult": 0.8
+      },
+      "rationale": "Historical excess return conditioned on regime (duration benefits late-cycle)."
+    },
+    "bl_equilibrium": {
+      "estimate": 0.03425791800180735,
+      "confidence": 0.45,
+      "components": {
+        "implied_premium": -0.002742081998192647
+      },
+      "rationale": "Market-implied return from cap weights."
+    }
+  },
+  "auto_blend": 0.046319419062098244,
+  "judge": {
+    "choice": "auto_blend",
+    "weights": {
+      "yield_based": 0.375,
+      "historical": 0.175,
+      "regime_adjusted": 0.225,
+      "bl_equilibrium": 0.225
+    },
+    "dispersion": "tight",
+    "rationale": "Method dispersion 2.7% (tight). Methods broadly agree: accept auto-blend.",
+    "delta_vs_auto_blend": 0.0,
+    "clamped_to_method_range": false,
+    "source": "offline"
+  },
+  "signals": {
+    "momentum_12_1": -0.042525562532755856,
+    "trend_vs_10m_ma": -0.00922983102739705,
+    "five_year_return_z": -2.0591497853776186,
+    "momentum_signal": -1,
+    "trend_signal": -1,
+    "mean_reversion_signal": 1
+  },
+  "historical_stats": {
+    "ann_return": 0.041315071495380495,
+    "ann_mean_arith": 0.041999999999999996,
+    "ann_vol": 0.053914341555374654,
+    "max_drawdown": -0.14311089846335157,
+    "vol_3y": 0.052032947621483916,
+    "months": 362,
+    "start": "1996-01-31",
+    "end": "2026-02-28"
+  },
+  "scenarios": {
+    "bear": 0.03425791800180735,
+    "base": 0.046319419062098244,
+    "bull": 0.061
+  }
+}

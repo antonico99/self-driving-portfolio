@@ -1,0 +1,72 @@
+{
+  "agent": "pc.B.resampled_frontier",
+  "method_id": "resampled_frontier",
+  "method": "Resampled Efficient Frontier",
+  "category": "B",
+  "category_name": "Return-Optimized",
+  "reference": "Michaud (1998)",
+  "weights": {
+    "us_large_cap": 0.08227534218949746,
+    "us_small_cap": 0.02484745347133881,
+    "us_value": 0.04320541270458223,
+    "us_growth": 0.022153828354286333,
+    "intl_developed": 0.03853001497161931,
+    "emerging_markets": 0.01750777033294888,
+    "short_treasuries": 0.14741717101758195,
+    "intermediate_treasuries": 0.19255399145564422,
+    "long_treasuries": 0.07101003057704824,
+    "ig_corporates": 0.036828571510332975,
+    "hy_corporates": 0.07697011757508448,
+    "intl_sovereigns": 0.023572062953405613,
+    "intl_corporates": 0.03352179744014524,
+    "usd_em_debt": 0.04640494732482313,
+    "reits": 0.009392180081652417,
+    "gold": 0.04216994959980021,
+    "commodities": 0.03148184234919184,
+    "cash": 0.06015751609101654
+  },
+  "raw_weights": {
+    "us_large_cap": 0.015525889121008092,
+    "us_small_cap": 0.028050997873436172,
+    "us_value": 0.048775820882213994,
+    "us_growth": 0.02501008776498464,
+    "intl_developed": 0.043497631227242296,
+    "emerging_markets": 0.019765020546055025,
+    "short_treasuries": 0.16642344276817184,
+    "intermediate_treasuries": 0.1658082929406526,
+    "long_treasuries": 0.08016524586743061,
+    "ig_corporates": 0.0415768232470858,
+    "hy_corporates": 0.08689375782139225,
+    "intl_sovereigns": 0.02661117319491884,
+    "intl_corporates": 0.03784371182310163,
+    "usd_em_debt": 0.05238786663699882,
+    "reits": 0.010603099581261273,
+    "gold": 0.04760685709347943,
+    "commodities": 0.03554074842348224,
+    "cash": 0.06791353318708454
+  },
+  "params": {},
+  "ips_repairs": [
+    "blended 11.4% toward 60/40 benchmark to meet TE limit (6.74% -> <= 6%)"
+  ],
+  "stats": {
+    "expected_return": 0.05350031648019966,
+    "ex_ante_vol": 0.057504747746938936,
+    "ex_ante_sharpe": 0.2869383333844464,
+    "tracking_error": 0.059699999999999975,
+    "backtest": {
+      "ann_return": 0.05521940368176659,
+      "ann_vol": 0.052614965811064826,
+      "sharpe": 0.35845087169563916,
+      "max_drawdown": -0.1294325647070409,
+      "var95_monthly": 0.01922459218878795,
+      "cvar95_monthly": 0.02828823011399432
+    },
+    "enb": 2.299941427919438,
+    "effective_n": 10.755398551517814,
+    "max_weight": 0.19255399145564422
+  },
+  "rationale": "Resampled Efficient Frontier (Michaud (1998)) in a late_cycle regime. Largest positions: intermediate_treasuries 19%, short_treasuries 15%, us_large_cap 8%. Ex-ante vol 5.8%, TE 6.0%. IPS repair: blended 11.4% toward 60/40 benchmark to meet TE limit (6.74% -> <= 6%)",
+  "revision": 0,
+  "revision_note": ""
+}

@@ -1,0 +1,29 @@
+{
+  "as_of": "2026-03-31",
+  "regime": "late_cycle",
+  "confidence": 0.7199528155266032,
+  "confidence_label": "high",
+  "stagflation_risk": true,
+  "scores": {
+    "growth": -0.69,
+    "inflation": 0.6549999999999999,
+    "monetary_policy": -0.38500000000000056,
+    "financial_conditions": -0.04000000000000006,
+    "growth_momentum": -0.8250000000000001,
+    "sahm_gap": 0.7999999999999993
+  },
+  "regime_probabilities": {
+    "expansion": 0.017069797535048403,
+    "late_cycle": 0.7199528155266032,
+    "recession": 0.19401503884372265,
+    "recovery": 0.0689623480946257
+  },
+  "recession_probability": 0.3179952884012545,
+  "narrative": "Scores: growth -0.69, inflation +0.65, policy -0.39, financial conditions -0.04. Classified as late-cycle with stagflationary risk. Context: Oil supply shock from Middle East conflict pushing Brent crude higher; Most recent GDP revision shows deceleration; Major forecasters place 12-month recession probability around 25\u201335%",
+  "key_risks": [
+    "Oil supply shock from Middle East conflict pushing Brent crude higher",
+    "Most recent GDP revision shows deceleration",
+    "Major forecasters place 12-month recession probability around 25\u201335%"
+  ],
+  "source": "offline"
+}

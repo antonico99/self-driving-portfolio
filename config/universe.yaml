@@ -1,0 +1,155 @@
+# Asset-class universe: one AC agent per entry.
+# 'snapshot' holds point-in-time valuation inputs (edit these, or let the data layer fill them).
+# Values are illustrative, roughly in line with the March 2026 run described in the paper.
+risk_free_rate: 0.037
+
+assets:
+  us_large_cap:
+    name: US Large Cap
+    category: equity
+    ticker: SPY
+    market_cap_weight: 0.30
+    macro_sensitivity: {growth: 1, rates: -1, inflation: -1, dollar: 1}
+    snapshot: {cape: 25.0, dividend_yield: 0.013, buyback_yield: 0.015, earnings_growth: 0.055, survey_return: 0.065}
+    considerations:
+      - "S&P 500 is the benchmark — most investors compare everything against it"
+      - "Concentration risk: top 10 stocks may exceed 30% of index weight"
+      - "Buyback yield is a significant CMA component (~1–3% p.a.)"
+  us_small_cap:
+    name: US Small Cap
+    category: equity
+    ticker: IWM
+    market_cap_weight: 0.03
+    macro_sensitivity: {growth: 1, rates: -1, inflation: -1, dollar: 0}
+    snapshot: {cape: 20.0, dividend_yield: 0.015, buyback_yield: 0.005, earnings_growth: 0.06, survey_return: 0.075}
+    considerations:
+      - "Compare against large cap and against corporate debt (refinancing risk)"
+      - "Higher floating-rate debt share makes small caps rate-sensitive"
+  us_value:
+    name: US Value
+    category: equity
+    ticker: IVE
+    market_cap_weight: 0.05
+    macro_sensitivity: {growth: 1, rates: 0, inflation: 0, dollar: 0}
+    snapshot: {cape: 19.0, dividend_yield: 0.022, buyback_yield: 0.012, earnings_growth: 0.045, survey_return: 0.07}
+    considerations: ["Financials and energy heavy; benefits from steeper curves"]
+  us_growth:
+    name: US Growth
+    category: equity
+    ticker: IVW
+    market_cap_weight: 0.05
+    macro_sensitivity: {growth: 1, rates: -1, inflation: -1, dollar: 1}
+    snapshot: {cape: 31.0, dividend_yield: 0.006, buyback_yield: 0.012, earnings_growth: 0.08, survey_return: 0.06}
+    considerations: ["Long-duration equity; most exposed to valuation compression"]
+  intl_developed:
+    name: International Developed
+    category: equity
+    ticker: EFA
+    market_cap_weight: 0.12
+    macro_sensitivity: {growth: 1, rates: 0, inflation: 0, dollar: -1}
+    snapshot: {cape: 17.0, dividend_yield: 0.03, buyback_yield: 0.008, earnings_growth: 0.04, survey_return: 0.07}
+    considerations: ["Currency translation: weaker USD is a tailwind for USD investors"]
+  emerging_markets:
+    name: Emerging Markets
+    category: equity
+    ticker: EEM
+    market_cap_weight: 0.04
+    macro_sensitivity: {growth: 1, rates: -1, inflation: 0, dollar: -1}
+    snapshot: {cape: 13.0, dividend_yield: 0.028, buyback_yield: 0.002, earnings_growth: 0.05, survey_return: 0.08}
+    considerations: ["China weight and geopolitics; commodity linkage"]
+  short_treasuries:
+    name: Short-Term Treasuries
+    category: fixed_income
+    ticker: SHY
+    market_cap_weight: 0.05
+    macro_sensitivity: {growth: 0, rates: -1, inflation: 0, dollar: 0}
+    snapshot: {yield: 0.038, duration: 1.9, expected_default_loss: 0.0}
+    considerations: ["Near-cash; tracks expected policy-rate path"]
+  intermediate_treasuries:
+    name: Intermediate Treasuries
+    category: fixed_income
+    ticker: IEF
+    market_cap_weight: 0.08
+    macro_sensitivity: {growth: -1, rates: -1, inflation: -1, dollar: 0}
+    snapshot: {yield: 0.041, duration: 7.3, expected_default_loss: 0.0}
+    considerations: ["Primary recession hedge in a non-inflationary shock"]
+  long_treasuries:
+    name: Long-Term Treasuries
+    category: fixed_income
+    ticker: TLT
+    market_cap_weight: 0.04
+    macro_sensitivity: {growth: -1, rates: -1, inflation: -1, dollar: 0}
+    snapshot: {yield: 0.047, duration: 16.5, expected_default_loss: 0.0}
+    considerations: ["Term-premium and fiscal supply risk; hedge fails in inflationary shocks"]
+  ig_corporates:
+    name: Investment-Grade Corporates
+    category: fixed_income
+    ticker: LQD
+    market_cap_weight: 0.06
+    macro_sensitivity: {growth: 1, rates: -1, inflation: -1, dollar: 0}
+    snapshot: {yield: 0.050, duration: 8.3, expected_default_loss: 0.002}
+    considerations: ["Credit-spread duration; BBB concentration"]
+  hy_corporates:
+    name: High-Yield Corporates
+    category: fixed_income
+    ticker: HYG
+    market_cap_weight: 0.02
+    macro_sensitivity: {growth: 1, rates: 0, inflation: 0, dollar: 0}
+    snapshot: {yield: 0.068, duration: 3.5, expected_default_loss: 0.020}
+    considerations: ["Spread compression vs. late-cycle default risk; energy sector concentration"]
+  intl_sovereigns:
+    name: International Sovereign Bonds
+    category: fixed_income
+    ticker: BWX
+    market_cap_weight: 0.05
+    macro_sensitivity: {growth: -1, rates: -1, inflation: -1, dollar: -1}
+    snapshot: {yield: 0.030, duration: 7.5, expected_default_loss: 0.0}
+    considerations: ["Unhedged currency exposure"]
+  intl_corporates:
+    name: International Corporates
+    category: fixed_income
+    ticker: PICB
+    market_cap_weight: 0.02
+    macro_sensitivity: {growth: 1, rates: -1, inflation: -1, dollar: -1}
+    snapshot: {yield: 0.038, duration: 6.0, expected_default_loss: 0.002}
+    considerations: ["Currency plus credit-spread duration"]
+  usd_em_debt:
+    name: USD Emerging Market Debt
+    category: fixed_income
+    ticker: EMB
+    market_cap_weight: 0.015
+    macro_sensitivity: {growth: 1, rates: -1, inflation: 0, dollar: -1}
+    snapshot: {yield: 0.065, duration: 7.0, expected_default_loss: 0.012}
+    considerations: ["Sovereign credit; commodity exporters"]
+  reits:
+    name: REITs
+    category: real_assets
+    ticker: VNQ
+    market_cap_weight: 0.02
+    macro_sensitivity: {growth: 1, rates: -1, inflation: 1, dollar: 0}
+    snapshot: {cape: 22.0, dividend_yield: 0.038, buyback_yield: 0.0, earnings_growth: 0.035, survey_return: 0.07}
+    considerations: ["Rate-sensitive equity; office vs. data-centre dispersion"]
+  gold:
+    name: Gold
+    category: real_assets
+    ticker: GLD
+    market_cap_weight: 0.01
+    macro_sensitivity: {growth: 0, rates: -1, inflation: 1, dollar: -1}
+    snapshot: {real_yield: 0.017, central_bank_demand: high}
+    considerations: ["No cash flow; geopolitical and central-bank demand"]
+  commodities:
+    name: Commodities
+    category: real_assets
+    ticker: DBC
+    market_cap_weight: 0.01
+    macro_sensitivity: {growth: 1, rates: 0, inflation: 1, dollar: -1}
+    snapshot: {roll_yield: -0.005, collateral_yield: 0.037}
+    considerations: ["Oil supply shock exposure; contango drag"]
+  cash:
+    name: Cash
+    category: cash
+    ticker: BIL
+    market_cap_weight: 0.005
+    macro_sensitivity: {growth: 0, rates: 1, inflation: 0, dollar: 0}
+    snapshot: {yield: 0.037}
+    considerations: ["Policy-rate path; reinvestment risk"]

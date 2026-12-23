@@ -1,0 +1,65 @@
+{
+  "agent": "pc.B.mean_downside",
+  "method": "Mean-Downside Risk (Sortino)",
+  "revision": 1,
+  "metrics": {
+    "ex_ante_vol": 0.04278680304678433,
+    "backtest_vol": 0.03891828376823203,
+    "var95_monthly": 0.012608291785066181,
+    "cvar95_monthly": 0.02011592735714168,
+    "max_drawdown": -0.08293734533280628,
+    "tracking_error": 0.05970000000000002,
+    "max_weight": 0.3032166639908993,
+    "hhi": 0.21554380484592442,
+    "enb": 3.183428735157754,
+    "effective_n_assets": 4.639428169669839,
+    "top_risk_contributor": "us_large_cap",
+    "top_risk_share": 0.6650437033165744,
+    "equity_weight": 0.24942717459039596,
+    "equity_risk_share": 0.890716961604677,
+    "portfolio_duration": 2.719534804803773
+  },
+  "ips": {
+    "hard_ok": true,
+    "hard": {
+      "universe": true,
+      "long_only": true,
+      "max_weight_per_asset": true,
+      "tracking_error_limit": true,
+      "fully_invested": true
+    },
+    "soft": {
+      "real_return_target": {
+        "ok": false,
+        "value": 0.023268617629770644,
+        "target": [
+          0.03,
+          0.04
+        ]
+      },
+      "volatility_band": {
+        "ok": false,
+        "value": 0.04278680304678433,
+        "target": [
+          0.08,
+          0.12
+        ]
+      },
+      "max_drawdown_limit": {
+        "ok": true,
+        "value": -0.08293734533280628,
+        "target": -0.25
+      }
+    },
+    "compliance_score": 0.7000000000000001,
+    "tracking_error": 0.05970000000000002,
+    "ex_ante_vol": 0.04278680304678433,
+    "expected_return": 0.048268617629770645
+  },
+  "flags": [
+    "soft target missed: real_return_target = 2.33% vs [0.03, 0.04]",
+    "soft target missed: volatility_band = 4.28% vs [0.08, 0.12]",
+    "risk concentration: us_large_cap contributes 67% of risk"
+  ],
+  "commentary": "Mean-Downside Risk (Sortino): vol 4.3%, max DD -8.3%, TE 6.0%, eff. N 4.6, equity risk share 89%. Flags: soft target missed: real_return_target = 2.33% vs [0.03, 0.04]; soft target missed: volatility_band = 4.28% vs [0.08, 0.12]; risk concentration: us_large_cap contributes 67% of risk"
+}

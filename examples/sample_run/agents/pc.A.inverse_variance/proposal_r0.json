@@ -1,0 +1,73 @@
+{
+  "agent": "pc.A.inverse_variance",
+  "method_id": "inverse_variance",
+  "method": "Inverse Variance",
+  "category": "A",
+  "category_name": "Heuristic",
+  "reference": "Kirby & Ostdiek (2012)",
+  "weights": {
+    "us_large_cap": 0.11197556945622494,
+    "us_small_cap": 0.01844877702513361,
+    "us_value": 0.021280291297870117,
+    "us_growth": 0.020310594075300073,
+    "intl_developed": 0.01996535013150466,
+    "emerging_markets": 0.017515337204149776,
+    "short_treasuries": 0.3393294350487652,
+    "intermediate_treasuries": 0.1328162068575665,
+    "long_treasuries": 0.0265937664729742,
+    "ig_corporates": 0.06251536503391307,
+    "hy_corporates": 0.035496302672718645,
+    "intl_sovereigns": 0.041052827311364566,
+    "intl_corporates": 0.04634682244478114,
+    "usd_em_debt": 0.03395757382867675,
+    "reits": 0.018723538435965154,
+    "gold": 0.02110297985914847,
+    "commodities": 0.018277209046130703,
+    "cash": 0.014292053797812355
+  },
+  "raw_weights": {
+    "us_large_cap": 0.008217723396441941,
+    "us_small_cap": 0.00511537868207467,
+    "us_value": 0.008599918536338838,
+    "us_growth": 0.007406582288258051,
+    "intl_developed": 0.006981715532973852,
+    "emerging_markets": 0.003966661796168985,
+    "short_treasuries": 0.6726170547073864,
+    "intermediate_treasuries": 0.07119622719806758,
+    "long_treasuries": 0.015138828189935494,
+    "ig_corporates": 0.05934494186546348,
+    "hy_corporates": 0.02609453570330735,
+    "intl_sovereigns": 0.032932548755542565,
+    "intl_corporates": 0.03944748573053526,
+    "usd_em_debt": 0.024200933388250696,
+    "reits": 0.005453507680990529,
+    "gold": 0.008381714170995702,
+    "commodities": 0.004904242377268617,
+    "cash": 0.0
+  },
+  "params": {},
+  "ips_repairs": [
+    "capped single-asset weight at IPS maximum",
+    "blended 15.2% toward 60/40 benchmark to meet TE limit (7.04% -> <= 6%)"
+  ],
+  "stats": {
+    "expected_return": 0.050317822439298915,
+    "ex_ante_vol": 0.05091371475545096,
+    "ex_ante_sharpe": 0.261576325814511,
+    "tracking_error": 0.059699999999999996,
+    "backtest": {
+      "ann_return": 0.05150057733328928,
+      "ann_vol": 0.04657909407586626,
+      "sharpe": 0.32238059261779667,
+      "max_drawdown": -0.11446837549448496,
+      "var95_monthly": 0.017281820506109376,
+      "cvar95_monthly": 0.024855863648541643
+    },
+    "enb": 2.193569557264727,
+    "effective_n": 6.272331023244767,
+    "max_weight": 0.3393294350487652
+  },
+  "rationale": "Inverse Variance (Kirby & Ostdiek (2012)) in a late_cycle regime. Largest positions: short_treasuries 34%, intermediate_treasuries 13%, us_large_cap 11%. Ex-ante vol 5.1%, TE 6.0%. IPS repair: capped single-asset weight at IPS maximum; blended 15.2% toward 60/40 benchmark to meet TE limit (7.04% -> <= 6%)",
+  "revision": 0,
+  "revision_note": ""
+}

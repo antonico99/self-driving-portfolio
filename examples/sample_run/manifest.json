@@ -1,0 +1,544 @@
+{
+  "run_dir": "/home/claude/sdp-build/self-driving-portfolio/runs/example-2026-03",
+  "started": "2026-12-10T13:29:52",
+  "seed": 20260331,
+  "data_source": "synthetic",
+  "data_range": [
+    "1996-01-31",
+    "2026-02-28"
+  ],
+  "python": "3.13.18",
+  "ips_version": "2026.03",
+  "models": {
+    "macro": {
+      "provider": "offline",
+      "model": "claude-opus-5-5",
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "max_tokens": 2000,
+      "seed": 20260331,
+      "web_search": false,
+      "base_url": ""
+    },
+    "covariance": {
+      "provider": "offline",
+      "model": "claude-opus-5-5",
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "max_tokens": 2000,
+      "seed": 20260331,
+      "web_search": false,
+      "base_url": ""
+    },
+    "cro": {
+      "provider": "offline",
+      "model": "claude-opus-5-5",
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "max_tokens": 2000,
+      "seed": 20260331,
+      "web_search": false,
+      "base_url": ""
+    },
+    "cio": {
+      "provider": "offline",
+      "model": "claude-opus-5-5",
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "max_tokens": 2000,
+      "seed": 20260331,
+      "web_search": false,
+      "base_url": ""
+    },
+    "strategy_review": {
+      "provider": "offline",
+      "model": "claude-opus-5-5",
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "max_tokens": 2000,
+      "seed": 20260331,
+      "web_search": false,
+      "base_url": ""
+    },
+    "ac.us_large_cap": {
+      "provider": "offline",
+      "model": "claude-opus-5-5",
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "max_tokens": 2000,
+      "seed": 20260331,
+      "web_search": false,
+      "base_url": ""
+    },
+    "ac.us_small_cap": {
+      "provider": "offline",
+      "model": "claude-opus-5-5",
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "max_tokens": 2000,
+      "seed": 20260331,
+      "web_search": false,
+      "base_url": ""
+    },
+    "ac.us_value": {
+      "provider": "offline",
+      "model": "claude-opus-5-5",
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "max_tokens": 2000,
+      "seed": 20260331,
+      "web_search": false,
+      "base_url": ""
+    },
+    "ac.us_growth": {
+      "provider": "offline",
+      "model": "claude-opus-5-5",
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "max_tokens": 2000,
+      "seed": 20260331,
+      "web_search": false,
+      "base_url": ""
+    },
+    "ac.intl_developed": {
+      "provider": "offline",
+      "model": "claude-opus-5-5",
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "max_tokens": 2000,
+      "seed": 20260331,
+      "web_search": false,
+      "base_url": ""
+    },
+    "ac.emerging_markets": {
+      "provider": "offline",
+      "model": "claude-opus-5-5",
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "max_tokens": 2000,
+      "seed": 20260331,
+      "web_search": false,
+      "base_url": ""
+    },
+    "ac.short_treasuries": {
+      "provider": "offline",
+      "model": "claude-opus-5-5",
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "max_tokens": 2000,
+      "seed": 20260331,
+      "web_search": false,
+      "base_url": ""
+    },
+    "ac.intermediate_treasuries": {
+      "provider": "offline",
+      "model": "claude-opus-5-5",
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "max_tokens": 2000,
+      "seed": 20260331,
+      "web_search": false,
+      "base_url": ""
+    },
+    "ac.long_treasuries": {
+      "provider": "offline",
+      "model": "claude-opus-5-5",
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "max_tokens": 2000,
+      "seed": 20260331,
+      "web_search": false,
+      "base_url": ""
+    },
+    "ac.ig_corporates": {
+      "provider": "offline",
+      "model": "claude-opus-5-5",
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "max_tokens": 2000,
+      "seed": 20260331,
+      "web_search": false,
+      "base_url": ""
+    },
+    "ac.hy_corporates": {
+      "provider": "offline",
+      "model": "claude-opus-5-5",
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "max_tokens": 2000,
+      "seed": 20260331,
+      "web_search": false,
+      "base_url": ""
+    },
+    "ac.intl_sovereigns": {
+      "provider": "offline",
+      "model": "claude-opus-5-5",
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "max_tokens": 2000,
+      "seed": 20260331,
+      "web_search": false,
+      "base_url": ""
+    },
+    "ac.intl_corporates": {
+      "provider": "offline",
+      "model": "claude-opus-5-5",
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "max_tokens": 2000,
+      "seed": 20260331,
+      "web_search": false,
+      "base_url": ""
+    },
+    "ac.usd_em_debt": {
+      "provider": "offline",
+      "model": "claude-opus-5-5",
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "max_tokens": 2000,
+      "seed": 20260331,
+      "web_search": false,
+      "base_url": ""
+    },
+    "ac.reits": {
+      "provider": "offline",
+      "model": "claude-opus-5-5",
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "max_tokens": 2000,
+      "seed": 20260331,
+      "web_search": false,
+      "base_url": ""
+    },
+    "ac.gold": {
+      "provider": "offline",
+      "model": "claude-opus-5-5",
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "max_tokens": 2000,
+      "seed": 20260331,
+      "web_search": false,
+      "base_url": ""
+    },
+    "ac.commodities": {
+      "provider": "offline",
+      "model": "claude-opus-5-5",
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "max_tokens": 2000,
+      "seed": 20260331,
+      "web_search": false,
+      "base_url": ""
+    },
+    "ac.cash": {
+      "provider": "offline",
+      "model": "claude-opus-5-5",
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "max_tokens": 2000,
+      "seed": 20260331,
+      "web_search": false,
+      "base_url": ""
+    },
+    "pc.A.equal_weight": {
+      "provider": "offline",
+      "model": "claude-opus-5-5",
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "max_tokens": 2000,
+      "seed": 20260331,
+      "web_search": false,
+      "base_url": ""
+    },
+    "pc.A.market_cap": {
+      "provider": "offline",
+      "model": "claude-opus-5-5",
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "max_tokens": 2000,
+      "seed": 20260331,
+      "web_search": false,
+      "base_url": ""
+    },
+    "pc.A.inverse_vol": {
+      "provider": "offline",
+      "model": "claude-opus-5-5",
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "max_tokens": 2000,
+      "seed": 20260331,
+      "web_search": false,
+      "base_url": ""
+    },
+    "pc.A.inverse_variance": {
+      "provider": "offline",
+      "model": "claude-opus-5-5",
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "max_tokens": 2000,
+      "seed": 20260331,
+      "web_search": false,
+      "base_url": ""
+    },
+    "pc.A.vol_targeting": {
+      "provider": "offline",
+      "model": "claude-opus-5-5",
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "max_tokens": 2000,
+      "seed": 20260331,
+      "web_search": false,
+      "base_url": ""
+    },
+    "pc.B.max_sharpe": {
+      "provider": "offline",
+      "model": "claude-opus-5-5",
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "max_tokens": 2000,
+      "seed": 20260331,
+      "web_search": false,
+      "base_url": ""
+    },
+    "pc.B.black_litterman": {
+      "provider": "offline",
+      "model": "claude-opus-5-5",
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "max_tokens": 2000,
+      "seed": 20260331,
+      "web_search": false,
+      "base_url": ""
+    },
+    "pc.B.robust_mv": {
+      "provider": "offline",
+      "model": "claude-opus-5-5",
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "max_tokens": 2000,
+      "seed": 20260331,
+      "web_search": false,
+      "base_url": ""
+    },
+    "pc.B.resampled_frontier": {
+      "provider": "offline",
+      "model": "claude-opus-5-5",
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "max_tokens": 2000,
+      "seed": 20260331,
+      "web_search": false,
+      "base_url": ""
+    },
+    "pc.B.mean_downside": {
+      "provider": "offline",
+      "model": "claude-opus-5-5",
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "max_tokens": 2000,
+      "seed": 20260331,
+      "web_search": false,
+      "base_url": ""
+    },
+    "pc.C.gmv": {
+      "provider": "offline",
+      "model": "claude-opus-5-5",
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "max_tokens": 2000,
+      "seed": 20260331,
+      "web_search": false,
+      "base_url": ""
+    },
+    "pc.C.risk_parity": {
+      "provider": "offline",
+      "model": "claude-opus-5-5",
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "max_tokens": 2000,
+      "seed": 20260331,
+      "web_search": false,
+      "base_url": ""
+    },
+    "pc.C.hrp": {
+      "provider": "offline",
+      "model": "claude-opus-5-5",
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "max_tokens": 2000,
+      "seed": 20260331,
+      "web_search": false,
+      "base_url": ""
+    },
+    "pc.C.max_diversification": {
+      "provider": "offline",
+      "model": "claude-opus-5-5",
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "max_tokens": 2000,
+      "seed": 20260331,
+      "web_search": false,
+      "base_url": ""
+    },
+    "pc.C.min_correlation": {
+      "provider": "offline",
+      "model": "claude-opus-5-5",
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "max_tokens": 2000,
+      "seed": 20260331,
+      "web_search": false,
+      "base_url": ""
+    },
+    "pc.D.cvar_min": {
+      "provider": "offline",
+      "model": "claude-opus-5-5",
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "max_tokens": 2000,
+      "seed": 20260331,
+      "web_search": false,
+      "base_url": ""
+    },
+    "pc.D.max_dd_constrained": {
+      "provider": "offline",
+      "model": "claude-opus-5-5",
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "max_tokens": 2000,
+      "seed": 20260331,
+      "web_search": false,
+      "base_url": ""
+    },
+    "pc.D.tail_risk_parity": {
+      "provider": "offline",
+      "model": "claude-opus-5-5",
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "max_tokens": 2000,
+      "seed": 20260331,
+      "web_search": false,
+      "base_url": ""
+    },
+    "pc.D.tpa_two_factor": {
+      "provider": "offline",
+      "model": "claude-opus-5-5",
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "max_tokens": 2000,
+      "seed": 20260331,
+      "web_search": false,
+      "base_url": ""
+    },
+    "pc.E.researcher": {
+      "provider": "offline",
+      "model": "claude-opus-5-5",
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "max_tokens": 2000,
+      "seed": 20260331,
+      "web_search": false,
+      "base_url": ""
+    },
+    "pc.E.adversarial_diversifier": {
+      "provider": "offline",
+      "model": "claude-opus-5-5",
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "max_tokens": 2000,
+      "seed": 20260331,
+      "web_search": false,
+      "base_url": ""
+    }
+  },
+  "params_snapshot": {
+    "cma": {
+      "method_confidence_multiplier": {
+        "historical_erp": 1.0,
+        "regime_adjusted": 1.0,
+        "bl_equilibrium": 1.0,
+        "inverse_gordon": 1.0,
+        "implied_erp": 1.0,
+        "survey": 1.0,
+        "yield_based": 1.0,
+        "historical": 1.0,
+        "real_yield_model": 1.0,
+        "carry_model": 1.0
+      },
+      "regime_erp_multiplier": {
+        "expansion": 1.15,
+        "late_cycle": 0.8,
+        "recession": 0.6,
+        "recovery": 1.3
+      },
+      "valuation_tilt_cape_threshold": 30,
+      "valuation_tilt_weight": 0.6
+    },
+    "covariance": {
+      "shrinkage": "auto",
+      "ewma_halflife_months": 36,
+      "ewma_blend": 0.3,
+      "regime_vol_multiplier": {
+        "expansion": 0.95,
+        "late_cycle": 1.1,
+        "recession": 1.3,
+        "recovery": 1.05
+      }
+    },
+    "review": {
+      "vote_weight_by_regime": {
+        "expansion": 0.35,
+        "late_cycle": 0.4,
+        "recession": 0.45,
+        "recovery": 0.35
+      },
+      "metric_weights": {
+        "backtest_sharpe": 0.25,
+        "ips_compliance": 0.15,
+        "diversification": 0.15,
+        "regime_fit": 0.2,
+        "estimation_robustness": 0.15,
+        "cma_utilization": 0.1
+      },
+      "min_families_in_top5": 3
+    },
+    "pc": {
+      "risk_aversion": 4.0,
+      "vol_target": 0.1,
+      "adversarial_sharpe_floor": 0.75,
+      "researcher_min_sharpe_floor": 0.5,
+      "resample_draws": 200,
+      "robust_kappa": 0.5,
+      "max_dd_limit": -0.2,
+      "cvar_alpha": 0.95
+    }
+  },
+  "pc_registry": {
+    "active": [
+      "equal_weight",
+      "market_cap",
+      "inverse_vol",
+      "inverse_variance",
+      "vol_targeting",
+      "max_sharpe",
+      "black_litterman",
+      "robust_mv",
+      "resampled_frontier",
+      "mean_downside",
+      "gmv",
+      "risk_parity",
+      "hrp",
+      "max_diversification",
+      "min_correlation",
+      "cvar_min",
+      "max_dd_constrained",
+      "tail_risk_parity",
+      "tpa_two_factor"
+    ],
+    "researcher_added": [],
+    "decommissioned": []
+  },
+  "n_agents": 44,
+  "finished": "2026-12-10T13:29:53",
+  "seconds": 1.3
+}

@@ -1,0 +1,61 @@
+{
+  "agent": "pc.B.mean_downside",
+  "method": "Mean-Downside Risk (Sortino)",
+  "revision": 0,
+  "metrics": {
+    "ex_ante_vol": 0.08169683937710638,
+    "backtest_vol": 0.07480258989334669,
+    "var95_monthly": 0.027279860388821228,
+    "cvar95_monthly": 0.04011257142001001,
+    "max_drawdown": -0.20357080993262844,
+    "tracking_error": 0.059699999999999996,
+    "max_weight": 0.33088678214255374,
+    "hhi": 0.22890987773107802,
+    "enb": 3.1014199864831062,
+    "effective_n_assets": 4.368531449633616,
+    "top_risk_contributor": "emerging_markets",
+    "top_risk_share": 0.32186245241149264,
+    "equity_weight": 0.45648986256415236,
+    "equity_risk_share": 0.7930011387889573,
+    "portfolio_duration": 7.011782398993181
+  },
+  "ips": {
+    "hard_ok": true,
+    "hard": {
+      "universe": true,
+      "long_only": true,
+      "max_weight_per_asset": true,
+      "tracking_error_limit": true,
+      "fully_invested": true
+    },
+    "soft": {
+      "real_return_target": {
+        "ok": true,
+        "value": 0.04304379841637911,
+        "target": [
+          0.03,
+          0.04
+        ]
+      },
+      "volatility_band": {
+        "ok": true,
+        "value": 0.08169683937710638,
+        "target": [
+          0.08,
+          0.12
+        ]
+      },
+      "max_drawdown_limit": {
+        "ok": true,
+        "value": -0.20357080993262844,
+        "target": -0.25
+      }
+    },
+    "compliance_score": 1.0,
+    "tracking_error": 0.059699999999999996,
+    "ex_ante_vol": 0.08169683937710638,
+    "expected_return": 0.06804379841637911
+  },
+  "flags": [],
+  "commentary": "Mean-Downside Risk (Sortino): vol 8.2%, max DD -20.4%, TE 6.0%, eff. N 4.4, equity risk share 79%. No flags."
+}

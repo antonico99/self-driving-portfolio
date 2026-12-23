@@ -1,0 +1,64 @@
+{
+  "agent": "pc.C.max_diversification",
+  "method": "Maximum Diversification",
+  "revision": 0,
+  "metrics": {
+    "ex_ante_vol": 0.048632462971454106,
+    "backtest_vol": 0.04434929899509049,
+    "var95_monthly": 0.015179368389212964,
+    "cvar95_monthly": 0.022325892913102365,
+    "max_drawdown": -0.09820505016460523,
+    "tracking_error": 0.05969999999999999,
+    "max_weight": 0.2921298902585703,
+    "hhi": 0.21458925761537473,
+    "enb": 3.384841811623378,
+    "effective_n_assets": 4.660065518248723,
+    "top_risk_contributor": "us_large_cap",
+    "top_risk_share": 0.49740067150896017,
+    "equity_weight": 0.24066100960247624,
+    "equity_risk_share": 0.6904230282909103,
+    "portfolio_duration": 4.067973642985479
+  },
+  "ips": {
+    "hard_ok": true,
+    "hard": {
+      "universe": true,
+      "long_only": true,
+      "max_weight_per_asset": true,
+      "tracking_error_limit": true,
+      "fully_invested": true
+    },
+    "soft": {
+      "real_return_target": {
+        "ok": false,
+        "value": 0.02469411807224936,
+        "target": [
+          0.03,
+          0.04
+        ]
+      },
+      "volatility_band": {
+        "ok": false,
+        "value": 0.048632462971454106,
+        "target": [
+          0.08,
+          0.12
+        ]
+      },
+      "max_drawdown_limit": {
+        "ok": true,
+        "value": -0.09820505016460523,
+        "target": -0.25
+      }
+    },
+    "compliance_score": 0.7000000000000001,
+    "tracking_error": 0.05969999999999999,
+    "ex_ante_vol": 0.048632462971454106,
+    "expected_return": 0.04969411807224936
+  },
+  "flags": [
+    "soft target missed: real_return_target = 2.47% vs [0.03, 0.04]",
+    "soft target missed: volatility_band = 4.86% vs [0.08, 0.12]"
+  ],
+  "commentary": "Maximum Diversification: vol 4.9%, max DD -9.8%, TE 6.0%, eff. N 4.7, equity risk share 69%. Flags: soft target missed: real_return_target = 2.47% vs [0.03, 0.04]; soft target missed: volatility_band = 4.86% vs [0.08, 0.12]"
+}

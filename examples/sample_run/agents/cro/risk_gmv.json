@@ -1,0 +1,65 @@
+{
+  "agent": "pc.C.gmv",
+  "method": "Global Minimum Variance",
+  "revision": 0,
+  "metrics": {
+    "ex_ante_vol": 0.045809495213214854,
+    "backtest_vol": 0.04161410284070586,
+    "var95_monthly": 0.014323591879283538,
+    "cvar95_monthly": 0.021039827495495676,
+    "max_drawdown": -0.08766216752228584,
+    "tracking_error": 0.05970000000000002,
+    "max_weight": 0.39999999999999997,
+    "hhi": 0.2791726723835622,
+    "enb": 3.7240860851216864,
+    "effective_n_assets": 3.582012492347659,
+    "top_risk_contributor": "us_large_cap",
+    "top_risk_share": 0.6360361909265946,
+    "equity_weight": 0.22990040507681656,
+    "equity_risk_share": 0.7155695545196153,
+    "portfolio_duration": 3.7177693001851
+  },
+  "ips": {
+    "hard_ok": true,
+    "hard": {
+      "universe": true,
+      "long_only": true,
+      "max_weight_per_asset": true,
+      "tracking_error_limit": true,
+      "fully_invested": true
+    },
+    "soft": {
+      "real_return_target": {
+        "ok": false,
+        "value": 0.024492716122264814,
+        "target": [
+          0.03,
+          0.04
+        ]
+      },
+      "volatility_band": {
+        "ok": false,
+        "value": 0.045809495213214854,
+        "target": [
+          0.08,
+          0.12
+        ]
+      },
+      "max_drawdown_limit": {
+        "ok": true,
+        "value": -0.08766216752228584,
+        "target": -0.25
+      }
+    },
+    "compliance_score": 0.7000000000000001,
+    "tracking_error": 0.05970000000000002,
+    "ex_ante_vol": 0.045809495213214854,
+    "expected_return": 0.049492716122264815
+  },
+  "flags": [
+    "soft target missed: real_return_target = 2.45% vs [0.03, 0.04]",
+    "soft target missed: volatility_band = 4.58% vs [0.08, 0.12]",
+    "risk concentration: us_large_cap contributes 64% of risk"
+  ],
+  "commentary": "Global Minimum Variance: vol 4.6%, max DD -8.8%, TE 6.0%, eff. N 3.6, equity risk share 72%. Flags: soft target missed: real_return_target = 2.45% vs [0.03, 0.04]; soft target missed: volatility_band = 4.58% vs [0.08, 0.12]; risk concentration: us_large_cap contributes 64% of risk"
+}

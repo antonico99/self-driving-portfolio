@@ -1,0 +1,72 @@
+{
+  "agent": "pc.D.max_dd_constrained",
+  "method_id": "max_dd_constrained",
+  "method": "Max Drawdown Constrained",
+  "category": "D",
+  "category_name": "Non-Traditional",
+  "reference": "Chekhlov, Uryasev & Zabarankin (2005)",
+  "weights": {
+    "us_large_cap": 0.12190633637396961,
+    "us_small_cap": 9.363817814025159e-18,
+    "us_value": 0.31869525934172754,
+    "us_growth": 0.0,
+    "intl_developed": 0.0,
+    "emerging_markets": 0.03097973725735592,
+    "short_treasuries": 7.332007256327342e-18,
+    "intermediate_treasuries": 0.08127089091597976,
+    "long_treasuries": 0.29347586569142686,
+    "ig_corporates": 2.191861219465505e-17,
+    "hy_corporates": 0.0,
+    "intl_sovereigns": 3.848827660418964e-18,
+    "intl_corporates": 2.1923701720214826e-18,
+    "usd_em_debt": 0.0,
+    "reits": 0.0,
+    "gold": 0.15367191041954034,
+    "commodities": 7.321904367371089e-19,
+    "cash": 1.2792750251883022e-17
+  },
+  "raw_weights": {
+    "us_large_cap": 0.0,
+    "us_small_cap": 1.1751443526366788e-17,
+    "us_value": 0.3999575191078217,
+    "us_growth": 0.0,
+    "intl_developed": 0.0,
+    "emerging_markets": 0.03887908116881705,
+    "short_treasuries": 9.201553353439769e-18,
+    "intermediate_treasuries": 1.4543709526679274e-17,
+    "long_treasuries": 0.36830757822507343,
+    "ig_corporates": 2.750751226663402e-17,
+    "hy_corporates": 0.0,
+    "intl_sovereigns": 4.830217950886153e-18,
+    "intl_corporates": 2.7513899540861222e-18,
+    "usd_em_debt": 0.0,
+    "reits": 0.0,
+    "gold": 0.19285582149828787,
+    "commodities": 9.18887438729791e-19,
+    "cash": 1.6054699601987997e-17
+  },
+  "params": {},
+  "ips_repairs": [
+    "blended 20.3% toward 60/40 benchmark to meet TE limit (7.49% -> <= 6%)"
+  ],
+  "stats": {
+    "expected_return": 0.06787105944732723,
+    "ex_ante_vol": 0.08785408356743751,
+    "ex_ante_sharpe": 0.3513901482294827,
+    "tracking_error": 0.059699999999999996,
+    "backtest": {
+      "ann_return": 0.0745017853298382,
+      "ann_vol": 0.0799717849631586,
+      "sharpe": 0.48604218173754044,
+      "max_drawdown": -0.19065894509739922,
+      "var95_monthly": 0.02795263853954552,
+      "cvar95_monthly": 0.04143837279585041
+    },
+    "enb": 3.342897013453188,
+    "effective_n": 4.278337244128951,
+    "max_weight": 0.31869525934172754
+  },
+  "rationale": "Max Drawdown Constrained (Chekhlov, Uryasev & Zabarankin (2005)) in a late_cycle regime. Largest positions: us_value 32%, long_treasuries 29%, gold 15%. Ex-ante vol 8.8%, TE 6.0%. IPS repair: blended 20.3% toward 60/40 benchmark to meet TE limit (7.49% -> <= 6%)",
+  "revision": 0,
+  "revision_note": ""
+}

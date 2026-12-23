@@ -1,0 +1,72 @@
+{
+  "agent": "pc.D.tpa_two_factor",
+  "method_id": "tpa_two_factor",
+  "method": "Total Portfolio Approach",
+  "category": "D",
+  "category_name": "Non-Traditional",
+  "reference": "Ang, Brandt & Denison (2014)",
+  "weights": {
+    "us_large_cap": 0.017215221832655107,
+    "us_small_cap": 0.0,
+    "us_value": 0.22484055875550962,
+    "us_growth": 4.9924285823924384e-17,
+    "intl_developed": 1.2717491615985e-16,
+    "emerging_markets": 0.25723590290198534,
+    "short_treasuries": 0.17391223969689226,
+    "intermediate_treasuries": 0.011476814555103321,
+    "long_treasuries": 0.22110741191320207,
+    "ig_corporates": 0.0,
+    "hy_corporates": 0.0942118503446518,
+    "intl_sovereigns": 3.932687752146536e-17,
+    "intl_corporates": 2.1794456951550795e-17,
+    "usd_em_debt": 0.0,
+    "reits": 0.0,
+    "gold": 1.851024808972746e-16,
+    "commodities": 1.7360980959079952e-17,
+    "cash": 7.180583875111438e-17
+  },
+  "raw_weights": {
+    "us_large_cap": 1.31716757909442e-16,
+    "us_small_cap": 0.0,
+    "us_value": 0.23148225606978426,
+    "us_growth": 5.139902862348484e-17,
+    "intl_developed": 1.3093161069831382e-16,
+    "emerging_markets": 0.2648345453128367,
+    "short_treasuries": 0.17904953548421662,
+    "intermediate_treasuries": 0.0,
+    "long_treasuries": 0.2276388336104191,
+    "ig_corporates": 0.0,
+    "hy_corporates": 0.09699482952274276,
+    "intl_sovereigns": 4.048857725330577e-17,
+    "intl_corporates": 2.243825621535974e-17,
+    "usd_em_debt": 0.0,
+    "reits": 0.0,
+    "gold": 1.905703317914624e-16,
+    "commodities": 1.7873817171760235e-17,
+    "cash": 7.392695359365978e-17
+  },
+  "params": {},
+  "ips_repairs": [
+    "blended 2.9% toward 60/40 benchmark to meet TE limit (6.15% -> <= 6%)"
+  ],
+  "stats": {
+    "expected_return": 0.07072300090717096,
+    "ex_ante_vol": 0.09864795036517021,
+    "ex_ante_sharpe": 0.34185201803318555,
+    "tracking_error": 0.059699999999999996,
+    "backtest": {
+      "ann_return": 0.06510704204579976,
+      "ann_vol": 0.09025875827378066,
+      "sharpe": 0.3424544029125485,
+      "max_drawdown": -0.3163783096919376,
+      "var95_monthly": 0.03627875537446591,
+      "cvar95_monthly": 0.05172690810466354
+    },
+    "enb": 1.9055120694372119,
+    "effective_n": 4.8742089689401285,
+    "max_weight": 0.25723590290198534
+  },
+  "rationale": "Total Portfolio Approach (Ang, Brandt & Denison (2014)) in a late_cycle regime. Largest positions: emerging_markets 26%, us_value 22%, long_treasuries 22%. Ex-ante vol 9.9%, TE 6.0%. IPS repair: blended 2.9% toward 60/40 benchmark to meet TE limit (6.15% -> <= 6%)",
+  "revision": 0,
+  "revision_note": ""
+}

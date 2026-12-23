@@ -1,0 +1,72 @@
+{
+  "agent": "pc.C.risk_parity",
+  "method_id": "risk_parity",
+  "method": "Risk Parity",
+  "category": "C",
+  "category_name": "Risk-Structured",
+  "reference": "Maillard, Roncalli & Te\u00efletche (2010)",
+  "weights": {
+    "us_large_cap": 0.14045261310490403,
+    "us_small_cap": 0.015197456861077938,
+    "us_value": 0.01845095173925238,
+    "us_growth": 0.020351099711939158,
+    "intl_developed": 0.016476836592732493,
+    "emerging_markets": 0.01241085802931348,
+    "short_treasuries": 0.3133005007325836,
+    "intermediate_treasuries": 0.1813968238285204,
+    "long_treasuries": 0.04518029053580635,
+    "ig_corporates": 0.04756218826672897,
+    "hy_corporates": 0.03322471524973554,
+    "intl_sovereigns": 0.03878765228424411,
+    "intl_corporates": 0.03585453530172474,
+    "usd_em_debt": 0.025250601814559077,
+    "reits": 0.012518199442266191,
+    "gold": 0.023397726834613705,
+    "commodities": 0.020186949669997782,
+    "cash": 0.0
+  },
+  "raw_weights": {
+    "us_large_cap": 0.024074971807976527,
+    "us_small_cap": 0.019046122382067612,
+    "us_value": 0.02312354547894393,
+    "us_growth": 0.025504894619306814,
+    "intl_developed": 0.020649497418099867,
+    "emerging_markets": 0.015553833977193798,
+    "short_treasuries": 0.39264198831834074,
+    "intermediate_treasuries": 0.12603687021254872,
+    "long_treasuries": 0.056621930278754805,
+    "ig_corporates": 0.05960702943708225,
+    "hy_corporates": 0.04163867669047144,
+    "intl_sovereigns": 0.04861039442795291,
+    "intl_corporates": 0.044934483022469086,
+    "usd_em_debt": 0.03164516647602046,
+    "reits": 0.01568835896426564,
+    "gold": 0.029323061932523337,
+    "commodities": 0.025299174555982008,
+    "cash": 0.0
+  },
+  "params": {},
+  "ips_repairs": [
+    "blended 20.2% toward 60/40 benchmark to meet TE limit (7.48% -> <= 6%)"
+  ],
+  "stats": {
+    "expected_return": 0.05081993529826809,
+    "ex_ante_vol": 0.05051988260939787,
+    "ex_ante_sharpe": 0.27355438264017784,
+    "tracking_error": 0.05970000000000001,
+    "backtest": {
+      "ann_return": 0.052940575325922,
+      "ann_vol": 0.046230305474227636,
+      "sharpe": 0.3541875174088473,
+      "max_drawdown": -0.11344976790053884,
+      "var95_monthly": 0.016640729190900642,
+      "cvar95_monthly": 0.024018472381161095
+    },
+    "enb": 2.524545479688608,
+    "effective_n": 6.167257466397168,
+    "max_weight": 0.3133005007325836
+  },
+  "rationale": "Risk Parity (Maillard, Roncalli & Te\u00efletche (2010)) in a late_cycle regime. Largest positions: short_treasuries 31%, intermediate_treasuries 18%, us_large_cap 14%. Ex-ante vol 5.1%, TE 6.0%. IPS repair: blended 20.2% toward 60/40 benchmark to meet TE limit (7.48% -> <= 6%)",
+  "revision": 0,
+  "revision_note": ""
+}

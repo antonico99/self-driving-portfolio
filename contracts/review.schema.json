@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "reviews",
+    "votes",
+    "ranking",
+    "top5",
+    "dissent_reports",
+    "revised"
+  ],
+  "properties": {
+    "top5": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5
+    },
+    "votes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "voter",
+          "top5",
+          "bottom"
+        ]
+      }
+    },
+    "reviews": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "reviewer",
+          "target",
+          "kind",
+          "score"
+        ]
+      }
+    }
+  },
+  "additionalProperties": true
+}

@@ -1,0 +1,61 @@
+{
+  "agent": "pc.D.max_dd_constrained",
+  "method": "Max Drawdown Constrained",
+  "revision": 0,
+  "metrics": {
+    "ex_ante_vol": 0.08785408356743751,
+    "backtest_vol": 0.0799717849631586,
+    "var95_monthly": 0.02795263853954552,
+    "cvar95_monthly": 0.04143837279585041,
+    "max_drawdown": -0.19065894509739922,
+    "tracking_error": 0.059699999999999996,
+    "max_weight": 0.31869525934172754,
+    "hhi": 0.2337356648011499,
+    "enb": 3.342897013453188,
+    "effective_n_assets": 4.278337244128951,
+    "top_risk_contributor": "us_value",
+    "top_risk_share": 0.48942165357326767,
+    "equity_weight": 0.4715813329730531,
+    "equity_risk_share": 0.7159834864744908,
+    "portfolio_duration": 5.435629287595195
+  },
+  "ips": {
+    "hard_ok": true,
+    "hard": {
+      "universe": true,
+      "long_only": true,
+      "max_weight_per_asset": true,
+      "tracking_error_limit": true,
+      "fully_invested": true
+    },
+    "soft": {
+      "real_return_target": {
+        "ok": true,
+        "value": 0.04287105944732723,
+        "target": [
+          0.03,
+          0.04
+        ]
+      },
+      "volatility_band": {
+        "ok": true,
+        "value": 0.08785408356743751,
+        "target": [
+          0.08,
+          0.12
+        ]
+      },
+      "max_drawdown_limit": {
+        "ok": true,
+        "value": -0.19065894509739922,
+        "target": -0.25
+      }
+    },
+    "compliance_score": 1.0,
+    "tracking_error": 0.059699999999999996,
+    "ex_ante_vol": 0.08785408356743751,
+    "expected_return": 0.06787105944732723
+  },
+  "flags": [],
+  "commentary": "Max Drawdown Constrained: vol 8.8%, max DD -19.1%, TE 6.0%, eff. N 4.3, equity risk share 72%. No flags."
+}

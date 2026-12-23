@@ -1,0 +1,78 @@
+{
+  "asset": "commodities",
+  "name": "Commodities",
+  "category": "real_assets",
+  "expected_return": 0.04372228669888842,
+  "volatility": 0.22596413740346682,
+  "confidence": 0.5434273476980112,
+  "horizon_years": 3,
+  "method_estimates": {
+    "carry_model": {
+      "estimate": 0.0445,
+      "confidence": 0.55,
+      "components": {
+        "collateral": 0.037,
+        "roll": -0.005
+      },
+      "rationale": "Collateral + roll + partial inflation beta."
+    },
+    "historical": {
+      "estimate": 0.008947734815263564,
+      "confidence": 0.35,
+      "components": {},
+      "rationale": "Realized annualized return."
+    },
+    "regime_adjusted": {
+      "estimate": 0.04740000000000001,
+      "confidence": 0.45,
+      "components": {},
+      "rationale": "Supply-shock / stagflation adjustment."
+    },
+    "bl_equilibrium": {
+      "estimate": 0.06373645309150222,
+      "confidence": 0.4,
+      "components": {
+        "implied_premium": 0.026736453091502223
+      },
+      "rationale": "Market-implied return."
+    }
+  },
+  "auto_blend": 0.04253216481253894,
+  "judge": {
+    "choice": "custom_blend",
+    "weights": {
+      "carry_model": 0.4,
+      "historical": 0.12727272727272726,
+      "regime_adjusted": 0.32727272727272727,
+      "bl_equilibrium": 0.14545454545454548
+    },
+    "dispersion": "moderate",
+    "rationale": "Method dispersion 5.5% (moderate). Late-cycle: tilt to valuation and regime-adjusted methods.",
+    "delta_vs_auto_blend": 0.0011901218863494753,
+    "clamped_to_method_range": false,
+    "source": "offline"
+  },
+  "signals": {
+    "momentum_12_1": 0.5863545903452967,
+    "trend_vs_10m_ma": 0.06757669348153117,
+    "five_year_return_z": 2.538330703826821,
+    "momentum_signal": 1,
+    "trend_signal": 1,
+    "mean_reversion_signal": -1
+  },
+  "historical_stats": {
+    "ann_return": 0.008947734815263564,
+    "ann_mean_arith": 0.03000000000000002,
+    "ann_vol": 0.20542194309406073,
+    "max_drawdown": -0.6936228096351285,
+    "vol_3y": 0.2136261799919291,
+    "months": 362,
+    "start": "1996-01-31",
+    "end": "2026-02-28"
+  },
+  "scenarios": {
+    "bear": 0.008947734815263564,
+    "base": 0.04372228669888842,
+    "bull": 0.06373645309150222
+  }
+}

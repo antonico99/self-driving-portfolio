@@ -1,0 +1,64 @@
+{
+  "agent": "pc.D.tpa_two_factor",
+  "method": "Total Portfolio Approach",
+  "revision": 0,
+  "metrics": {
+    "ex_ante_vol": 0.09864795036517021,
+    "backtest_vol": 0.09025875827378066,
+    "var95_monthly": 0.03627875537446591,
+    "cvar95_monthly": 0.05172690810466354,
+    "max_drawdown": -0.3163783096919376,
+    "tracking_error": 0.059699999999999996,
+    "max_weight": 0.25723590290198534,
+    "hhi": 0.20516149520307597,
+    "enb": 1.9055120694372119,
+    "effective_n_assets": 4.8742089689401285,
+    "top_risk_contributor": "emerging_markets",
+    "top_risk_share": 0.5905550459352248,
+    "equity_weight": 0.4992916834901503,
+    "equity_risk_share": 0.9447293500733192,
+    "portfolio_duration": 4.392227774450465
+  },
+  "ips": {
+    "hard_ok": true,
+    "hard": {
+      "universe": true,
+      "long_only": true,
+      "max_weight_per_asset": true,
+      "tracking_error_limit": true,
+      "fully_invested": true
+    },
+    "soft": {
+      "real_return_target": {
+        "ok": true,
+        "value": 0.045723000907170956,
+        "target": [
+          0.03,
+          0.04
+        ]
+      },
+      "volatility_band": {
+        "ok": true,
+        "value": 0.09864795036517021,
+        "target": [
+          0.08,
+          0.12
+        ]
+      },
+      "max_drawdown_limit": {
+        "ok": false,
+        "value": -0.3163783096919376,
+        "target": -0.25
+      }
+    },
+    "compliance_score": 0.8500000000000001,
+    "tracking_error": 0.059699999999999996,
+    "ex_ante_vol": 0.09864795036517021,
+    "expected_return": 0.07072300090717096
+  },
+  "flags": [
+    "soft target missed: max_drawdown_limit = -31.64% vs -0.25",
+    "risk concentration: emerging_markets contributes 59% of risk"
+  ],
+  "commentary": "Total Portfolio Approach: vol 9.9%, max DD -31.6%, TE 6.0%, eff. N 4.9, equity risk share 94%. Flags: soft target missed: max_drawdown_limit = -31.64% vs -0.25; risk concentration: emerging_markets contributes 59% of risk"
+}

@@ -1,0 +1,75 @@
+{
+  "agent": "pc.B.mean_downside",
+  "method_id": "mean_downside",
+  "method": "Mean-Downside Risk (Sortino)",
+  "category": "B",
+  "category_name": "Return-Optimized",
+  "reference": "Sortino & van der Meer (1991)",
+  "weights": {
+    "us_large_cap": 0.18563534177331467,
+    "us_small_cap": 0.0,
+    "us_value": 0.04255022099042894,
+    "us_growth": 2.5261937519813017e-15,
+    "intl_developed": 0.0,
+    "emerging_markets": 0.021241611826649826,
+    "short_treasuries": 0.20718232911354081,
+    "intermediate_treasuries": 0.3032166639908993,
+    "long_treasuries": 0.0,
+    "ig_corporates": 0.0,
+    "hy_corporates": 0.03211620924413728,
+    "intl_sovereigns": 0.0,
+    "intl_corporates": 0.0,
+    "usd_em_debt": 0.0,
+    "reits": 0.0,
+    "gold": 0.0008752939474565717,
+    "commodities": 2.9286501279242983e-14,
+    "cash": 0.20718232911354081
+  },
+  "raw_weights": {
+    "us_large_cap": 0.0,
+    "us_small_cap": 0.0,
+    "us_value": 0.061612717415418815,
+    "us_growth": 3.657928399770962e-15,
+    "intl_developed": 0.0,
+    "emerging_markets": 0.03075785263765796,
+    "short_treasuries": 0.30000000000028687,
+    "intermediate_treasuries": 0.2598577353242992,
+    "long_treasuries": 0.0,
+    "ig_corporates": 0.0,
+    "hy_corporates": 0.04650426903913347,
+    "intl_sovereigns": 0.0,
+    "intl_corporates": 0.0,
+    "usd_em_debt": 0.0,
+    "reits": 0.0,
+    "gold": 0.0012674255828706226,
+    "commodities": 4.2406852077458736e-14,
+    "cash": 0.30000000000028687
+  },
+  "params": {
+    "max_weight": 0.3,
+    "shrink_mu": 0.3
+  },
+  "ips_repairs": [
+    "blended 30.9% toward 60/40 benchmark to meet TE limit (8.64% -> <= 6%)"
+  ],
+  "stats": {
+    "expected_return": 0.048268617629770645,
+    "ex_ante_vol": 0.04278680304678433,
+    "ex_ante_sharpe": 0.2633666651245061,
+    "tracking_error": 0.05970000000000002,
+    "backtest": {
+      "ann_return": 0.04990079023900473,
+      "ann_vol": 0.03891828376823203,
+      "sharpe": 0.33817497043397904,
+      "max_drawdown": -0.08293734533280628,
+      "var95_monthly": 0.012608291785066181,
+      "cvar95_monthly": 0.02011592735714168
+    },
+    "enb": 3.183428735157754,
+    "effective_n": 4.639428169669839,
+    "max_weight": 0.3032166639908993
+  },
+  "rationale": "Mean-Downside Risk (Sortino) (Sortino & van der Meer (1991)) in a late_cycle regime. Largest positions: intermediate_treasuries 30%, short_treasuries 21%, cash 21%. Ex-ante vol 4.3%, TE 6.0%. IPS repair: blended 30.9% toward 60/40 benchmark to meet TE limit (8.64% -> <= 6%)",
+  "revision": 1,
+  "revision_note": "reviewers/CRO flagged concentration: cap single-asset weight at 30%; reduce estimation risk: shrink expected returns 30% toward the cross-sectional mean"
+}

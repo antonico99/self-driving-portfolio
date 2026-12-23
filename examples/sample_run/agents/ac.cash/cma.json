@@ -1,0 +1,62 @@
+{
+  "asset": "cash",
+  "name": "Cash",
+  "category": "cash",
+  "expected_return": 0.030545920195440435,
+  "volatility": 0.00645193462214342,
+  "confidence": 0.910017073832816,
+  "horizon_years": 3,
+  "method_estimates": {
+    "yield_based": {
+      "estimate": 0.033,
+      "confidence": 0.85,
+      "components": {
+        "yield": 0.037,
+        "policy_path_adj": -0.004
+      },
+      "rationale": "Current cash yield adjusted for expected policy path."
+    },
+    "historical": {
+      "estimate": 0.02220204885993793,
+      "confidence": 0.25,
+      "components": {},
+      "rationale": "Realized cash return."
+    }
+  },
+  "auto_blend": 0.030545920195440442,
+  "judge": {
+    "choice": "auto_blend",
+    "weights": {
+      "yield_based": 0.7727272727272726,
+      "historical": 0.22727272727272727
+    },
+    "dispersion": "tight",
+    "rationale": "Method dispersion 1.1% (tight). Methods broadly agree: accept auto-blend.",
+    "delta_vs_auto_blend": -6.938893903907228e-18,
+    "clamped_to_method_range": false,
+    "source": "offline"
+  },
+  "signals": {
+    "momentum_12_1": 0.020974323521883553,
+    "trend_vs_10m_ma": 0.005787387316388282,
+    "five_year_return_z": 0.979446349084132,
+    "momentum_signal": 1,
+    "trend_signal": 1,
+    "mean_reversion_signal": 0
+  },
+  "historical_stats": {
+    "ann_return": 0.02220204885993793,
+    "ann_mean_arith": 0.022,
+    "ann_vol": 0.00645193462214342,
+    "max_drawdown": -0.008075070743916779,
+    "vol_3y": 0.006372253847551047,
+    "months": 362,
+    "start": "1996-01-31",
+    "end": "2026-02-28"
+  },
+  "scenarios": {
+    "bear": 0.02220204885993793,
+    "base": 0.030545920195440435,
+    "bull": 0.033
+  }
+}

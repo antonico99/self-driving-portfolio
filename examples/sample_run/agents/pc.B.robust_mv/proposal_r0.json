@@ -1,0 +1,72 @@
+{
+  "agent": "pc.B.robust_mv",
+  "method_id": "robust_mv",
+  "method": "Robust Mean-Variance",
+  "category": "B",
+  "category_name": "Return-Optimized",
+  "reference": "Goldfarb & Iyengar (2003)",
+  "weights": {
+    "us_large_cap": 0.08596300387240116,
+    "us_small_cap": 0.025219033753706165,
+    "us_value": 0.10492764451126158,
+    "us_growth": 0.0,
+    "intl_developed": 0.04353740650383804,
+    "emerging_markets": 0.07589780762783709,
+    "short_treasuries": 5.374640128561885e-17,
+    "intermediate_treasuries": 0.3212610351480279,
+    "long_treasuries": 0.16846825048018038,
+    "ig_corporates": 0.04033186140453823,
+    "hy_corporates": 0.08401183346943401,
+    "intl_sovereigns": 0.0,
+    "intl_corporates": 1.3765923262775765e-18,
+    "usd_em_debt": 0.010234015504579457,
+    "reits": 0.0,
+    "gold": 0.040148107724195935,
+    "commodities": 0.0,
+    "cash": 0.0
+  },
+  "raw_weights": {
+    "us_large_cap": 0.016208596763934737,
+    "us_small_cap": 0.028641236358947268,
+    "us_value": 0.11916624151363409,
+    "us_growth": 0.0,
+    "intl_developed": 0.04944539756400225,
+    "emerging_markets": 0.08619707910400541,
+    "short_treasuries": 6.103974473003009e-17,
+    "intermediate_treasuries": 0.310576220920726,
+    "long_treasuries": 0.19132925662832265,
+    "ig_corporates": 0.04580486257186289,
+    "hy_corporates": 0.09541217172894116,
+    "intl_sovereigns": 0.0,
+    "intl_corporates": 1.5633947982259602e-18,
+    "usd_em_debt": 0.01162276318079456,
+    "reits": 0.0,
+    "gold": 0.045596173664829064,
+    "commodities": 0.0,
+    "cash": 0.0
+  },
+  "params": {},
+  "ips_repairs": [
+    "blended 11.9% toward 60/40 benchmark to meet TE limit (6.78% -> <= 6%)"
+  ],
+  "stats": {
+    "expected_return": 0.06210768788284567,
+    "ex_ante_vol": 0.0691700872077301,
+    "ex_ante_sharpe": 0.3629847654730117,
+    "tracking_error": 0.05969999999999998,
+    "backtest": {
+      "ann_return": 0.06334494769789933,
+      "ann_vol": 0.06331835381776374,
+      "sharpe": 0.4293646642348744,
+      "max_drawdown": -0.1676309313961386,
+      "var95_monthly": 0.023313268395182232,
+      "cvar95_monthly": 0.03412873714110232
+    },
+    "enb": 2.8015483542200497,
+    "effective_n": 5.928283601420192,
+    "max_weight": 0.3212610351480279
+  },
+  "rationale": "Robust Mean-Variance (Goldfarb & Iyengar (2003)) in a late_cycle regime. Largest positions: intermediate_treasuries 32%, long_treasuries 17%, us_value 10%. Ex-ante vol 6.9%, TE 6.0%. IPS repair: blended 11.9% toward 60/40 benchmark to meet TE limit (6.78% -> <= 6%)",
+  "revision": 0,
+  "revision_note": ""
+}

@@ -1,0 +1,72 @@
+{
+  "agent": "pc.C.min_correlation",
+  "method_id": "min_correlation",
+  "method": "Minimum Correlation",
+  "category": "C",
+  "category_name": "Risk-Structured",
+  "reference": "Varadi et al. (2012)",
+  "weights": {
+    "us_large_cap": 0.07980011519801335,
+    "us_small_cap": 0.02508646180421395,
+    "us_value": 0.031160708495593503,
+    "us_growth": 0.031658833838478416,
+    "intl_developed": 0.02705757139057303,
+    "emerging_markets": 0.019743968865766005,
+    "short_treasuries": 0.29800057569148264,
+    "intermediate_treasuries": 0.1294933070017771,
+    "long_treasuries": 0.04476710946097969,
+    "ig_corporates": 0.06223186015118277,
+    "hy_corporates": 0.05090918036673345,
+    "intl_sovereigns": 0.04592709981544142,
+    "intl_corporates": 0.04623692078971343,
+    "usd_em_debt": 0.03495023833519561,
+    "reits": 0.019110844936307724,
+    "gold": 0.027773898177034677,
+    "commodities": 0.026091305681513296,
+    "cash": 0.0
+  },
+  "raw_weights": {
+    "us_large_cap": 0.0354253781069856,
+    "us_small_cap": 0.027226418347129838,
+    "us_value": 0.03381881797900574,
+    "us_growth": 0.03435943502897226,
+    "intl_developed": 0.02936566997316965,
+    "emerging_markets": 0.02142819343626029,
+    "short_treasuries": 0.3234209911618129,
+    "intermediate_treasuries": 0.10641820888304399,
+    "long_treasuries": 0.04858588906992251,
+    "ig_corporates": 0.06754043962913768,
+    "hy_corporates": 0.05525189854160083,
+    "intl_sovereigns": 0.049844830363266056,
+    "intl_corporates": 0.0501810800713388,
+    "usd_em_debt": 0.03793160700270966,
+    "reits": 0.020741061982508833,
+    "gold": 0.030143101757439197,
+    "commodities": 0.028316978665696102,
+    "cash": 0.0
+  },
+  "params": {},
+  "ips_repairs": [
+    "blended 7.9% toward 60/40 benchmark to meet TE limit (6.48% -> <= 6%)"
+  ],
+  "stats": {
+    "expected_return": 0.05167366286021872,
+    "ex_ante_vol": 0.05468131173399098,
+    "ex_ante_sharpe": 0.26834877209240904,
+    "tracking_error": 0.05970000000000002,
+    "backtest": {
+      "ann_return": 0.05298353166469738,
+      "ann_vol": 0.05005080523196462,
+      "sharpe": 0.33163169877224696,
+      "max_drawdown": -0.12543375106606702,
+      "var95_monthly": 0.0188087809634535,
+      "cvar95_monthly": 0.026934892657375697
+    },
+    "enb": 2.136498953700651,
+    "effective_n": 7.609183779745045,
+    "max_weight": 0.29800057569148264
+  },
+  "rationale": "Minimum Correlation (Varadi et al. (2012)) in a late_cycle regime. Largest positions: short_treasuries 30%, intermediate_treasuries 13%, us_large_cap 8%. Ex-ante vol 5.5%, TE 6.0%. IPS repair: blended 7.9% toward 60/40 benchmark to meet TE limit (6.48% -> <= 6%)",
+  "revision": 0,
+  "revision_note": ""
+}

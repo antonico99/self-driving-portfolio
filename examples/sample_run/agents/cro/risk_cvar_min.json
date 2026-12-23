@@ -1,0 +1,65 @@
+{
+  "agent": "pc.D.cvar_min",
+  "method": "CVaR Minimization",
+  "revision": 0,
+  "metrics": {
+    "ex_ante_vol": 0.045760105289720916,
+    "backtest_vol": 0.041603887608885066,
+    "var95_monthly": 0.014231768458235547,
+    "cvar95_monthly": 0.021073953843369627,
+    "max_drawdown": -0.0863531835360648,
+    "tracking_error": 0.05969999999999997,
+    "max_weight": 0.3949990315803349,
+    "hhi": 0.2790256357441738,
+    "enb": 3.53753438433071,
+    "effective_n_assets": 3.5839000862159325,
+    "top_risk_contributor": "us_large_cap",
+    "top_risk_share": 0.6360973694214971,
+    "equity_weight": 0.2306210992175879,
+    "equity_risk_share": 0.7225534094549697,
+    "portfolio_duration": 3.6168117202565773
+  },
+  "ips": {
+    "hard_ok": true,
+    "hard": {
+      "universe": true,
+      "long_only": true,
+      "max_weight_per_asset": true,
+      "tracking_error_limit": true,
+      "fully_invested": true
+    },
+    "soft": {
+      "real_return_target": {
+        "ok": false,
+        "value": 0.024097011374779972,
+        "target": [
+          0.03,
+          0.04
+        ]
+      },
+      "volatility_band": {
+        "ok": false,
+        "value": 0.045760105289720916,
+        "target": [
+          0.08,
+          0.12
+        ]
+      },
+      "max_drawdown_limit": {
+        "ok": true,
+        "value": -0.0863531835360648,
+        "target": -0.25
+      }
+    },
+    "compliance_score": 0.7000000000000001,
+    "tracking_error": 0.05969999999999997,
+    "ex_ante_vol": 0.045760105289720916,
+    "expected_return": 0.049097011374779974
+  },
+  "flags": [
+    "soft target missed: real_return_target = 2.41% vs [0.03, 0.04]",
+    "soft target missed: volatility_band = 4.58% vs [0.08, 0.12]",
+    "risk concentration: us_large_cap contributes 64% of risk"
+  ],
+  "commentary": "CVaR Minimization: vol 4.6%, max DD -8.6%, TE 6.0%, eff. N 3.6, equity risk share 72%. Flags: soft target missed: real_return_target = 2.41% vs [0.03, 0.04]; soft target missed: volatility_band = 4.58% vs [0.08, 0.12]; risk concentration: us_large_cap contributes 64% of risk"
+}

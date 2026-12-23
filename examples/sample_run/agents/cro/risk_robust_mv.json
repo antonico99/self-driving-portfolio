@@ -1,0 +1,63 @@
+{
+  "agent": "pc.B.robust_mv",
+  "method": "Robust Mean-Variance",
+  "revision": 0,
+  "metrics": {
+    "ex_ante_vol": 0.0691700872077301,
+    "backtest_vol": 0.06331835381776374,
+    "var95_monthly": 0.023313268395182232,
+    "cvar95_monthly": 0.03412873714110232,
+    "max_drawdown": -0.1676309313961386,
+    "tracking_error": 0.05969999999999998,
+    "max_weight": 0.3212610351480279,
+    "hhi": 0.16868288820737892,
+    "enb": 2.8015483542200497,
+    "effective_n_assets": 5.928283601420192,
+    "top_risk_contributor": "us_value",
+    "top_risk_share": 0.1932143837796702,
+    "equity_weight": 0.33554489626904405,
+    "equity_risk_share": 0.6793092595868533,
+    "portfolio_duration": 5.825365664836323
+  },
+  "ips": {
+    "hard_ok": true,
+    "hard": {
+      "universe": true,
+      "long_only": true,
+      "max_weight_per_asset": true,
+      "tracking_error_limit": true,
+      "fully_invested": true
+    },
+    "soft": {
+      "real_return_target": {
+        "ok": true,
+        "value": 0.03710768788284567,
+        "target": [
+          0.03,
+          0.04
+        ]
+      },
+      "volatility_band": {
+        "ok": false,
+        "value": 0.0691700872077301,
+        "target": [
+          0.08,
+          0.12
+        ]
+      },
+      "max_drawdown_limit": {
+        "ok": true,
+        "value": -0.1676309313961386,
+        "target": -0.25
+      }
+    },
+    "compliance_score": 0.8500000000000001,
+    "tracking_error": 0.05969999999999998,
+    "ex_ante_vol": 0.0691700872077301,
+    "expected_return": 0.06210768788284567
+  },
+  "flags": [
+    "soft target missed: volatility_band = 6.92% vs [0.08, 0.12]"
+  ],
+  "commentary": "Robust Mean-Variance: vol 6.9%, max DD -16.8%, TE 6.0%, eff. N 5.9, equity risk share 68%. Flags: soft target missed: volatility_band = 6.92% vs [0.08, 0.12]"
+}

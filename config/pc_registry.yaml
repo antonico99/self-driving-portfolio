@@ -1,0 +1,24 @@
+# PC method registry. Grows when a human promotes a researcher-proposed method
+# (python run.py promote <id>); a portfolio review may decommission methods.
+active:
+- equal_weight
+- market_cap
+- inverse_vol
+- inverse_variance
+- vol_targeting
+- max_sharpe
+- black_litterman
+- robust_mv
+- resampled_frontier
+- mean_downside
+- gmv
+- risk_parity
+- hrp
+- max_diversification
+- min_correlation
+- cvar_min
+- max_dd_constrained
+- tail_risk_parity
+- tpa_two_factor
+researcher_added: []
+decommissioned: []

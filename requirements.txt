@@ -1,0 +1,8 @@
+numpy>=1.26
+scipy>=1.11
+pandas>=2.0
+pyyaml>=6.0
+requests>=2.31
+jsonschema>=4.20
+pytest>=8.0
+# optional: yfinance (ETF data)

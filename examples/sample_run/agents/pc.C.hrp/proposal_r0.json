@@ -1,0 +1,73 @@
+{
+  "agent": "pc.C.hrp",
+  "method_id": "hrp",
+  "method": "Hierarchical Risk Parity",
+  "category": "C",
+  "category_name": "Risk-Structured",
+  "reference": "L\u00f3pez de Prado (2016)",
+  "weights": {
+    "us_large_cap": 0.10063684731433838,
+    "us_small_cap": 0.021473189782825503,
+    "us_value": 0.022813047478765378,
+    "us_growth": 0.02346133357269003,
+    "intl_developed": 0.022051229535307814,
+    "emerging_markets": 0.020991098467348906,
+    "short_treasuries": 0.34802216366303274,
+    "intermediate_treasuries": 0.11208773045880514,
+    "long_treasuries": 0.028210973649523984,
+    "ig_corporates": 0.060051717638653,
+    "hy_corporates": 0.027558625456111253,
+    "intl_sovereigns": 0.042046433400914025,
+    "intl_corporates": 0.05139715955659732,
+    "usd_em_debt": 0.026980828417790825,
+    "reits": 0.021597248478810484,
+    "gold": 0.027474053483986408,
+    "commodities": 0.023549949687249636,
+    "cash": 0.019596369957249192
+  },
+  "raw_weights": {
+    "us_large_cap": 0.003743582764259808,
+    "us_small_cap": 0.002285837302118408,
+    "us_value": 0.003917691707732081,
+    "us_growth": 0.004707259526519676,
+    "intl_developed": 0.0029898499144775255,
+    "emerging_markets": 0.0016986832786333066,
+    "short_treasuries": 0.7699389513960865,
+    "intermediate_treasuries": 0.049342682506700146,
+    "long_treasuries": 0.010491994060603027,
+    "ig_corporates": 0.04927182755644981,
+    "hy_corporates": 0.00969747888437162,
+    "intl_sovereigns": 0.027342631271862247,
+    "intl_corporates": 0.03873117180051516,
+    "usd_em_debt": 0.00899376188114739,
+    "reits": 0.0024369322506426015,
+    "gold": 0.009594476046292945,
+    "commodities": 0.004815187851587831,
+    "cash": 0.0
+  },
+  "params": {},
+  "ips_repairs": [
+    "capped single-asset weight at IPS maximum",
+    "blended 13.0% toward 60/40 benchmark to meet TE limit (6.86% -> <= 6%)"
+  ],
+  "stats": {
+    "expected_return": 0.0503213804520157,
+    "ex_ante_vol": 0.05197104742778038,
+    "ex_ante_sharpe": 0.25632310894882887,
+    "tracking_error": 0.059699999999999996,
+    "backtest": {
+      "ann_return": 0.051083218969875555,
+      "ann_vol": 0.04750869174978307,
+      "sharpe": 0.3085936810792618,
+      "max_drawdown": -0.11670232312260187,
+      "var95_monthly": 0.01737679629799583,
+      "cvar95_monthly": 0.02543263900362129
+    },
+    "enb": 2.0868604135812348,
+    "effective_n": 6.300058896804851,
+    "max_weight": 0.34802216366303274
+  },
+  "rationale": "Hierarchical Risk Parity (L\u00f3pez de Prado (2016)) in a late_cycle regime. Largest positions: short_treasuries 35%, intermediate_treasuries 11%, us_large_cap 10%. Ex-ante vol 5.2%, TE 6.0%. IPS repair: capped single-asset weight at IPS maximum; blended 13.0% toward 60/40 benchmark to meet TE limit (6.86% -> <= 6%)",
+  "revision": 0,
+  "revision_note": ""
+}

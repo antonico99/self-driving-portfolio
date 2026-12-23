@@ -1,0 +1,105 @@
+{
+  "asset": "us_small_cap",
+  "name": "US Small Cap",
+  "category": "equity",
+  "expected_return": 0.07909712540628111,
+  "volatility": 0.22125168471284384,
+  "confidence": 0.4999999999999999,
+  "horizon_years": 3,
+  "method_estimates": {
+    "historical_erp": {
+      "estimate": 0.11000000000000001,
+      "confidence": 0.45,
+      "components": {
+        "rf": 0.037,
+        "hist_erp": 0.07300000000000001
+      },
+      "rationale": "Long-run realized ERP over cash plus current risk-free rate."
+    },
+    "regime_adjusted": {
+      "estimate": 0.09540000000000001,
+      "confidence": 0.55,
+      "components": {
+        "rf": 0.037,
+        "erp": 0.07300000000000001,
+        "regime_mult": 0.8
+      },
+      "rationale": "Historical ERP scaled for the late_cycle regime."
+    },
+    "bl_equilibrium": {
+      "estimate": 0.08049271171900915,
+      "confidence": 0.6,
+      "components": {
+        "rf": 0.037,
+        "implied_premium": 0.043492711719009154
+      },
+      "rationale": "Market-implied return from cap weights (delta=2.5)."
+    },
+    "inverse_gordon": {
+      "estimate": 0.08,
+      "confidence": 0.65,
+      "components": {
+        "dividend_yield": 0.015,
+        "buyback_yield": 0.005,
+        "earnings_growth": 0.06,
+        "valuation_change": 0.0
+      },
+      "rationale": "Grinold\u2013Kroner building blocks: yield + growth + valuation change."
+    },
+    "implied_erp": {
+      "estimate": 0.05,
+      "confidence": 0.55,
+      "components": {
+        "earnings_yield": 0.05,
+        "cape": 20.0
+      },
+      "rationale": "CAPE earnings yield as a return proxy."
+    },
+    "survey": {
+      "estimate": 0.075,
+      "confidence": 0.45,
+      "components": {},
+      "rationale": "Consensus / survey forecast."
+    }
+  },
+  "auto_blend": 0.08108173139427863,
+  "judge": {
+    "choice": "custom_blend",
+    "weights": {
+      "historical_erp": 0.09,
+      "regime_adjusted": 0.22000000000000003,
+      "bl_equilibrium": 0.12,
+      "inverse_gordon": 0.26,
+      "implied_erp": 0.22000000000000003,
+      "survey": 0.09
+    },
+    "dispersion": "wide",
+    "rationale": "Method dispersion 6.0% (wide). Late-cycle: tilt to valuation and regime-adjusted methods.",
+    "delta_vs_auto_blend": -0.0019846059879975175,
+    "clamped_to_method_range": false,
+    "source": "offline"
+  },
+  "signals": {
+    "momentum_12_1": 0.5583239233180137,
+    "trend_vs_10m_ma": 0.19448292465043182,
+    "five_year_return_z": 1.3024096631354654,
+    "momentum_signal": 1,
+    "trend_signal": 1,
+    "mean_reversion_signal": -1
+  },
+  "historical_stats": {
+    "ann_return": 0.07738041755601932,
+    "ann_mean_arith": 0.095,
+    "ann_vol": 0.2011378951934944,
+    "max_drawdown": -0.5767215855069738,
+    "vol_3y": 0.19143126445892997,
+    "months": 362,
+    "start": "1996-01-31",
+    "end": "2026-02-28"
+  },
+  "scenarios": {
+    "bear": 0.05,
+    "base": 0.07909712540628111,
+    "bull": 0.11000000000000001
+  }
+}

@@ -1,0 +1,24 @@
+# Point-in-time macro readings consumed by the macro agent.
+# Edit by hand, or let `--fetch-fred` refresh the numeric series (FRED, no API key needed).
+as_of: "2026-03-31"
+indicators:
+  real_gdp_growth_yoy: 0.014        # decelerating
+  real_gdp_growth_prev: 0.021
+  nonfarm_payrolls_chg_k: -25       # turned negative in February
+  unemployment_rate: 0.044
+  unemployment_rate_12m_low: 0.040
+  cpi_yoy: 0.024
+  core_cpi_yoy: 0.025
+  inflation_expectations_5y: 0.028  # expected to re-accelerate after oil shock
+  policy_rate: 0.0375
+  policy_rate_6m_ago: 0.0425
+  yield_curve_10y2y: 0.004
+  hy_spread: 0.032
+  hy_spread_6m_ago: 0.029
+  ism_manufacturing: 48.5
+  financial_conditions_index: 0.1   # >0 tighter than average
+  brent_oil_3m_change: 0.22
+textual_context:
+  - "Oil supply shock from Middle East conflict pushing Brent crude higher"
+  - "Most recent GDP revision shows deceleration"
+  - "Major forecasters place 12-month recession probability around 25–35%"

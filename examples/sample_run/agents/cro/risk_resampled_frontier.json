@@ -1,0 +1,64 @@
+{
+  "agent": "pc.B.resampled_frontier",
+  "method": "Resampled Efficient Frontier",
+  "revision": 0,
+  "metrics": {
+    "ex_ante_vol": 0.057504747746938936,
+    "backtest_vol": 0.052614965811064826,
+    "var95_monthly": 0.01922459218878795,
+    "cvar95_monthly": 0.02828823011399432,
+    "max_drawdown": -0.1294325647070409,
+    "tracking_error": 0.059699999999999975,
+    "max_weight": 0.19255399145564422,
+    "hhi": 0.0929765638353661,
+    "enb": 2.299941427919438,
+    "effective_n_assets": 10.755398551517814,
+    "top_risk_contributor": "us_large_cap",
+    "top_risk_share": 0.18964674590941877,
+    "equity_weight": 0.228519822024273,
+    "equity_risk_share": 0.5605299079523197,
+    "portfolio_duration": 4.13523071019464
+  },
+  "ips": {
+    "hard_ok": true,
+    "hard": {
+      "universe": true,
+      "long_only": true,
+      "max_weight_per_asset": true,
+      "tracking_error_limit": true,
+      "fully_invested": true
+    },
+    "soft": {
+      "real_return_target": {
+        "ok": false,
+        "value": 0.028500316480199656,
+        "target": [
+          0.03,
+          0.04
+        ]
+      },
+      "volatility_band": {
+        "ok": false,
+        "value": 0.057504747746938936,
+        "target": [
+          0.08,
+          0.12
+        ]
+      },
+      "max_drawdown_limit": {
+        "ok": true,
+        "value": -0.1294325647070409,
+        "target": -0.25
+      }
+    },
+    "compliance_score": 0.7000000000000001,
+    "tracking_error": 0.059699999999999975,
+    "ex_ante_vol": 0.057504747746938936,
+    "expected_return": 0.05350031648019966
+  },
+  "flags": [
+    "soft target missed: real_return_target = 2.85% vs [0.03, 0.04]",
+    "soft target missed: volatility_band = 5.75% vs [0.08, 0.12]"
+  ],
+  "commentary": "Resampled Efficient Frontier: vol 5.8%, max DD -12.9%, TE 6.0%, eff. N 10.8, equity risk share 56%. Flags: soft target missed: real_return_target = 2.85% vs [0.03, 0.04]; soft target missed: volatility_band = 5.75% vs [0.08, 0.12]"
+}

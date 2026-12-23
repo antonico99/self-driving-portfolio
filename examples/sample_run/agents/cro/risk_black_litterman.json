@@ -1,0 +1,63 @@
+{
+  "agent": "pc.B.black_litterman",
+  "method": "Black-Litterman",
+  "revision": 0,
+  "metrics": {
+    "ex_ante_vol": 0.07369169358652757,
+    "backtest_vol": 0.06753099863895105,
+    "var95_monthly": 0.024310180260382175,
+    "cvar95_monthly": 0.03601902020674406,
+    "max_drawdown": -0.17593635342592662,
+    "tracking_error": 0.05232160279865021,
+    "max_weight": 0.24475563293857994,
+    "hhi": 0.17072683788643594,
+    "enb": 3.0530367396826814,
+    "effective_n_assets": 5.857309913191152,
+    "top_risk_contributor": "us_large_cap",
+    "top_risk_share": 0.3443502501600517,
+    "equity_weight": 0.41246090522731765,
+    "equity_risk_share": 0.7873355606258331,
+    "portfolio_duration": 6.113687465560625
+  },
+  "ips": {
+    "hard_ok": true,
+    "hard": {
+      "universe": true,
+      "long_only": true,
+      "max_weight_per_asset": true,
+      "tracking_error_limit": true,
+      "fully_invested": true
+    },
+    "soft": {
+      "real_return_target": {
+        "ok": true,
+        "value": 0.03695523920734522,
+        "target": [
+          0.03,
+          0.04
+        ]
+      },
+      "volatility_band": {
+        "ok": false,
+        "value": 0.07369169358652757,
+        "target": [
+          0.08,
+          0.12
+        ]
+      },
+      "max_drawdown_limit": {
+        "ok": true,
+        "value": -0.17593635342592662,
+        "target": -0.25
+      }
+    },
+    "compliance_score": 0.8500000000000001,
+    "tracking_error": 0.05232160279865021,
+    "ex_ante_vol": 0.07369169358652757,
+    "expected_return": 0.06195523920734522
+  },
+  "flags": [
+    "soft target missed: volatility_band = 7.37% vs [0.08, 0.12]"
+  ],
+  "commentary": "Black-Litterman: vol 7.4%, max DD -17.6%, TE 5.2%, eff. N 5.9, equity risk share 79%. Flags: soft target missed: volatility_band = 7.37% vs [0.08, 0.12]"
+}

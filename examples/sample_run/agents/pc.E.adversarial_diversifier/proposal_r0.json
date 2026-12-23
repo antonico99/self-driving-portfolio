@@ -1,0 +1,72 @@
+{
+  "agent": "pc.E.adversarial_diversifier",
+  "method_id": "adversarial_diversifier",
+  "method": "Adversarial Diversifier",
+  "category": "E",
+  "category_name": "Agentic",
+  "reference": "\u2014",
+  "weights": {
+    "us_large_cap": 0.0,
+    "us_small_cap": 0.0,
+    "us_value": 0.4000000000025814,
+    "us_growth": 1.4998154676693673e-14,
+    "intl_developed": 0.06898994864699554,
+    "emerging_markets": 0.4000000000025814,
+    "short_treasuries": 0.0,
+    "intermediate_treasuries": 0.0,
+    "long_treasuries": 0.13101005134775012,
+    "ig_corporates": 0.0,
+    "hy_corporates": 9.998779309334218e-15,
+    "intl_sovereigns": 0.0,
+    "intl_corporates": 0.0,
+    "usd_em_debt": 0.0,
+    "reits": 5.808464388850153e-14,
+    "gold": 0.0,
+    "commodities": 8.518412637112972e-15,
+    "cash": 0.0
+  },
+  "raw_weights": {
+    "us_large_cap": 0.0,
+    "us_small_cap": 0.0,
+    "us_value": 0.4000000000025814,
+    "us_growth": 1.4998154676693673e-14,
+    "intl_developed": 0.06898994864699554,
+    "emerging_markets": 0.4000000000025814,
+    "short_treasuries": 0.0,
+    "intermediate_treasuries": 0.0,
+    "long_treasuries": 0.13101005134775012,
+    "ig_corporates": 0.0,
+    "hy_corporates": 9.998779309334218e-15,
+    "intl_sovereigns": 0.0,
+    "intl_corporates": 0.0,
+    "usd_em_debt": 0.0,
+    "reits": 5.808464388850153e-14,
+    "gold": 0.0,
+    "commodities": 8.518412637112972e-15,
+    "cash": 0.0
+  },
+  "params": {},
+  "ips_repairs": [
+    "not repaired to IPS by design (ensemble ingredient only)"
+  ],
+  "stats": {
+    "expected_return": 0.08550510666846013,
+    "ex_ante_vol": 0.16334782628338465,
+    "ex_ante_sharpe": 0.29694369231648576,
+    "tracking_error": 0.10015784633269205,
+    "backtest": {
+      "ann_return": 0.072929142972735,
+      "ann_vol": 0.1492359264529287,
+      "sharpe": 0.3035657390819478,
+      "max_drawdown": -0.516084387782063,
+      "var95_monthly": 0.06256994988490239,
+      "cvar95_monthly": 0.08942884257438957
+    },
+    "enb": 1.4426887230513048,
+    "effective_n": 2.924632969603353,
+    "max_weight": 0.4000000000025814
+  },
+  "rationale": "Adversarial Diversifier (\u2014) in a late_cycle regime. Largest positions: us_value 40%, emerging_markets 40%, long_treasuries 13%. Ex-ante vol 16.3%, TE 10.0%. IPS repair: not repaired to IPS by design (ensemble ingredient only)",
+  "revision": 0,
+  "revision_note": ""
+}

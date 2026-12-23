@@ -1,0 +1,42 @@
+# Tunable parameters. This is one of the files in the meta agent's DECLARED write set.
+# Changes below the IPS materiality threshold are applied automatically and logged;
+# larger changes are written to runs/_pending_changes/ for human approval.
+
+cma:
+  # confidence multipliers per CMA method (meta agent down-weights methods that mis-forecast)
+  method_confidence_multiplier:
+    historical_erp: 1.0
+    regime_adjusted: 1.0
+    bl_equilibrium: 1.0
+    inverse_gordon: 1.0
+    implied_erp: 1.0
+    survey: 1.0
+    yield_based: 1.0
+    historical: 1.0
+    real_yield_model: 1.0
+    carry_model: 1.0
+  regime_erp_multiplier: {expansion: 1.15, late_cycle: 0.80, recession: 0.60, recovery: 1.30}
+  valuation_tilt_cape_threshold: 30
+  valuation_tilt_weight: 0.60
+
+covariance:
+  shrinkage: auto           # auto = Ledoit–Wolf
+  ewma_halflife_months: 36
+  ewma_blend: 0.30
+  regime_vol_multiplier: {expansion: 0.95, late_cycle: 1.10, recession: 1.30, recovery: 1.05}
+
+review:
+  vote_weight_by_regime: {expansion: 0.35, late_cycle: 0.40, recession: 0.45, recovery: 0.35}
+  metric_weights: {backtest_sharpe: 0.25, ips_compliance: 0.15, diversification: 0.15,
+                   regime_fit: 0.20, estimation_robustness: 0.15, cma_utilization: 0.10}
+  min_families_in_top5: 3
+
+pc:
+  risk_aversion: 4.0
+  vol_target: 0.10
+  adversarial_sharpe_floor: 0.75
+  researcher_min_sharpe_floor: 0.5
+  resample_draws: 200
+  robust_kappa: 0.5
+  max_dd_limit: -0.20
+  cvar_alpha: 0.95

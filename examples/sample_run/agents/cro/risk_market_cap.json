@@ -1,0 +1,63 @@
+{
+  "agent": "pc.A.market_cap",
+  "method": "Market-Cap Weight",
+  "revision": 0,
+  "metrics": {
+    "ex_ante_vol": 0.11111454333827872,
+    "backtest_vol": 0.1014757928023218,
+    "var95_monthly": 0.04328533616557694,
+    "cvar95_monthly": 0.059604762460980835,
+    "max_drawdown": -0.30943435565246735,
+    "tracking_error": 0.03391723139044877,
+    "max_weight": 0.30927835051546393,
+    "hhi": 0.1383250079710915,
+    "enb": 1.5027406534290944,
+    "effective_n_assets": 7.229350749135612,
+    "top_risk_contributor": "us_large_cap",
+    "top_risk_share": 0.4610245230097905,
+    "equity_weight": 0.6082474226804123,
+    "equity_risk_share": 0.9231903150426721,
+    "portfolio_duration": 2.584536082474227
+  },
+  "ips": {
+    "hard_ok": true,
+    "hard": {
+      "universe": true,
+      "long_only": true,
+      "max_weight_per_asset": true,
+      "tracking_error_limit": true,
+      "fully_invested": true
+    },
+    "soft": {
+      "real_return_target": {
+        "ok": true,
+        "value": 0.03826064270761568,
+        "target": [
+          0.03,
+          0.04
+        ]
+      },
+      "volatility_band": {
+        "ok": true,
+        "value": 0.11111454333827872,
+        "target": [
+          0.08,
+          0.12
+        ]
+      },
+      "max_drawdown_limit": {
+        "ok": false,
+        "value": -0.30943435565246735,
+        "target": -0.25
+      }
+    },
+    "compliance_score": 0.8500000000000001,
+    "tracking_error": 0.03391723139044877,
+    "ex_ante_vol": 0.11111454333827872,
+    "expected_return": 0.06326064270761568
+  },
+  "flags": [
+    "soft target missed: max_drawdown_limit = -30.94% vs -0.25"
+  ],
+  "commentary": "Market-Cap Weight: vol 11.1%, max DD -30.9%, TE 3.4%, eff. N 7.2, equity risk share 92%. Flags: soft target missed: max_drawdown_limit = -30.94% vs -0.25"
+}

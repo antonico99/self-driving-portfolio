@@ -1,0 +1,59 @@
+name: Illustrative Multi-Asset Endowment IPS
+version: '2026.03'
+owner: Investment Committee
+universe:
+  equity:
+  - us_large_cap
+  - us_small_cap
+  - us_value
+  - us_growth
+  - intl_developed
+  - emerging_markets
+  fixed_income:
+  - short_treasuries
+  - intermediate_treasuries
+  - long_treasuries
+  - ig_corporates
+  - hy_corporates
+  - intl_sovereigns
+  - intl_corporates
+  - usd_em_debt
+  real_assets:
+  - reits
+  - gold
+  - commodities
+  cash:
+  - cash
+long_only: true
+max_weight_per_asset: 0.4
+objective:
+  real_return_target:
+  - 0.03
+  - 0.04
+  expected_inflation: 0.025
+  volatility_band:
+  - 0.08
+  - 0.12
+  max_drawdown_limit: -0.25
+benchmark:
+  name: 60/40
+  weights:
+    us_large_cap: 0.6
+    intermediate_treasuries: 0.4
+tracking_error_limit: 0.06
+hard_constraints:
+- universe
+- long_only
+- max_weight_per_asset
+- tracking_error_limit
+soft_targets:
+- real_return_target
+- volatility_band
+- max_drawdown_limit
+horizon_years: 3
+rebalancing:
+  frequency: quarterly
+  drift_trigger_abs: 0.05
+escalation:
+  require_committee_response_to_each_flag: true
+  meta_agent_materiality_threshold: 0.1

@@ -1,0 +1,72 @@
+{
+  "agent": "pc.B.max_sharpe",
+  "method_id": "max_sharpe",
+  "method": "Maximum Sharpe Ratio",
+  "category": "B",
+  "category_name": "Return-Optimized",
+  "reference": "Markowitz (1952)",
+  "weights": {
+    "us_large_cap": 0.12293487281271673,
+    "us_small_cap": 0.0,
+    "us_value": 0.16638877020347964,
+    "us_growth": 3.516038703404217e-17,
+    "intl_developed": 6.016952248134847e-17,
+    "emerging_markets": 0.15249769810562147,
+    "short_treasuries": 4.913621636516902e-17,
+    "intermediate_treasuries": 0.24013524075332632,
+    "long_treasuries": 0.3180434181248555,
+    "ig_corporates": 0.0,
+    "hy_corporates": 1.3833830470651629e-16,
+    "intl_sovereigns": 0.0,
+    "intl_corporates": 1.025186355022213e-16,
+    "usd_em_debt": 0.0,
+    "reits": 0.0,
+    "gold": 0.0,
+    "commodities": 0.0,
+    "cash": 7.2311626439878e-17
+  },
+  "raw_weights": {
+    "us_large_cap": 3.161097662405734e-17,
+    "us_small_cap": 0.0,
+    "us_value": 0.20926547851169147,
+    "us_growth": 4.4220864234629905e-17,
+    "intl_developed": 7.56746017082831e-17,
+    "emerging_markets": 0.1917948172041779,
+    "short_treasuries": 6.179812385977996e-17,
+    "intermediate_treasuries": 0.19893970428413021,
+    "long_treasuries": 0.39999999999999997,
+    "ig_corporates": 0.0,
+    "hy_corporates": 1.7398669090169101e-16,
+    "intl_sovereigns": 0.0,
+    "intl_corporates": 1.2893665412937447e-16,
+    "usd_em_debt": 0.0,
+    "reits": 0.0,
+    "gold": 0.0,
+    "commodities": 0.0,
+    "cash": 9.094560342259979e-17
+  },
+  "params": {},
+  "ips_repairs": [
+    "blended 20.5% toward 60/40 benchmark to meet TE limit (7.51% -> <= 6%)"
+  ],
+  "stats": {
+    "expected_return": 0.06715398837675456,
+    "ex_ante_vol": 0.07967139216039347,
+    "ex_ante_sharpe": 0.3784794963297355,
+    "tracking_error": 0.05969999999999999,
+    "backtest": {
+      "ann_return": 0.06721377410733487,
+      "ann_vol": 0.07296759226817887,
+      "sharpe": 0.4315795307653875,
+      "max_drawdown": -0.1997064351293263,
+      "var95_monthly": 0.026532551852448683,
+      "cvar95_monthly": 0.03922384272932233
+    },
+    "enb": 3.155245246060365,
+    "effective_n": 4.4470078303018585,
+    "max_weight": 0.3180434181248555
+  },
+  "rationale": "Maximum Sharpe Ratio (Markowitz (1952)) in a late_cycle regime. Largest positions: long_treasuries 32%, intermediate_treasuries 24%, us_value 17%. Ex-ante vol 8.0%, TE 6.0%. IPS repair: blended 20.5% toward 60/40 benchmark to meet TE limit (7.51% -> <= 6%)",
+  "revision": 0,
+  "revision_note": ""
+}

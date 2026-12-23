@@ -1,0 +1,41 @@
+# Investment Policy Statement — the governing document of the whole pipeline.
+# Written and owned by humans. The meta agent may NEVER modify this file.
+name: "Illustrative Multi-Asset Endowment IPS"
+version: "2026.03"
+owner: "Investment Committee"
+
+# Layer 1 — investment universe (HARD constraint)
+universe:
+  equity: [us_large_cap, us_small_cap, us_value, us_growth, intl_developed, emerging_markets]
+  fixed_income: [short_treasuries, intermediate_treasuries, long_treasuries, ig_corporates,
+                 hy_corporates, intl_sovereigns, intl_corporates, usd_em_debt]
+  real_assets: [reits, gold, commodities]
+  cash: [cash]
+long_only: true
+max_weight_per_asset: 0.40        # HARD
+
+# Layer 2 — objective (SOFT targets: may be missed, but must be flagged and justified)
+objective:
+  real_return_target: [0.030, 0.040]   # CPI + 3–4 %
+  expected_inflation: 0.025
+  volatility_band: [0.08, 0.12]
+  max_drawdown_limit: -0.25
+
+# Layer 3 — active risk budget (HARD constraint)
+benchmark:
+  name: "60/40"
+  weights: {us_large_cap: 0.60, intermediate_treasuries: 0.40}
+tracking_error_limit: 0.06
+
+hard_constraints: [universe, long_only, max_weight_per_asset, tracking_error_limit]
+soft_targets: [real_return_target, volatility_band, max_drawdown_limit]
+
+horizon_years: 3
+rebalancing:
+  frequency: quarterly
+  drift_trigger_abs: 0.05            # off-cycle rebalance if any weight drifts > 5 pp
+
+# Escalation: deviations that must go to the committee
+escalation:
+  require_committee_response_to_each_flag: true
+  meta_agent_materiality_threshold: 0.10   # relative parameter change above which a human must approve

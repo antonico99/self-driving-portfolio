@@ -1,0 +1,64 @@
+{
+  "agent": "pc.A.vol_targeting",
+  "method": "Volatility Targeting",
+  "revision": 0,
+  "metrics": {
+    "ex_ante_vol": 0.056876711160351714,
+    "backtest_vol": 0.05211029211552712,
+    "var95_monthly": 0.02022969084699932,
+    "cvar95_monthly": 0.028313481058086867,
+    "max_drawdown": -0.13170998372938214,
+    "tracking_error": 0.059699999999999996,
+    "max_weight": 0.26103712272943713,
+    "hhi": 0.11384412440577524,
+    "enb": 2.1682226552891413,
+    "effective_n_assets": 8.783940367758413,
+    "top_risk_contributor": "us_large_cap",
+    "top_risk_share": 0.1888649667875984,
+    "equity_weight": 0.2063643502916171,
+    "equity_risk_share": 0.5185574381882783,
+    "portfolio_duration": 3.9938858533689263
+  },
+  "ips": {
+    "hard_ok": true,
+    "hard": {
+      "universe": true,
+      "long_only": true,
+      "max_weight_per_asset": true,
+      "tracking_error_limit": true,
+      "fully_invested": true
+    },
+    "soft": {
+      "real_return_target": {
+        "ok": false,
+        "value": 0.026957357931013663,
+        "target": [
+          0.03,
+          0.04
+        ]
+      },
+      "volatility_band": {
+        "ok": false,
+        "value": 0.056876711160351714,
+        "target": [
+          0.08,
+          0.12
+        ]
+      },
+      "max_drawdown_limit": {
+        "ok": true,
+        "value": -0.13170998372938214,
+        "target": -0.25
+      }
+    },
+    "compliance_score": 0.7000000000000001,
+    "tracking_error": 0.059699999999999996,
+    "ex_ante_vol": 0.056876711160351714,
+    "expected_return": 0.051957357931013665
+  },
+  "flags": [
+    "soft target missed: real_return_target = 2.70% vs [0.03, 0.04]",
+    "soft target missed: volatility_band = 5.69% vs [0.08, 0.12]"
+  ],
+  "commentary": "Volatility Targeting: vol 5.7%, max DD -13.2%, TE 6.0%, eff. N 8.8, equity risk share 52%. Flags: soft target missed: real_return_target = 2.70% vs [0.03, 0.04]; soft target missed: volatility_band = 5.69% vs [0.08, 0.12]"
+}

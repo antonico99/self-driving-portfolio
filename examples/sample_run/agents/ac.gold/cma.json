@@ -1,0 +1,78 @@
+{
+  "asset": "gold",
+  "name": "Gold",
+  "category": "real_assets",
+  "expected_return": 0.06239104388360779,
+  "volatility": 0.17284589017220064,
+  "confidence": 0.5566666666666668,
+  "horizon_years": 3,
+  "method_estimates": {
+    "real_yield_model": {
+      "estimate": 0.0414,
+      "confidence": 0.5,
+      "components": {
+        "inflation": 0.025,
+        "real_yield": 0.017
+      },
+      "rationale": "Inflation plus premium, penalized by real yields."
+    },
+    "historical": {
+      "estimate": 0.05948893321409199,
+      "confidence": 0.4,
+      "components": {},
+      "rationale": "Realized annualized return."
+    },
+    "regime_adjusted": {
+      "estimate": 0.09459999999999999,
+      "confidence": 0.45,
+      "components": {},
+      "rationale": "Defensive premium in late-cycle/recession."
+    },
+    "bl_equilibrium": {
+      "estimate": 0.04530061300026066,
+      "confidence": 0.4,
+      "components": {
+        "implied_premium": 0.008300613000260665
+      },
+      "rationale": "Market-implied return."
+    }
+  },
+  "auto_blend": 0.06010618199185204,
+  "judge": {
+    "choice": "custom_blend",
+    "weights": {
+      "real_yield_model": 0.37037037037037035,
+      "historical": 0.14814814814814814,
+      "regime_adjusted": 0.3333333333333333,
+      "bl_equilibrium": 0.14814814814814814
+    },
+    "dispersion": "moderate",
+    "rationale": "Method dispersion 5.3% (moderate). Late-cycle: tilt to valuation and regime-adjusted methods.",
+    "delta_vs_auto_blend": 0.0022848618917557517,
+    "clamped_to_method_range": false,
+    "source": "offline"
+  },
+  "signals": {
+    "momentum_12_1": 0.20723769357635113,
+    "trend_vs_10m_ma": 0.035827860647567045,
+    "five_year_return_z": -0.23931977113595868,
+    "momentum_signal": 1,
+    "trend_signal": 1,
+    "mean_reversion_signal": 0
+  },
+  "historical_stats": {
+    "ann_return": 0.05948893321409199,
+    "ann_mean_arith": 0.06999999999999999,
+    "ann_vol": 0.1571326274292733,
+    "max_drawdown": -0.3027255474505478,
+    "vol_3y": 0.1586221863688553,
+    "months": 362,
+    "start": "1996-01-31",
+    "end": "2026-02-28"
+  },
+  "scenarios": {
+    "bear": 0.0414,
+    "base": 0.06239104388360779,
+    "bull": 0.09459999999999999
+  }
+}

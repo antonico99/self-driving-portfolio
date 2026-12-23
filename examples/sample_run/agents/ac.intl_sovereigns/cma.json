@@ -1,0 +1,84 @@
+{
+  "asset": "intl_sovereigns",
+  "name": "International Sovereign Bonds",
+  "category": "fixed_income",
+  "expected_return": 0.04055078833905888,
+  "volatility": 0.08719926197047326,
+  "confidence": 0.8311603487069467,
+  "horizon_years": 3,
+  "method_estimates": {
+    "yield_based": {
+      "estimate": 0.03625,
+      "confidence": 0.75,
+      "components": {
+        "yield": 0.03,
+        "default_loss": 0.0,
+        "duration": 7.5,
+        "exp_yield_change": -0.0025,
+        "price_effect_pa": 0.0062499999999999995
+      },
+      "rationale": "Starting yield less expected losses plus duration effect."
+    },
+    "historical": {
+      "estimate": 0.03233924184483361,
+      "confidence": 0.35,
+      "components": {},
+      "rationale": "Realized annualized return over full history."
+    },
+    "regime_adjusted": {
+      "estimate": 0.05260000000000001,
+      "confidence": 0.45,
+      "components": {
+        "excess": 0.01300000000000001,
+        "regime_mult": 0.8
+      },
+      "rationale": "Historical excess return conditioned on regime (duration benefits late-cycle)."
+    },
+    "bl_equilibrium": {
+      "estimate": 0.04205631562761333,
+      "confidence": 0.45,
+      "components": {
+        "implied_premium": 0.005056315627613335
+      },
+      "rationale": "Market-implied return from cap weights."
+    }
+  },
+  "auto_blend": 0.04055078833905888,
+  "judge": {
+    "choice": "auto_blend",
+    "weights": {
+      "yield_based": 0.375,
+      "historical": 0.175,
+      "regime_adjusted": 0.225,
+      "bl_equilibrium": 0.225
+    },
+    "dispersion": "tight",
+    "rationale": "Method dispersion 2.0% (tight). Methods broadly agree: accept auto-blend.",
+    "delta_vs_auto_blend": 0.0,
+    "clamped_to_method_range": false,
+    "source": "offline"
+  },
+  "signals": {
+    "momentum_12_1": 0.026315516809885642,
+    "trend_vs_10m_ma": -0.028096217496933695,
+    "five_year_return_z": -1.9461836735294429,
+    "momentum_signal": 1,
+    "trend_signal": -1,
+    "mean_reversion_signal": 1
+  },
+  "historical_stats": {
+    "ann_return": 0.03233924184483361,
+    "ann_mean_arith": 0.03500000000000001,
+    "ann_vol": 0.07927205633679386,
+    "max_drawdown": -0.3321951365779333,
+    "vol_3y": 0.0895055189592648,
+    "months": 362,
+    "start": "1996-01-31",
+    "end": "2026-02-28"
+  },
+  "scenarios": {
+    "bear": 0.03233924184483361,
+    "base": 0.04055078833905888,
+    "bull": 0.05260000000000001
+  }
+}

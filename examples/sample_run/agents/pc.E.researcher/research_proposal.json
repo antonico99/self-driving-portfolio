@@ -1,0 +1,7 @@
+{
+  "proposed_method": "max_entropy",
+  "name": "Maximum Entropy",
+  "reference": "Bera & Park (2008)",
+  "why_not_spanned": "Maximum Entropy optimises an objective (Maximise Shannon entropy of weights subject to a minimum Sharpe ratio floor.) that none of the registered methods target.",
+  "source": "offline"
+}

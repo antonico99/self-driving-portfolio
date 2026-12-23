@@ -1,0 +1,72 @@
+{
+  "agent": "pc.C.gmv",
+  "method_id": "gmv",
+  "method": "Global Minimum Variance",
+  "category": "C",
+  "category_name": "Risk-Structured",
+  "reference": "Clarke, de Silva & Thorley (2006)",
+  "weights": {
+    "us_large_cap": 0.2025755372881745,
+    "us_small_cap": 1.0846259188916396e-18,
+    "us_value": 2.1499424949044194e-19,
+    "us_growth": 0.027324867788642054,
+    "intl_developed": 0.0,
+    "emerging_markets": 0.0,
+    "short_treasuries": 0.26494964180788366,
+    "intermediate_treasuries": 0.39999999999999997,
+    "long_treasuries": 0.0,
+    "ig_corporates": 0.0009781791417490541,
+    "hy_corporates": 0.0817845982496012,
+    "intl_sovereigns": 4.072740901956137e-18,
+    "intl_corporates": 0.0,
+    "usd_em_debt": 6.700821276165326e-18,
+    "reits": 0.0,
+    "gold": 0.0,
+    "commodities": 0.02238717572394955,
+    "cash": 0.0
+  },
+  "raw_weights": {
+    "us_large_cap": 0.0,
+    "us_small_cap": 1.637482370597968e-18,
+    "us_value": 3.245813023538041e-19,
+    "us_growth": 0.0412529227851615,
+    "intl_developed": 0.0,
+    "emerging_markets": 0.0,
+    "short_treasuries": 0.4,
+    "intermediate_treasuries": 0.39999999999999997,
+    "long_treasuries": 0.0,
+    "ig_corporates": 0.0014767774511027071,
+    "hy_corporates": 0.12347191366864142,
+    "intl_sovereigns": 6.148701880350988e-18,
+    "intl_corporates": 0.0,
+    "usd_em_debt": 1.011636963227016e-17,
+    "reits": 0.0,
+    "gold": 0.0,
+    "commodities": 0.03379838609509441,
+    "cash": 0.0
+  },
+  "params": {},
+  "ips_repairs": [
+    "blended 33.8% toward 60/40 benchmark to meet TE limit (9.01% -> <= 6%)"
+  ],
+  "stats": {
+    "expected_return": 0.049492716122264815,
+    "ex_ante_vol": 0.045809495213214854,
+    "ex_ante_sharpe": 0.2727101895386307,
+    "tracking_error": 0.05970000000000002,
+    "backtest": {
+      "ann_return": 0.05394676890404715,
+      "ann_vol": 0.04161410284070586,
+      "sharpe": 0.41167334933106714,
+      "max_drawdown": -0.08766216752228584,
+      "var95_monthly": 0.014323591879283538,
+      "cvar95_monthly": 0.021039827495495676
+    },
+    "enb": 3.7240860851216864,
+    "effective_n": 3.582012492347659,
+    "max_weight": 0.39999999999999997
+  },
+  "rationale": "Global Minimum Variance (Clarke, de Silva & Thorley (2006)) in a late_cycle regime. Largest positions: intermediate_treasuries 40%, short_treasuries 26%, us_large_cap 20%. Ex-ante vol 4.6%, TE 6.0%. IPS repair: blended 33.8% toward 60/40 benchmark to meet TE limit (9.01% -> <= 6%)",
+  "revision": 0,
+  "revision_note": ""
+}
