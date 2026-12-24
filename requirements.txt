@@ -1,8 +1,9 @@
-numpy>=1.26
-scipy>=1.11
-pandas>=2.0
-pyyaml>=6.0
-requests>=2.31
-jsonschema>=4.20
-pytest>=8.0
+# Pinned to the versions the test suite was run with (Python 3.12+).
+numpy==2.5.5
+scipy==1.18.1
+pandas==3.1.2
+pyyaml==6.0.5
+requests==2.34.2
+jsonschema==4.26.0
+pytest==9.2.0
 # optional: yfinance (ETF data)

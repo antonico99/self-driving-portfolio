@@ -52,9 +52,20 @@ def make_context(run_id: str | None = None, source: str = "auto", as_of: str | N
     return RunContext(run_dir, ips, uni, params, models, md, macro_inputs, seed)
 
 
+def _count_calls(path: Path) -> dict:
+    """How many decisions came from a model, the offline rules, or a fallback after a failure."""
+    by_source, first_error = {}, None
+    if path.exists():
+        for line in path.read_text(encoding="utf-8").splitlines():
+            rec = json.loads(line)
+            by_source[rec["source"]] = by_source.get(rec["source"], 0) + 1
+            first_error = first_error or rec["error"]
+    return {"by_source": by_source, "first_error": first_error}
+
+
 def run_pipeline(ctx: RunContext, workers: int = 8) -> dict:
     t0 = time.time()
-    manifest = {"run_dir": str(ctx.run_dir), "started": time.strftime("%Y-%m-%dT%H:%M:%S"), "seed": ctx.seed,
+    manifest = {"run_id": ctx.run_dir.name, "started": time.strftime("%Y-%m-%dT%H:%M:%S"), "seed": ctx.seed,
                 "data_source": ctx.data.source, "data_range": [str(ctx.data.returns.index[0].date()), str(ctx.data.returns.index[-1].date())],
                 "python": platform.python_version(), "ips_version": ctx.ips.get("version"),
                 "models": {}, "params_snapshot": ctx.params, "pc_registry": load_registry()}
@@ -111,9 +122,14 @@ def run_pipeline(ctx: RunContext, workers: int = 8) -> dict:
     for aid in ["macro", "covariance", "cro", "cio", "strategy_review"] + [f"ac.{a}" for a in ctx.assets] + list(agents):
         manifest["models"][aid] = resolve_model(ctx.models, aid).public()
     manifest["n_agents"] = 1 + len(ctx.assets) + 1 + len(props) + 1 + 1 + 1  # + meta agent (runs between cycles)
+    manifest["llm_calls"] = calls = _count_calls(ctx.run_dir / "llm_calls.jsonl")
     manifest["finished"] = time.strftime("%Y-%m-%dT%H:%M:%S")
     manifest["seconds"] = round(time.time() - t0, 1)
     (ctx.run_dir / "manifest.json").write_text(json.dumps(to_jsonable(manifest), indent=2))
     summary = {"macro": macro, "cio": cio, "review": review, "cmas": cmas}
+    log(f"    decisions by source: {', '.join(f'{k} {v}' for k, v in calls['by_source'].items())}")
+    if calls["by_source"].get("fallback"):
+        log(f"    WARNING: {calls['by_source']['fallback']} model calls failed and used the rule-based fallback. "
+            f"First error: {calls['first_error']}")
     log(f"done in {manifest['seconds']}s -> {ctx.run_dir}")
     return summary

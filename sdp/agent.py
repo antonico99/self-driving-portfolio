@@ -96,7 +96,7 @@ class Agent:
     def emit(self, payload: dict, report_md: str | None = None, name: str = "output") -> dict:
         payload = to_jsonable(payload)
         if self.contract:
-            schema = json.loads((ROOT / "contracts" / self.contract).read_text())
+            schema = json.loads((ROOT / "contracts" / self.contract).read_text(encoding="utf-8"))
             jsonschema.validate(payload, schema)
         (self.out_dir / f"{name}.json").write_text(json.dumps(payload, indent=2), encoding="utf-8")
         if report_md is not None:

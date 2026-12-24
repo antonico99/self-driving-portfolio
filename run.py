@@ -50,7 +50,7 @@ def main():
         if a.fetch_fred:
             import yaml
             from sdp.data import fetch_fred_snapshot
-            snap = yaml.safe_load((ROOT / "config" / "macro_snapshot.yaml").read_text())
+            snap = yaml.safe_load((ROOT / "config" / "macro_snapshot.yaml").read_text(encoding="utf-8"))
             snap["indicators"].update(fetch_fred_snapshot())
             macro_path = ROOT / "config" / "macro_snapshot.fred.yaml"
             macro_path.write_text(yaml.safe_dump(snap, sort_keys=False))

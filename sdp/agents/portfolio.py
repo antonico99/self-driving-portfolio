@@ -35,7 +35,7 @@ def registry_path() -> Path:
 def load_registry() -> dict:
     p = registry_path()
     if p.exists():
-        return yaml.safe_load(p.read_text()) or {}
+        return yaml.safe_load(p.read_text(encoding="utf-8")) or {}
     return {"active": list(M.FIXED), "researcher_added": [], "decommissioned": []}
 
 
@@ -127,7 +127,7 @@ class PCAgent(Agent):
         return self.construct(clamp_params(j.get("params")), j.get("response_to_reviews", ""), revision=1)
 
     def _last(self) -> dict:
-        return json.loads((self.out_dir / "proposal_r0.json").read_text())
+        return json.loads((self.out_dir / "proposal_r0.json").read_text(encoding="utf-8"))
 
 
 class PCResearcherAgent(PCAgent):

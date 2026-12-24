@@ -13,7 +13,8 @@ sys.path.insert(0, str(ROOT))
 from sdp import workflow  # noqa: E402
 from sdp.agents import meta  # noqa: E402
 from sdp.agents.review import assign_reviewers  # noqa: E402
-from sdp.llm import LLMClient  # noqa: E402
+from sdp import llm  # noqa: E402
+from sdp.llm import LLMClient, LLMError, ModelSpec  # noqa: E402
 
 
 @pytest.fixture(scope="module")
@@ -24,7 +25,7 @@ def offline_run(tmp_path_factory):
 
 def test_agent_count_and_outputs(offline_run):
     ctx, s = offline_run
-    man = json.loads((ctx.run_dir / "manifest.json").read_text())
+    man = json.loads((ctx.run_dir / "manifest.json").read_text(encoding="utf-8"))
     assert man["n_agents"] == 44
     assert len(list((ctx.run_dir / "agents").glob("ac.*/cma.json"))) == 18
     assert len(list((ctx.run_dir / "agents").glob("pc.*/proposal_r0.json"))) == 21
@@ -85,7 +86,7 @@ def test_bad_llm_output_falls_back(tmp_path, monkeypatch):
     s = workflow.run_pipeline(ctx)
     assert calls["n"] > 60
     assert s["cio"]["ips_check"]["hard_ok"]
-    log = [json.loads(l) for l in (ctx.run_dir / "llm_calls.jsonl").read_text().splitlines()]
+    log = [json.loads(l) for l in (ctx.run_dir / "llm_calls.jsonl").read_text(encoding="utf-8").splitlines()]
     assert any(r["source"] == "fallback" for r in log)
     assert any(r["source"] == "anthropic" for r in log)    # the judge weights were accepted (then clamped)
 
@@ -100,3 +101,56 @@ def test_param_edit_preserves_comments():
     txt = "cma:\n  # note\n  method_confidence_multiplier:\n    survey: 1.0\n"
     out = meta._apply(txt, "param", {"path": ["cma", "method_confidence_multiplier", "survey"], "old": 1.0, "new": 0.9})
     assert "# note" in out and "survey: 0.9" in out
+
+
+class FakeResponse:
+    def __init__(self, status, body, headers=None):
+        self.status_code, self._body, self.headers = status, body, headers or {}
+        self.text = json.dumps(body)
+
+    def json(self):
+        return self._body
+
+
+def anthropic_client(monkeypatch, responses):
+    sent = []
+
+    def post(url, **kw):
+        sent.append(kw["json"])
+        return responses.pop(0)
+    monkeypatch.setenv("TEST_KEY", "x")
+    monkeypatch.setattr(llm.requests, "post", post)
+    monkeypatch.setattr(llm.time, "sleep", lambda s: None)
+    return LLMClient(ModelSpec(provider="anthropic", base_url="http://x", api_key_env="TEST_KEY")), sent
+
+
+OK = {"stop_reason": "end_turn", "content": [{"type": "thinking", "thinking": ""}, {"type": "text", "text": "hi"}]}
+
+
+def test_no_sampling_parameters_by_default(monkeypatch):
+    """Current Claude models answer HTTP 400 if temperature or top_p is sent."""
+    client, sent = anthropic_client(monkeypatch, [FakeResponse(200, OK)])
+    assert client._complete("s", "p") == "hi"
+    assert not {"temperature", "top_p"} & sent[0].keys()
+
+
+def test_rate_limit_is_retried(monkeypatch):
+    client, sent = anthropic_client(monkeypatch, [FakeResponse(429, {}, {"retry-after": "1"}), FakeResponse(200, OK)])
+    assert client._complete("s", "p") == "hi" and len(sent) == 2
+
+
+def test_rejected_request_is_not_retried_and_keeps_the_message(monkeypatch):
+    client, sent = anthropic_client(monkeypatch, [FakeResponse(400, {"error": "temperature not supported"})])
+    with pytest.raises(LLMError, match="temperature not supported"):
+        client._complete("s", "p")
+    assert len(sent) == 1
+
+
+def test_failed_model_calls_are_reported(tmp_path, monkeypatch, capsys):
+    def fail(self, system, prompt):
+        raise LLMError("HTTP 400: nope")
+    monkeypatch.setattr(LLMClient, "_complete", fail)
+    ctx = workflow.make_context("t-fail", "synthetic", provider="anthropic", runs_dir=tmp_path)
+    workflow.run_pipeline(ctx)
+    assert "WARNING" in capsys.readouterr().out
+    assert json.loads((ctx.run_dir / "manifest.json").read_text(encoding="utf-8"))["llm_calls"]["by_source"]["fallback"] > 60

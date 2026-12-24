@@ -57,7 +57,7 @@ class MetaAgent(Agent):
             rd = run.parents[2]
             if rd.name.startswith("_"):
                 continue
-            macro = json.loads(run.read_text())
+            macro = json.loads(run.read_text(encoding="utf-8"))
             t0 = pd.Timestamp(macro["as_of"]) + pd.offsets.MonthEnd(0)
             fwd = R.loc[R.index > t0].iloc[:36]
             if len(fwd) < 12:
@@ -69,7 +69,7 @@ class MetaAgent(Agent):
             eqp = (1 + back["us_large_cap"]).prod() - 1
             real_reg = realized_regime(eq12, bd12, eqp)
             for cma_p in (rd / "agents").glob("ac.*/cma.json"):
-                c = json.loads(cma_p.read_text())
+                c = json.loads(cma_p.read_text(encoding="utf-8"))
                 a = c["asset"]
                 nxt12 = (1 + fwd[a].iloc[:12]).prod() - 1 - (1 + fwd["cash"].iloc[:12]).prod() + 1
                 for m, v in c["method_estimates"].items():
@@ -103,7 +103,7 @@ class MetaAgent(Agent):
 
         # ---------------------------------------------- research + decide changes
         params_path = ROOT / "config" / "method_params.yaml"
-        params = yaml.safe_load(params_path.read_text())
+        params = yaml.safe_load(params_path.read_text(encoding="utf-8"))
         mult = params["cma"]["method_confidence_multiplier"]
         med = float(by_method.median())
         proposed = {}
@@ -197,7 +197,7 @@ def _apply(text: str, kind: str, spec: dict) -> str:
 
 def approve(change_id: str):
     p = META_DIR / "pending" / f"{change_id}.json"
-    rec = json.loads(p.read_text())
+    rec = json.loads(p.read_text(encoding="utf-8"))
     assert rec["file"] in WRITABLE and rec["file"] not in FORBIDDEN
     path = ROOT / rec["file"]
     path.write_text(_apply(path.read_text(encoding="utf-8"), rec["kind"], rec["spec"]), encoding="utf-8")

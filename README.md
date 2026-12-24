@@ -1,13 +1,33 @@
-# Self-Driving Portfolio — reference implementation
+# Self-Driving Portfolio
 
-A working implementation of the 44-agent strategic asset allocation (SAA) architecture from
-Ang, Azimbayev & Kim, *"The Self-Driving Portfolio: Agentic Architecture for Institutional Asset Management"* (2026).
+[![CI](https://github.com/antonico99/self-driving-portfolio/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/antonico99/self-driving-portfolio/actions/workflows/ci.yml)
+![python](https://img.shields.io/badge/python-3.12+-blue)
+![license](https://img.shields.io/badge/license-MIT-green)
+
+**44 AI agents that prepare an investment committee's asset allocation**, from the economic outlook to a board memo. They forecast returns, build 21 competing portfolios, review and vote on each other's work, and recommend one within strict investment rules. See a [finished board memo](examples/sample_run/BOARD_MEMO.md).
+
+This is an independent implementation of the paper [*The Self-Driving Portfolio: Agentic Architecture for Institutional Asset Management*](https://arxiv.org/abs/2604.02279) by Ang, Azimbayev and Kim (2026). It is not affiliated with the authors.
+
+> **Not investment advice.** The default market data is synthetic and the sample run uses the rule-based offline mode, so its numbers demonstrate the process, not performance.
+
+**What to look at**
+
+- **The model never does the maths:** Python computes every number; the LLM only judges, interprets and writes.
+- **Guardrails in code:** every model decision is validated. Invalid output falls back to a rule, and hard investment limits can't be overridden.
+- **Failures are visible:** each run reports how many decisions came from a model, a rule or a fallback.
+- **Audit trail:** every prompt, answer, parameter and seed is saved with the run.
+- **Human approval:** the self-improvement agent can propose changes, but larger ones wait for a person and the investment policy is never editable.
+
+## Quick start
 
 ```
-python run.py run                        # whole pipeline, offline, ~2 seconds, no API key
-python run.py run --provider anthropic   # LLM-as-judge steps on Claude (export ANTHROPIC_API_KEY=…)
-python -m pytest -q                      # 8 end-to-end + governance tests
+pip install -r requirements.txt
+python run.py run                        # whole pipeline, offline, a few seconds, no API key
+python run.py run --provider anthropic   # LLM judgments on Claude (set ANTHROPIC_API_KEY)
+python -m pytest -q
 ```
+
+A run with a real model makes over 100 calls and sends roughly 350,000 input tokens, so check the price of the model in `config/models.yaml` first.
 
 Output lands in `runs/<run-id>/`. Start with `BOARD_MEMO.md`. `examples/sample_run/` holds a complete run.
 
@@ -104,3 +124,7 @@ config/               IPS, universe, macro snapshot, models, params, PC registry
 tests/                pytest suite
 examples/sample_run/  one complete offline run
 ```
+
+## Background and license
+
+The code was written with Claude (Anthropic), working from the paper. Released under the [MIT License](LICENSE); the paper belongs to its authors.

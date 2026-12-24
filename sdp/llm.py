@@ -23,10 +23,10 @@ import requests
 @dataclass
 class ModelSpec:
     provider: str = "offline"
-    model: str = "claude-opus-5-5"
-    temperature: float = 0.0
-    top_p: float = 1.0
-    max_tokens: int = 2000
+    model: str = "claude-haiku-5-5"
+    temperature: float | None = None  # sent only if set: current Claude models reject it
+    top_p: float | None = None
+    max_tokens: int = 8000  # includes thinking tokens
     seed: int = 0
     web_search: bool = False
     base_url: str = ""
@@ -35,7 +35,13 @@ class ModelSpec:
     def public(self) -> dict:
         d = self.__dict__.copy()
         d.pop("api_key_env", None)
+        if self.provider == "offline":
+            d["model"] = "none (rule-based)"
         return d
+
+    def sampling(self) -> dict:
+        """Only the sampling parameters that were set explicitly."""
+        return {k: v for k, v in (("temperature", self.temperature), ("top_p", self.top_p)) if v is not None}
 
 
 def resolve_model(models_cfg: dict, agent_id: str) -> ModelSpec:
@@ -53,6 +59,26 @@ def resolve_model(models_cfg: dict, agent_id: str) -> ModelSpec:
 
 class LLMError(RuntimeError):
     pass
+
+
+RETRY_STATUS = {429, 500, 502, 503, 529}
+MAX_ATTEMPTS = 4
+
+
+def _post(url: str, **kw) -> dict:
+    """POST with retries on rate limits and overload. Errors carry the provider's own message."""
+    for attempt in range(1, MAX_ATTEMPTS + 1):
+        r = requests.post(url, **kw)
+        if r.status_code < 400:
+            return r.json()
+        if r.status_code not in RETRY_STATUS or attempt == MAX_ATTEMPTS:
+            raise LLMError(f"HTTP {r.status_code}: {r.text[:300]}")
+        try:
+            wait = float(r.headers.get("retry-after", ""))
+        except ValueError:
+            wait = 2.0 ** attempt
+        time.sleep(min(wait, 60))
+    raise LLMError("unreachable")
 
 
 @dataclass
@@ -112,31 +138,30 @@ class LLMClient:
                 raise LLMError("ANTHROPIC_API_KEY not set")
             body: dict[str, Any] = {
                 "model": self.spec.model, "max_tokens": self.spec.max_tokens,
-                "temperature": self.spec.temperature, "system": system,
+                "system": system, **self.spec.sampling(),
                 "messages": [{"role": "user", "content": prompt}],
             }
             if self.spec.web_search:
                 body["tools"] = [{"type": "web_search_20250305", "name": "web_search", "max_uses": 5}]
-            r = requests.post(self.spec.base_url, timeout=180, json=body, headers={
+            data = _post(self.spec.base_url, timeout=180, json=body, headers={
                 "x-api-key": key, "anthropic-version": "2023-06-01", "content-type": "application/json"})
-            r.raise_for_status()
-            return "".join(b.get("text", "") for b in r.json()["content"] if b.get("type") == "text")
+            if data.get("stop_reason") in ("max_tokens", "refusal"):
+                raise LLMError(f"incomplete answer: stop_reason={data['stop_reason']}")
+            return "".join(b.get("text", "") for b in data["content"] if b.get("type") == "text")
         if p == "openai":
             if not key:
                 raise LLMError("OPENAI_API_KEY not set")
-            r = requests.post(self.spec.base_url, timeout=180, headers={"Authorization": f"Bearer {key}"}, json={
-                "model": self.spec.model, "temperature": self.spec.temperature, "top_p": self.spec.top_p,
+            data = _post(self.spec.base_url, timeout=180, headers={"Authorization": f"Bearer {key}"}, json={
+                "model": self.spec.model, **self.spec.sampling(),
                 "seed": self.spec.seed, "max_completion_tokens": self.spec.max_tokens,
                 "messages": [{"role": "system", "content": system}, {"role": "user", "content": prompt}]})
-            r.raise_for_status()
-            return r.json()["choices"][0]["message"]["content"]
+            return data["choices"][0]["message"]["content"]
         if p == "ollama":
-            r = requests.post(self.spec.base_url, timeout=600, json={
+            data = _post(self.spec.base_url, timeout=600, json={
                 "model": self.spec.model, "stream": False,
-                "options": {"temperature": self.spec.temperature, "top_p": self.spec.top_p, "seed": self.spec.seed},
+                "options": {**self.spec.sampling(), "seed": self.spec.seed},
                 "messages": [{"role": "system", "content": system}, {"role": "user", "content": prompt}]})
-            r.raise_for_status()
-            return r.json()["message"]["content"]
+            return data["message"]["content"]
         raise LLMError(f"unknown provider {p}")
 
     def _log(self, agent_id, system, prompt, raw, out, source, err, secs):

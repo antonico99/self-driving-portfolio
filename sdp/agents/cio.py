@@ -189,7 +189,7 @@ class CIOAgent(Agent):
         runs = sorted(p for p in self.ctx.run_dir.parent.glob("*/agents/cio/allocation.json") if self.ctx.run_dir not in p.parents)
         if not runs:
             return None
-        return json.loads(Path(runs[-1]).read_text())["weights"]
+        return json.loads(Path(runs[-1]).read_text(encoding="utf-8"))["weights"]
 
     def _board_memo(self, o, macro, review, I) -> str:
         ips = self.ctx.ips
