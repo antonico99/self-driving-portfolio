@@ -123,12 +123,27 @@ class CIOAgent(Agent):
         def validate(o):
             assert o["selected"] in diag and diag[o["selected"]]["hard_ok"]
             return o
+        # The model must not have to compare the candidates itself: it once called a drawdown "the shallowest" that ranked third.
+        def rank(key, k, best=max):
+            values = sorted((round(diag[x][key], 6) for x in pool), reverse=best is max)
+            return f"{values.index(round(diag[k][key], 6)) + 1} of {len(pool)}"
+        for k, d in diag.items():
+            d["eligible"] = k in pool
+            d["rank_among_eligible"] = ({"backtest_sharpe": rank("backtest_sharpe", k), "shallowest_drawdown": rank("max_drawdown", k),
+                                         "expected_return": rank("expected_return", k), "effective_n": rank("effective_n", k),
+                                         "closest_to_centroid": rank("distance_to_centroid", k, min)} if k in pool else None)
         table = {k: {kk: (round(vv, 4) if isinstance(vv, float) else vv) for kk, vv in v.items() if kk != "weights"} for k, v in diag.items()}
         j = self.llm.judge(agent_id=self.agent_id, system=self.system_prompt(),
                            prompt=(f"Macro view: {json.dumps({k: macro[k] for k in ('regime', 'confidence', 'stagflation_risk', 'narrative')})}\n"
                                    f"Strategy-review ranking: {json.dumps(review['ranking'])}\n"
                                    f"Dissent reports: {json.dumps(review['dissent_reports'])}\n"
                                    f"Ensemble diagnostics (computed by code): {json.dumps(table, indent=1)}\n"
+                                   "method_weight_entropy: how evenly weight is spread over the methods (1 = equally). It does not say whether methods agree.\n"
+                                   f"Tracking-error limit: {ctx.ips['tracking_error_limit']:.0%}. It is binding only for a candidate at the limit.\n"
+                                   "The strategy-review ranking ranks single methods, not these candidates.\n"
+                                   "Say 'highest', 'lowest' or 'shallowest' only where rank_among_eligible is 1.\n"
+                                   "Your text goes into the memo unchanged. Write for non-technical trustees: short sentences, explain technical terms, "
+                                   "no code names.\n"
                                    "IPS hard constraints are non-negotiable. Select one candidate. "
                                    "Return JSON {selected, rationale (<=200 words), what_would_invalidate: [..], key_assumptions: [..]}."),
                            fallback=fallback, validate=validate)
@@ -199,7 +214,8 @@ class CIOAgent(Agent):
         log = self.ctx.run_dir / "llm_calls.jsonl"
         sources = [json.loads(line)["source"] for line in log.read_text(encoding="utf-8").splitlines()] if log.exists() else []
         by_model = sum(s not in ("offline", "fallback") for s in sources)
-        how = (f"A language model made {by_model} of the {len(sources)} decisions, fixed rules made the rest."
+        how = ("A language model made all judgment calls, within limits enforced by code." if sources and by_model == len(sources) else
+               f"A language model made {by_model} of the {len(sources)} decisions, fixed rules made the rest."
                if by_model else "All decisions were made by fixed rules, without a language model.")
         return f"> {market} {how} Not investment advice."
 
@@ -210,12 +226,16 @@ class CIOAgent(Agent):
         top = o["allocation"][:5]
         dev = "".join(f"- **{d['target']}** — {d['explanation']}  \n  *Committee response required:* ☐ accept ☐ reject ☐ amend\n"
                       for d in o["deviations_for_committee"]) or "- None. All soft targets met.\n"
-        chg = ("".join(f"- {a}: {d:+.1%}\n" for a, d in sorted(o["changes_since_last_review"].items(), key=lambda x: -abs(x[1]))[:6])
-               if o["changes_since_last_review"] else "- First review: no prior allocation on record.\n")
+        names = {x["asset"]: x["name"] for x in o["allocation"]}
+        moved = sorted(((a, d) for a, d in (o["changes_since_last_review"] or {}).items() if abs(d) >= 0.0005), key=lambda x: -abs(x[1]))
+        chg = ("- First review: no prior allocation on record.\n" if o["changes_since_last_review"] is None else
+               "".join(f"- {names[a]}: {d * 100:+.1f} percentage points\n" for a, d in moved[:6]) or "- No changes.\n")
         dissent = "".join(f"- {d['method']} (bottom-flagged by {d['bottom_flags']} agents)\n" for d in review["dissent_reports"]) or "- None\n"
         mw = o["method_weights"] or {}
         top_mw = sorted(mw.items(), key=lambda x: -x[1])[:5]
-        fallback_memo = f"""# Board Memo — Strategic Asset Allocation Recommendation
+        # Assembled by code from the numbers above and the CIO's own text. A model used to rewrite the finished memo,
+        # which changed the meaning of some statements after they had been checked.
+        return f"""# Board Memo — Strategic Asset Allocation Recommendation
 
 **As of:** {macro['as_of']} · **Prepared by:** CIO agent (agentic SAA pipeline) · **For:** {ips['owner']}
 
@@ -257,7 +277,7 @@ Largest positions: {', '.join(f"{x['name']} {x['weight']:.1%}" for x in top)}.
 ## 7. What would make this portfolio no longer valid
 {''.join(f'- {a}' + chr(10) for a in o['what_would_invalidate'])}
 ## 8. Key risks to monitor and rebalancing plan
-- Rebalance **{ips['rebalancing']['frequency']}**; off-cycle rebalance if any weight drifts more than {ips['rebalancing']['drift_trigger_abs']:.0%} from target, or if ex-ante TE approaches {ips['tracking_error_limit']:.0%}.
+- Rebalance **{ips['rebalancing']['frequency']}**; off-cycle rebalance if any weight drifts more than {ips['rebalancing']['drift_trigger_abs'] * 100:.0f} percentage points from target, or if ex-ante TE approaches {ips['tracking_error_limit']:.0%}.
 {''.join(f'- {r}' + chr(10) for r in macro.get('key_risks', []))}
 ## 9. Dissenting views
 {dissent}
@@ -270,7 +290,3 @@ Hard constraints (universe, long-only, max weight {ips['max_weight_per_asset']:.
 ---
 *Backtest figures apply today's weights to history and are in-sample; LLM-based judgments cannot be cleanly backtested (look-ahead bias, non-determinism). Read as process evidence, not performance evidence. Full audit trail: `agents/`, `llm_calls.jsonl`, `manifest.json`.*
 """
-        return self.llm.write(agent_id=self.agent_id + ".memo", system=self.system_prompt(),
-                              prompt=("Rewrite this board memo for non-technical trustees. Keep every number, table, "
-                                      "section and the committee response checkboxes exactly; improve clarity only.\n\n" + fallback_memo),
-                              fallback=lambda: fallback_memo)

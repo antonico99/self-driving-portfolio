@@ -114,23 +114,6 @@ class LLMClient:
         out.setdefault("_source", source)
         return out
 
-    def write(self, *, agent_id: str, system: str, prompt: str, fallback: Callable[[], str]) -> str:
-        """Free-text narrative (memos, reports)."""
-        t0 = time.time()
-        source, err = "offline", None
-        if self.spec.provider == "offline":
-            text = fallback()
-        else:
-            try:
-                text = self._complete(system, prompt)
-                source = self.spec.provider
-            except Exception as e:  # noqa: BLE001
-                err = f"{type(e).__name__}: {e}"
-                text, source = fallback(), "fallback"
-        self._log(agent_id, system, prompt, None if source != self.spec.provider else text,
-                  {"chars": len(text)}, source, err, time.time() - t0)
-        return text
-
     # --------------------------------------------------------------- providers
     def _complete(self, system: str, prompt: str) -> str:
         p = self.spec.provider

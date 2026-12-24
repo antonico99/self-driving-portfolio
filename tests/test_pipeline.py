@@ -7,12 +7,14 @@ from pathlib import Path
 
 import numpy as np
 import pytest
+import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from sdp import workflow  # noqa: E402
 from sdp.agents import meta  # noqa: E402
+from sdp.agents.macro import with_units  # noqa: E402
 from sdp.agents.review import assign_reviewers  # noqa: E402
 from sdp import llm  # noqa: E402
 from sdp.llm import LLMClient, LLMError, ModelSpec  # noqa: E402
@@ -171,3 +173,17 @@ def test_parallel_agents_do_not_corrupt_the_log(tmp_path):
         list(pool.map(write, range(8)))
     lines = log.read_text(encoding="utf-8").splitlines()
     assert len(lines) == 160 and all(json.loads(line)["source"] == "offline" for line in lines)
+
+
+def test_macro_indicators_carry_their_units():
+    """Claude once read hy_spread 0.032 as 32bp; it is 320bp."""
+    shown = with_units(yaml.safe_load((ROOT / "config" / "macro_snapshot.yaml").read_text(encoding="utf-8"))["indicators"])
+    assert "= 320bp" in shown["hy_spread"] and shown["hy_spread_6m_change"] == "+30bp"
+    assert "= 40bp" in shown["yield_curve_10y2y"] and shown["policy_rate"] == "3.75%"
+
+
+def test_cio_is_told_how_candidates_rank(offline_run):
+    ctx, s = offline_run
+    ens = {k: v for k, v in s["cio"]["ensembles"].items() if v["eligible"]}
+    first = [k for k, v in ens.items() if v["rank_among_eligible"]["shallowest_drawdown"].startswith("1 of")]
+    assert first and ens[first[0]]["max_drawdown"] == max(v["max_drawdown"] for v in ens.values())

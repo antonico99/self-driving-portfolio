@@ -35,6 +35,24 @@ def score_dimensions(ind: dict) -> dict:
             "growth_momentum": _clip(0.5 * g_mom + 0.5 * payrolls), "sahm_gap": float(sahm)}
 
 
+def with_units(ind: dict) -> dict:
+    """Indicators as text with units. A bare 0.032 was once reported as a spread of 32bp instead of 320bp."""
+    def fmt(k, v):
+        if k == "nonfarm_payrolls_chg_k":
+            return f"{v * 1000:+,.0f} jobs"
+        if k in ("ism_manufacturing", "financial_conditions_index"):
+            return f"{v:g} (index)"
+        if k.startswith(("hy_spread", "yield_curve")):
+            return f"{v * 100:.2f} percentage points = {v * 1e4:.0f}bp"
+        return f"{v * 100:.2f}%"
+    out = {k: fmt(k, v) for k, v in ind.items()}
+    for name, now, before in (("policy_rate_6m_change", "policy_rate", "policy_rate_6m_ago"),
+                              ("hy_spread_6m_change", "hy_spread", "hy_spread_6m_ago"),
+                              ("unemployment_rise_from_12m_low", "unemployment_rate", "unemployment_rate_12m_low")):
+        out[name] = f"{(ind[now] - ind[before]) * 1e4:+.0f}bp"
+    return out
+
+
 def regime_probabilities(s: dict) -> dict:
     g, i, p, f, m = s["growth"], s["inflation"], s["monetary_policy"], s["financial_conditions"], s["growth_momentum"]
     in_band = 1.0 if -1.2 < g < 0.5 else 0.0
@@ -87,13 +105,14 @@ class MacroAgent(Agent):
             o["confidence"] = float(np.clip(float(o["confidence"]), 0, 1))
             return o
 
-        prompt = (f"Indicators (as of {self.ctx.macro_inputs.get('as_of')}):\n{json.dumps(ind, indent=1)}\n"
+        prompt = (f"Indicators (as of {self.ctx.macro_inputs.get('as_of')}):\n{json.dumps(with_units(ind), indent=1)}\n"
                   f"Textual context: {json.dumps(text)}\n"
                   f"Code-computed dimension scores: {json.dumps(scores)}\n"
                   f"Code-computed regime probabilities: {json.dumps(probs)}\n"
                   f"Recession probability (model): {rec_p:.2f}\n"
                   "Decide the regime. Return JSON: {regime, confidence (0-1), confidence_label, "
                   "stagflation_risk (bool), narrative (<=150 words), key_risks (list)}. "
+                  "Copy numbers and units exactly as given above. "
                   "If you have web search, check for newer readings and mention them in the narrative.")
         j = self.llm.judge(agent_id=self.agent_id, system=self.system_prompt(), prompt=prompt,
                            fallback=fallback, validate=validate)
