@@ -3,21 +3,21 @@
   "method": "Mean-Downside Risk (Sortino)",
   "revision": 0,
   "metrics": {
-    "ex_ante_vol": 0.08169683937710638,
-    "backtest_vol": 0.07480258989334669,
-    "var95_monthly": 0.027279860388821228,
-    "cvar95_monthly": 0.04011257142001001,
-    "max_drawdown": -0.20357080993262844,
-    "tracking_error": 0.059699999999999996,
-    "max_weight": 0.33088678214255374,
-    "hhi": 0.22890987773107802,
-    "enb": 3.1014199864831062,
-    "effective_n_assets": 4.368531449633616,
-    "top_risk_contributor": "emerging_markets",
-    "top_risk_share": 0.32186245241149264,
-    "equity_weight": 0.45648986256415236,
-    "equity_risk_share": 0.7930011387889573,
-    "portfolio_duration": 7.011782398993181
+    "ex_ante_vol": 0.0716436421254325,
+    "backtest_vol": 0.06553316736954314,
+    "var95_monthly": 0.023001310769758126,
+    "cvar95_monthly": 0.03498729118956167,
+    "max_drawdown": -0.17429535058399837,
+    "tracking_error": 0.05969999999999999,
+    "max_weight": 0.3999999999999994,
+    "hhi": 0.25320977797817734,
+    "enb": 3.0295729409159113,
+    "effective_n_assets": 3.9492945651023956,
+    "top_risk_contributor": "us_value",
+    "top_risk_share": 0.39542844089327606,
+    "equity_weight": 0.40074031783249914,
+    "equity_risk_share": 0.7845136770855672,
+    "portfolio_duration": 5.911275277309759
   },
   "ips": {
     "hard_ok": true,
@@ -31,15 +31,15 @@
     "soft": {
       "real_return_target": {
         "ok": true,
-        "value": 0.04304379841637911,
+        "value": 0.038571939379622104,
         "target": [
           0.03,
           0.04
         ]
       },
       "volatility_band": {
-        "ok": true,
-        "value": 0.08169683937710638,
+        "ok": false,
+        "value": 0.0716436421254325,
         "target": [
           0.08,
           0.12
@@ -47,15 +47,17 @@
       },
       "max_drawdown_limit": {
         "ok": true,
-        "value": -0.20357080993262844,
+        "value": -0.17429535058399837,
         "target": -0.25
       }
     },
-    "compliance_score": 1.0,
-    "tracking_error": 0.059699999999999996,
-    "ex_ante_vol": 0.08169683937710638,
-    "expected_return": 0.06804379841637911
+    "compliance_score": 0.8500000000000001,
+    "tracking_error": 0.05969999999999999,
+    "ex_ante_vol": 0.0716436421254325,
+    "expected_return": 0.0635719393796221
   },
-  "flags": [],
-  "commentary": "Mean-Downside Risk (Sortino): vol 8.2%, max DD -20.4%, TE 6.0%, eff. N 4.4, equity risk share 79%. No flags."
+  "flags": [
+    "soft target missed: volatility_band = 7.16% vs [0.08, 0.12]"
+  ],
+  "commentary": "Mean-Downside Risk (Sortino): vol 7.2%, max DD -17.4%, TE 6.0%, eff. N 3.9, equity risk share 78%. Flags: soft target missed: volatility_band = 7.16% vs [0.08, 0.12]"
 }

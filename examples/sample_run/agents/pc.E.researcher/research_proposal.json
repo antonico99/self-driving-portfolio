@@ -1,7 +1,7 @@
 {
-  "proposed_method": "max_entropy",
-  "name": "Maximum Entropy",
-  "reference": "Bera & Park (2008)",
-  "why_not_spanned": "Maximum Entropy optimises an objective (Maximise Shannon entropy of weights subject to a minimum Sharpe ratio floor.) that none of the registered methods target.",
-  "source": "offline"
+  "proposed_method": "min_tail_dependence",
+  "name": "Minimum Tail Dependence",
+  "reference": "Lower-tail co-exceedance minimisation",
+  "why_not_spanned": "The registry controls portfolio-level tail risk (cvar_min, max_dd_constrained) and per-asset tail contribution (tail_risk_parity), but no registered method penalises joint crash co-exceedance between holdings. Its objective is to minimise the probability that several holdings fall in their lower tail on the same scenarios. Risk-structured methods (gmv, risk_parity, hrp, max_diversification, min_correlation) work on linear covariance or correlation, which understates dependence in the left tail. Late-cycle regimes are where stock-bond and credit-equity co-crashes occur, so this objective is most relevant now.",
+  "source": "anthropic"
 }

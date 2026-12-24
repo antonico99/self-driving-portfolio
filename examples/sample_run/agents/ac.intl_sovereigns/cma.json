@@ -52,11 +52,11 @@
       "regime_adjusted": 0.225,
       "bl_equilibrium": 0.225
     },
-    "dispersion": "tight",
-    "rationale": "Method dispersion 2.0% (tight). Methods broadly agree: accept auto-blend.",
+    "dispersion": 0.0203,
+    "rationale": "Dispersion across the four methods is 2.0 pp (0.0323 to 0.0526), which is tight under the judge rule, so the confidence-weighted auto-blend is accepted. The weights above are the normalized confidence weights (0.75, 0.35, 0.45, 0.45 over a sum of 2.00), and they reproduce the auto-blend of about 4.06%. Regime context is late-cycle with stagflation risk flagged. Late-cycle favours the valuation-anchored yield-based method, which is weighted highest. The regime-adjusted estimate (5.26%) is the most optimistic and rests on a historical excess conditioned on a duration benefit, so it is kept at a moderate weight rather than dominating. Stagflation risk argues against over-weighting the regime-adjusted result, and the blend stays close to the starting yield. Signals are mixed: momentum is positive, trend is negative, and mean reversion fires long (z = -1.95, a stretched 5-year return), which is consistent with a modest rather than aggressive expected return and does not override the blend. The main unmodelled risk is unhedged currency exposure: the dollar sensitivity is negative, and none of the four methods prices FX translation, so the estimate is a local-currency-style return and may overstate or understate USD outcomes. This should be flagged to the committee. No clamping is needed, since the blend lies inside the method range.",
     "delta_vs_auto_blend": 0.0,
     "clamped_to_method_range": false,
-    "source": "offline"
+    "source": "anthropic"
   },
   "signals": {
     "momentum_12_1": 0.026315516809885642,

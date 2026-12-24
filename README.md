@@ -4,11 +4,11 @@
 ![python](https://img.shields.io/badge/python-3.12+-blue)
 ![license](https://img.shields.io/badge/license-MIT-green)
 
-**44 AI agents that prepare an investment committee's asset allocation**, from the economic outlook to a board memo. They forecast returns, build 21 competing portfolios, review and vote on each other's work, and recommend one within strict investment rules. See a [finished board memo](examples/sample_run/BOARD_MEMO.md).
+**44 AI agents that prepare an investment committee's asset allocation**, from the economic outlook to a board memo. They forecast returns, build 21 competing portfolios, review and vote on each other's work, and recommend one within strict investment rules. See a [finished board memo](examples/sample_run/BOARD_MEMO.md), written with Claude, and a [review of what it got right and wrong](examples/sample_run/REVIEW.md).
 
 This is an independent implementation of the paper [*The Self-Driving Portfolio: Agentic Architecture for Institutional Asset Management*](https://arxiv.org/abs/2604.02279) by Ang, Azimbayev and Kim (2026). It is not affiliated with the authors.
 
-> **Not investment advice.** The default market data is synthetic and the sample run uses the rule-based offline mode, so its numbers demonstrate the process, not performance.
+> **Not investment advice.** The default market data is synthetic, also in the sample run, so its numbers demonstrate the process, not performance.
 
 **What to look at**
 
@@ -29,7 +29,7 @@ python -m pytest -q
 
 A run with a real model makes over 100 calls and sends roughly 350,000 input tokens, so check the price of the model in `config/models.yaml` first.
 
-Output lands in `runs/<run-id>/`. Start with `BOARD_MEMO.md`. `examples/sample_run/` holds a complete run.
+Output lands in `runs/<run-id>/`. Start with `BOARD_MEMO.md`. `examples/sample_run/` holds a complete run with Claude Haiku 5.5 (about 4 minutes).
 
 ## Architecture
 
@@ -122,7 +122,7 @@ skills/               14 shared skills (SKILL.md)
 contracts/            JSON output contracts
 config/               IPS, universe, macro snapshot, models, params, PC registry
 tests/                pytest suite
-examples/sample_run/  one complete offline run
+examples/sample_run/  one complete run with Claude, plus a review
 ```
 
 ## Background and license

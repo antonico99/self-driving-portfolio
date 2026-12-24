@@ -1,0 +1,61 @@
+{
+  "agent": "pc.E.researcher",
+  "method": "Minimum Tail Dependence",
+  "revision": 0,
+  "metrics": {
+    "ex_ante_vol": 0.08649773158890196,
+    "backtest_vol": 0.07836649804986567,
+    "var95_monthly": 0.028074052488654275,
+    "cvar95_monthly": 0.041790349392477416,
+    "max_drawdown": -0.19499732360572397,
+    "tracking_error": 0.05969999999999999,
+    "max_weight": 0.14376120284391888,
+    "hhi": 0.08942729129666965,
+    "enb": 2.161837470765802,
+    "effective_n_assets": 11.182268695610608,
+    "top_risk_contributor": "commodities",
+    "top_risk_share": 0.19222494318085087,
+    "equity_weight": 0.28254744476555527,
+    "equity_risk_share": 0.46535791840052027,
+    "portfolio_duration": 3.10668646389837
+  },
+  "ips": {
+    "hard_ok": true,
+    "hard": {
+      "universe": true,
+      "long_only": true,
+      "max_weight_per_asset": true,
+      "tracking_error_limit": true,
+      "fully_invested": true
+    },
+    "soft": {
+      "real_return_target": {
+        "ok": true,
+        "value": 0.03293567680886328,
+        "target": [
+          0.03,
+          0.04
+        ]
+      },
+      "volatility_band": {
+        "ok": true,
+        "value": 0.08649773158890196,
+        "target": [
+          0.08,
+          0.12
+        ]
+      },
+      "max_drawdown_limit": {
+        "ok": true,
+        "value": -0.19499732360572397,
+        "target": -0.25
+      }
+    },
+    "compliance_score": 1.0,
+    "tracking_error": 0.05969999999999999,
+    "ex_ante_vol": 0.08649773158890196,
+    "expected_return": 0.05793567680886328
+  },
+  "flags": [],
+  "commentary": "Minimum Tail Dependence: vol 8.6%, max DD -19.5%, TE 6.0%, eff. N 11.2, equity risk share 47%. No flags."
+}

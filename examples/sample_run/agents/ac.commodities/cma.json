@@ -2,9 +2,9 @@
   "asset": "commodities",
   "name": "Commodities",
   "category": "real_assets",
-  "expected_return": 0.04372228669888842,
+  "expected_return": 0.0459520640998268,
   "volatility": 0.22596413740346682,
-  "confidence": 0.5434273476980112,
+  "confidence": 0.5434273476980113,
   "horizon_years": 3,
   "method_estimates": {
     "carry_model": {
@@ -29,28 +29,28 @@
       "rationale": "Supply-shock / stagflation adjustment."
     },
     "bl_equilibrium": {
-      "estimate": 0.06373645309150222,
+      "estimate": 0.06373645309150221,
       "confidence": 0.4,
       "components": {
-        "implied_premium": 0.026736453091502223
+        "implied_premium": 0.02673645309150221
       },
       "rationale": "Market-implied return."
     }
   },
-  "auto_blend": 0.04253216481253894,
+  "auto_blend": 0.04253216481253893,
   "judge": {
     "choice": "custom_blend",
     "weights": {
-      "carry_model": 0.4,
-      "historical": 0.12727272727272726,
-      "regime_adjusted": 0.32727272727272727,
-      "bl_equilibrium": 0.14545454545454548
+      "regime_adjusted": 0.4,
+      "carry_model": 0.3,
+      "bl_equilibrium": 0.2,
+      "historical": 0.1
     },
-    "dispersion": "moderate",
-    "rationale": "Method dispersion 5.5% (moderate). Late-cycle: tilt to valuation and regime-adjusted methods.",
-    "delta_vs_auto_blend": 0.0011901218863494753,
+    "dispersion": "moderate (max-min spread between 3 and 6 pp)",
+    "rationale": "Dispersion is moderate, so the auto-blend is not automatically accepted. The late-cycle regime calls for tilting toward regime-adjusted and valuation-based methods, and the stagflation flag is true, which favours the supply-shock-aware regime-adjusted method as the largest weight. The carry model (collateral plus roll plus partial inflation beta) is the main forward-looking valuation anchor, so it gets the second-largest weight. Roll yield is currently negative (contango drag), which the carry model already captures. The BL equilibrium is a market-implied cross-check and gets a moderate weight. Historical realized return (about 0.9% annualized over 30 years, with a -69% max drawdown and a contango-depressed sample) is a weak forward predictor and is held at a low weight only as a floor-style check. Signals: 12-1 momentum and trend are positive, which supports the upside of the regime-adjusted and carry estimates. The 5-year return z-score is +2.5, which fires a mean-reversion sell signal and argues against leaning toward the high BL estimate. Net effect is a blend with a modest upward tilt from the carry and BL methods, held down by the historical drag and the mean-reversion warning. Vol is high (about 20%+), so this asset is a diversifier and not a return driver within the IPS 8\u201312% volatility band. The judge does not set the final number. Code computes it from these weights and clamps it to the method range.",
+    "delta_vs_auto_blend": 0.003419899287287871,
     "clamped_to_method_range": false,
-    "source": "offline"
+    "source": "anthropic"
   },
   "signals": {
     "momentum_12_1": 0.5863545903452967,
@@ -72,7 +72,7 @@
   },
   "scenarios": {
     "bear": 0.008947734815263564,
-    "base": 0.04372228669888842,
-    "bull": 0.06373645309150222
+    "base": 0.0459520640998268,
+    "bull": 0.06373645309150221
   }
 }

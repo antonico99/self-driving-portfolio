@@ -2,7 +2,7 @@
   "asset": "intl_developed",
   "name": "International Developed",
   "category": "equity",
-  "expected_return": 0.07873082740966235,
+  "expected_return": 0.07955922630456172,
   "volatility": 0.1893844888341371,
   "confidence": 0.6113905630225915,
   "horizon_years": 3,
@@ -27,11 +27,11 @@
       "rationale": "Historical ERP scaled for the late_cycle regime."
     },
     "bl_equilibrium": {
-      "estimate": 0.07635765715266796,
+      "estimate": 0.07635765715266794,
       "confidence": 0.6,
       "components": {
         "rf": 0.037,
-        "implied_premium": 0.03935765715266796
+        "implied_premium": 0.039357657152667945
       },
       "rationale": "Market-implied return from cap weights (delta=2.5)."
     },
@@ -66,18 +66,18 @@
   "judge": {
     "choice": "custom_blend",
     "weights": {
-      "historical_erp": 0.09,
-      "regime_adjusted": 0.22000000000000003,
-      "bl_equilibrium": 0.12,
-      "inverse_gordon": 0.26,
-      "implied_erp": 0.22000000000000003,
-      "survey": 0.09
+      "inverse_gordon": 0.25,
+      "implied_erp": 0.15,
+      "regime_adjusted": 0.25,
+      "bl_equilibrium": 0.2,
+      "historical_erp": 0.075,
+      "survey": 0.075
     },
-    "dispersion": "moderate",
-    "rationale": "Method dispersion 4.7% (moderate). Late-cycle: tilt to valuation and regime-adjusted methods.",
-    "delta_vs_auto_blend": 0.0007356379727527229,
+    "dispersion": 0.047,
+    "rationale": "Dispersion is moderate: the max-min spread is about 4.7 pp (implied_erp 5.9% to inverse_gordon 10.5%). Regime is late_cycle with stagflation_risk=True, so the rules tilt toward valuation and regime-adjusted methods. CAPE of 17 sits between 14 and 30, so the 60% valuation-weight cap does not apply, but the method disagreement is flagged. Inverse_gordon carries the highest weight among valuation methods, but its valuation_change term (+2.7 pp from CAPE reverting toward 20x) is the main source of the high estimate, so it is capped at 25% and balanced by implied_erp (15%), which is the conservative earnings-yield view. Regime_adjusted (25%) and BL equilibrium (20%) add the late-cycle discount and a market-consistent anchor. Historical_erp and survey (7.5% each) keep the historical and consensus anchors in view without letting the 4.3% historical premium dominate. Signals are mixed to supportive (12-1 momentum +32%, trend +14.8% above the 10-month MA, no mean-reversion signal), so they confirm rather than override the CMA. The currency tailwind from a weaker USD is a qualitative upside consideration not captured in the method set; it is noted for the committee and not added to the number. Resulting blend is about 7.96%, within the method range.",
+    "delta_vs_auto_blend": 0.0015640368676520938,
     "clamped_to_method_range": false,
-    "source": "offline"
+    "source": "anthropic"
   },
   "signals": {
     "momentum_12_1": 0.31974402408351366,
@@ -99,7 +99,7 @@
   },
   "scenarios": {
     "bear": 0.058823529411764705,
-    "base": 0.07873082740966235,
+    "base": 0.07955922630456172,
     "bull": 0.10545666184905371
   }
 }

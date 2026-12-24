@@ -48,10 +48,10 @@
   "params": {},
   "ips_repairs": [],
   "stats": {
-    "expected_return": 0.06326064270761568,
-    "ex_ante_vol": 0.11111454333827872,
-    "ex_ante_sharpe": 0.23633848386225556,
-    "tracking_error": 0.03391723139044877,
+    "expected_return": 0.06499327516692338,
+    "ex_ante_vol": 0.11111454333827868,
+    "ex_ante_sharpe": 0.2519316943210599,
+    "tracking_error": 0.03391723139044876,
     "backtest": {
       "ann_return": 0.07110168476723278,
       "ann_vol": 0.1014757928023218,
@@ -60,11 +60,11 @@
       "var95_monthly": 0.04328533616557694,
       "cvar95_monthly": 0.059604762460980835
     },
-    "enb": 1.5027406534290944,
+    "enb": 1.502740653429094,
     "effective_n": 7.229350749135612,
     "max_weight": 0.30927835051546393
   },
-  "rationale": "Market-Cap Weight (Sharpe (1964)) in a late_cycle regime. Largest positions: us_large_cap 31%, intl_developed 12%, intermediate_treasuries 8%. Ex-ante vol 11.1%, TE 3.4%.",
+  "rationale": "Market-cap weighting allocates each universe asset in proportion to its market value, with no return forecast or risk model in the weights. The result is dominated by US large cap at 30.9%, with intl developed next at 12.4%. Effective N is about 7.2, but ENB is only about 1.5, so risk is concentrated in equity beta. Ex-ante volatility of 11.1% sits inside the 8\u201312% band, and tracking error of 3.4% is under the 6% limit. The largest weight is below the 40% cap, so no repair was needed. The backtest max drawdown of \u221230.9% breaches the \u221225% IPS limit, which is the main compliance gap. Expected Sharpe is modest at 0.25. This is a transparent, low-turnover reference that ignores CMAs, so it mainly serves as a benchmark for the return-optimized and risk-structured methods.",
   "revision": 0,
   "revision_note": ""
 }

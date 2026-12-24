@@ -1,196 +1,174 @@
 {
-  "selected_method": "composite_score",
-  "rationale": "In a late-cycle regime expected returns are poorly measured, so the CIO weights robustness \u2014 staying close to where many of the 21 methods agree \u2014 over single-method quality; candidates concentrated in few methods (meta_optimization, single:pc.D.max_dd_constrained) were not eligible. 'composite_score' scores highest on the six-dimension rubric (0.825 vs 0.722 for 'sharpe_weighted'): backtest Sharpe 0.38, max drawdown -15.5%, effective number of assets 9.9, distance to the method centroid 0.46%, all hard IPS constraints satisfied.",
-  "source": "offline",
+  "selected_method": "trimmed_mean",
+  "rationale": "The trimmed-mean ensemble is the recommended allocation. It averages each asset's weight across the candidate portfolios after removing the most extreme 10% at each end. This keeps it close to the consensus of the candidates without letting any single outlier drive the result. It passes all hard limits: it holds only permitted assets, no asset exceeds 40%, and its tracking error versus the 60/40 benchmark is 5.01%, under the 6% limit. Its method-weight entropy is 1.00, so it spreads evenly across methods, which suits a late-cycle regime with stagflation risk. Among eligible candidates, it has the highest backtest Sharpe ratio (0.39) and the shallowest backtest drawdown (-14.4%). Its expected return of 5.65% nominal implies about 3.15% real, inside the 3-4% target. Its volatility of 6.4% is below the 8-12% band. This is a deliberate, explained miss: in a late-cycle regime with growth slowing, adding risk to reach the band would work against the regime analysis. The backtests are in-sample and illustrative only. This ensemble is also the furthest from the consensus centre among eligible candidates, so it carries more method disagreement than its peers.",
+  "source": "anthropic",
   "allocation": [
-    {
-      "asset": "short_treasuries",
-      "name": "Short-Term Treasuries",
-      "category": "fixed_income",
-      "weight": 0.17910540924136928,
-      "risk_contribution": 0.0046459076555861395
-    },
     {
       "asset": "intermediate_treasuries",
       "name": "Intermediate Treasuries",
       "category": "fixed_income",
-      "weight": 0.1740122491870125,
-      "risk_contribution": 0.01305844662617744
+      "weight": 0.2078010348266843,
+      "risk_contribution": 0.018103743125710937
+    },
+    {
+      "asset": "short_treasuries",
+      "name": "Short-Term Treasuries",
+      "category": "fixed_income",
+      "weight": 0.19217148810626586,
+      "risk_contribution": 0.005554863599125596
     },
     {
       "asset": "us_large_cap",
       "name": "US Large Cap",
       "category": "equity",
-      "weight": 0.12138675774032495,
-      "risk_contribution": 0.2681493242399638
-    },
-    {
-      "asset": "long_treasuries",
-      "name": "Long-Term Treasuries",
-      "category": "fixed_income",
-      "weight": 0.08832510721201402,
-      "risk_contribution": 0.015446681628079283
+      "weight": 0.12252735870087167,
+      "risk_contribution": 0.2788740301561435
     },
     {
       "asset": "us_value",
       "name": "US Value",
       "category": "equity",
-      "weight": 0.06568469662157267,
-      "risk_contribution": 0.14298010451391813
+      "weight": 0.07791844650958189,
+      "risk_contribution": 0.17561240722272817
+    },
+    {
+      "asset": "long_treasuries",
+      "name": "Long-Term Treasuries",
+      "category": "fixed_income",
+      "weight": 0.07556114099979182,
+      "risk_contribution": 0.014498887327730574
     },
     {
       "asset": "hy_corporates",
       "name": "High-Yield Corporates",
       "category": "fixed_income",
-      "weight": 0.04884164656548901,
-      "risk_contribution": 0.05160504853551816
-    },
-    {
-      "asset": "emerging_markets",
-      "name": "Emerging Markets",
-      "category": "equity",
-      "weight": 0.04673665070176648,
-      "risk_contribution": 0.1417099080957066
+      "weight": 0.04031629568709904,
+      "risk_contribution": 0.042925385878651676
     },
     {
       "asset": "ig_corporates",
       "name": "Investment-Grade Corporates",
       "category": "fixed_income",
-      "weight": 0.038154931973362845,
-      "risk_contribution": 0.019498083228060185
+      "weight": 0.03722739635908591,
+      "risk_contribution": 0.019478742446193312
     },
     {
-      "asset": "intl_developed",
-      "name": "International Developed",
+      "asset": "emerging_markets",
+      "name": "Emerging Markets",
       "category": "equity",
-      "weight": 0.03168175445508529,
-      "risk_contribution": 0.07469504165575809
-    },
-    {
-      "asset": "gold",
-      "name": "Gold",
-      "category": "real_assets",
-      "weight": 0.03010942463457212,
-      "risk_contribution": 0.030746034681914017
-    },
-    {
-      "asset": "us_growth",
-      "name": "US Growth",
-      "category": "equity",
-      "weight": 0.02456578129828562,
-      "risk_contribution": 0.050591271206321266
-    },
-    {
-      "asset": "cash",
-      "name": "Cash",
-      "category": "cash",
-      "weight": 0.024393762904889964,
-      "risk_contribution": 8.287574845565511e-05
-    },
-    {
-      "asset": "intl_corporates",
-      "name": "International Corporates",
-      "category": "fixed_income",
-      "weight": 0.024070905075856863,
-      "risk_contribution": 0.01713896291480449
-    },
-    {
-      "asset": "intl_sovereigns",
-      "name": "International Sovereign Bonds",
-      "category": "fixed_income",
-      "weight": 0.023917279276881174,
-      "risk_contribution": 0.013248937102392576
-    },
-    {
-      "asset": "commodities",
-      "name": "Commodities",
-      "category": "real_assets",
-      "weight": 0.023370744430402546,
-      "risk_contribution": 0.040556822441910195
-    },
-    {
-      "asset": "usd_em_debt",
-      "name": "USD Emerging Market Debt",
-      "category": "fixed_income",
-      "weight": 0.022086377739441963,
-      "risk_contribution": 0.02634287159652948
+      "weight": 0.03292542513800662,
+      "risk_contribution": 0.09805428970109373
     },
     {
       "asset": "us_small_cap",
       "name": "US Small Cap",
       "category": "equity",
-      "weight": 0.019136673350393894,
-      "risk_contribution": 0.0502961512765196
+      "weight": 0.030657213833219395,
+      "risk_contribution": 0.08392107637130404
+    },
+    {
+      "asset": "us_growth",
+      "name": "US Growth",
+      "category": "equity",
+      "weight": 0.02740188679421359,
+      "risk_contribution": 0.057924054191692186
+    },
+    {
+      "asset": "gold",
+      "name": "Gold",
+      "category": "real_assets",
+      "weight": 0.02431218925596973,
+      "risk_contribution": 0.023603308007643733
+    },
+    {
+      "asset": "commodities",
+      "name": "Commodities",
+      "category": "real_assets",
+      "weight": 0.02367853100332784,
+      "risk_contribution": 0.040157018615314
+    },
+    {
+      "asset": "intl_sovereigns",
+      "name": "International Sovereign Bonds",
+      "category": "fixed_income",
+      "weight": 0.023313648755536757,
+      "risk_contribution": 0.012823191322209954
+    },
+    {
+      "asset": "intl_corporates",
+      "name": "International Corporates",
+      "category": "fixed_income",
+      "weight": 0.022305680960041156,
+      "risk_contribution": 0.015712340258910894
+    },
+    {
+      "asset": "usd_em_debt",
+      "name": "USD Emerging Market Debt",
+      "category": "fixed_income",
+      "weight": 0.020726149508895352,
+      "risk_contribution": 0.024783460369434268
+    },
+    {
+      "asset": "intl_developed",
+      "name": "International Developed",
+      "category": "equity",
+      "weight": 0.020675238444383025,
+      "risk_contribution": 0.04845577531605008
     },
     {
       "asset": "reits",
       "name": "REITs",
       "category": "real_assets",
-      "weight": 0.014419847591278859,
-      "risk_contribution": 0.039207526852384815
+      "weight": 0.014113204383635319,
+      "risk_contribution": 0.03949478845795845
+    },
+    {
+      "asset": "cash",
+      "name": "Cash",
+      "category": "cash",
+      "weight": 0.0063676707333907455,
+      "risk_contribution": 2.26376321048433e-05
     }
   ],
   "weights": {
-    "us_large_cap": 0.12138675774032495,
-    "us_small_cap": 0.019136673350393894,
-    "us_value": 0.06568469662157267,
-    "us_growth": 0.02456578129828562,
-    "intl_developed": 0.03168175445508529,
-    "emerging_markets": 0.04673665070176648,
-    "short_treasuries": 0.17910540924136928,
-    "intermediate_treasuries": 0.1740122491870125,
-    "long_treasuries": 0.08832510721201402,
-    "ig_corporates": 0.038154931973362845,
-    "hy_corporates": 0.04884164656548901,
-    "intl_sovereigns": 0.023917279276881174,
-    "intl_corporates": 0.024070905075856863,
-    "usd_em_debt": 0.022086377739441963,
-    "reits": 0.014419847591278859,
-    "gold": 0.03010942463457212,
-    "commodities": 0.023370744430402546,
-    "cash": 0.024393762904889964
+    "us_large_cap": 0.12252735870087167,
+    "us_small_cap": 0.030657213833219395,
+    "us_value": 0.07791844650958189,
+    "us_growth": 0.02740188679421359,
+    "intl_developed": 0.020675238444383025,
+    "emerging_markets": 0.03292542513800662,
+    "short_treasuries": 0.19217148810626586,
+    "intermediate_treasuries": 0.2078010348266843,
+    "long_treasuries": 0.07556114099979182,
+    "ig_corporates": 0.03722739635908591,
+    "hy_corporates": 0.04031629568709904,
+    "intl_sovereigns": 0.023313648755536757,
+    "intl_corporates": 0.022305680960041156,
+    "usd_em_debt": 0.020726149508895352,
+    "reits": 0.014113204383635319,
+    "gold": 0.02431218925596973,
+    "commodities": 0.02367853100332784,
+    "cash": 0.0063676707333907455
   },
   "sleeves": {
-    "equity": 0.3091923141674289,
-    "fixed_income": 0.5985139062714276,
-    "real_assets": 0.06790001665625353,
-    "cash": 0.024393762904889964
+    "equity": 0.3121055694202762,
+    "fixed_income": 0.6194228352034002,
+    "real_assets": 0.06210392464293289,
+    "cash": 0.0063676707333907455
   },
-  "method_weights": {
-    "pc.A.equal_weight": 0.07143449803326779,
-    "pc.A.market_cap": 0.043992937368509635,
-    "pc.A.inverse_vol": 0.05183848093328739,
-    "pc.A.inverse_variance": 0.04073286354338113,
-    "pc.A.vol_targeting": 0.04927176957822757,
-    "pc.B.max_sharpe": 0.05708000280993653,
-    "pc.B.black_litterman": 0.054692492155194165,
-    "pc.B.robust_mv": 0.05822044595290792,
-    "pc.B.resampled_frontier": 0.05235863619181631,
-    "pc.B.mean_downside": 0.05825048913501709,
-    "pc.C.gmv": 0.04322370303826443,
-    "pc.C.risk_parity": 0.04290101969600228,
-    "pc.C.hrp": 0.03692346903523486,
-    "pc.C.max_diversification": 0.042381112508803935,
-    "pc.C.min_correlation": 0.043749655598092456,
-    "pc.D.cvar_min": 0.04330217175821412,
-    "pc.D.max_dd_constrained": 0.07331176639058916,
-    "pc.D.tail_risk_parity": 0.03396745899954934,
-    "pc.D.tpa_two_factor": 0.03622681407768332,
-    "pc.E.researcher": 0.06614013988432768,
-    "pc.E.adversarial_diversifier": 7.331169307889609e-08
-  },
-  "expected_return": 0.05623516681011933,
-  "ex_ante_vol": 0.0650168057068294,
-  "tracking_error": 0.051033671967192266,
-  "enb": 1.9835708158345087,
-  "effective_n_assets": 9.890843441952548,
+  "method_weights": null,
+  "expected_return": 0.05653385630308705,
+  "ex_ante_vol": 0.0637895126502376,
+  "tracking_error": 0.050085910580385515,
+  "enb": 2.007482977153892,
+  "effective_n_assets": 8.622134388563461,
   "backtest": {
-    "ann_return": 0.05859903429316393,
-    "ann_vol": 0.05944052545052789,
-    "sharpe": 0.3777353870324413,
-    "max_drawdown": -0.15539976985712478,
-    "var95_monthly": 0.022253599262926,
-    "cvar95_monthly": 0.032219659197149586
+    "ann_return": 0.05903487164379184,
+    "ann_vol": 0.05825215808564268,
+    "sharpe": 0.3913451303375228,
+    "max_drawdown": -0.14417219580675733,
+    "var95_monthly": 0.021191860470364428,
+    "cvar95_monthly": 0.03124961702843111
   },
   "benchmark_backtest": {
     "ann_return": 0.07524938080165788,
@@ -200,8 +178,8 @@
     "var95_monthly": 0.033810845742081215,
     "cvar95_monthly": 0.051252386073903755
   },
-  "benchmark_expected_return": 0.05931646954934976,
-  "benchmark_vol": 0.09918013842854914,
+  "benchmark_expected_return": 0.061908042670792474,
+  "benchmark_vol": 0.09918013842854916,
   "ips_check": {
     "hard_ok": true,
     "hard": {
@@ -214,7 +192,7 @@
     "soft": {
       "real_return_target": {
         "ok": true,
-        "value": 0.031235166810119327,
+        "value": 0.03153385630308705,
         "target": [
           0.03,
           0.04
@@ -222,7 +200,7 @@
       },
       "volatility_band": {
         "ok": false,
-        "value": 0.0650168057068294,
+        "value": 0.0637895126502376,
         "target": [
           0.08,
           0.12
@@ -230,163 +208,222 @@
       },
       "max_drawdown_limit": {
         "ok": true,
-        "value": -0.15539976985712478,
+        "value": -0.14417219580675733,
         "target": -0.25
       }
     },
     "compliance_score": 0.8500000000000001,
-    "tracking_error": 0.051033671967192266,
-    "ex_ante_vol": 0.0650168057068294,
-    "expected_return": 0.05623516681011933
+    "tracking_error": 0.050085910580385515,
+    "ex_ante_vol": 0.0637895126502376,
+    "expected_return": 0.05653385630308705
   },
   "repairs": [],
   "deviations_for_committee": [
     {
       "target": "volatility_band",
-      "value": 0.0650168057068294,
+      "value": 0.0637895126502376,
       "bound": [
         0.08,
         0.12
       ],
-      "explanation": "Ex-ante volatility 6.50% sits below the 8% floor \u2014 a deliberate de-risking in a late-cycle regime. The CIO does not add risk to reach the band."
+      "explanation": "Ex-ante volatility 6.38% sits below the 8% floor \u2014 a deliberate de-risking in a late-cycle regime. The CIO does not add risk to reach the band."
     }
   ],
   "what_would_invalidate": [
-    "Macro regime shifts to recession (growth score < -1) or a clear re-acceleration (expansion)",
-    "Equity valuations re-rate such that the CMA judge's valuation markdowns reverse",
-    "Stock\u2013bond correlation turns persistently positive (duration hedge fails in an inflation shock)",
-    "Any hard IPS constraint becomes binding after market drift (TE > limit)"
+    "A recession signal firms up, for example unemployment rising further or the 12-month recession probability moving well above 35%. The defensive tilt may then need to be revisited.",
+    "Inflation expectations rise further, or the oil shock deepens. Real returns could then fall below the 3% target.",
+    "Credit spreads widen sharply beyond current levels, which would signal stress in corporate and high-yield bonds.",
+    "Tracking error rises toward the 6% limit, for example through a sustained rally in small caps or growth stocks relative to the benchmark.",
+    "The regime model shifts to recovery or expansion. A more growth-oriented allocation would then be better suited, and the volatility shortfall would no longer be justified.",
+    "Backtest results prove to rely on a short sample period that does not repeat in live markets."
   ],
   "key_assumptions": [
-    "CMAs from 18 AC agents over a 3-year horizon",
-    "Covariance: shrunk historical correlations with regime-scaled forward vols (late_cycle)",
-    "Static weights rebalanced quarterly"
+    "The current late-cycle regime, with slowing growth and firm inflation, persists over the three-year horizon.",
+    "Expected returns and volatilities are estimated correctly. Backtests are in-sample and illustrative only.",
+    "Inflation averages about 2.5% a year, as the IPS assumes.",
+    "Bond and equity correlations behave roughly as they have historically, so diversification holds.",
+    "Quarterly rebalancing, with a 5% drift trigger, is practical and its costs are modest.",
+    "The volatility shortfall below the 8% band is acceptable, because adding risk in a late-cycle regime would conflict with the regime analysis."
   ],
   "changes_since_last_review": null,
   "ensembles": {
     "simple_average": {
       "repairs": [],
-      "expected_return": 0.05713598227602904,
-      "ex_ante_vol": 0.06783013474057761,
-      "backtest_sharpe": 0.36905916551720674,
-      "max_drawdown": -0.17377471023412838,
-      "enb": 1.8397724834384013,
-      "effective_n": 9.692802261821326,
-      "tracking_error": 0.04924758896067479,
+      "expected_return": 0.05798164686225276,
+      "ex_ante_vol": 0.06913814094314152,
+      "backtest_sharpe": 0.3790866678063827,
+      "max_drawdown": -0.17393325461400255,
+      "enb": 1.8067617017868212,
+      "effective_n": 9.806501346595688,
+      "tracking_error": 0.048548611884754296,
       "hard_ok": true,
       "soft_missed": [
         "volatility_band"
       ],
       "method_weight_entropy": 0.9999999999999997,
-      "distance_to_centroid": 3.952351360691034e-18
+      "distance_to_centroid": 2.0762872472885606e-18,
+      "eligible": true,
+      "rank_among_eligible": {
+        "backtest_sharpe": "4 of 6",
+        "shallowest_drawdown": "6 of 6",
+        "expected_return": "2 of 6",
+        "effective_n": "2 of 6",
+        "closest_to_centroid": "1 of 6"
+      }
     },
     "inverse_tracking_error": {
       "repairs": [],
-      "expected_return": 0.05511965244314618,
-      "ex_ante_vol": 0.06207998147536299,
-      "backtest_sharpe": 0.3660807329065233,
-      "max_drawdown": -0.14731115967924624,
-      "enb": 1.9985368375854171,
-      "effective_n": 9.267224890392518,
-      "tracking_error": 0.05287788245703707,
+      "expected_return": 0.05602374551150294,
+      "ex_ante_vol": 0.06317207242979202,
+      "backtest_sharpe": 0.37386920905638105,
+      "max_drawdown": -0.14795381521285522,
+      "enb": 1.9681262628290181,
+      "effective_n": 9.425405710770255,
+      "tracking_error": 0.05237411643701404,
       "hard_ok": true,
       "soft_missed": [
         "volatility_band"
       ],
-      "method_weight_entropy": 0.9784118710698777,
-      "distance_to_centroid": 0.006953172771559987
+      "method_weight_entropy": 0.9800281508315323,
+      "distance_to_centroid": 0.007050648913841643,
+      "eligible": true,
+      "rank_among_eligible": {
+        "backtest_sharpe": "6 of 6",
+        "shallowest_drawdown": "2 of 6",
+        "expected_return": "6 of 6",
+        "effective_n": "4 of 6",
+        "closest_to_centroid": "5 of 6"
+      }
     },
     "sharpe_weighted": {
       "repairs": [],
-      "expected_return": 0.05724311655319398,
-      "ex_ante_vol": 0.06732776129338784,
-      "backtest_sharpe": 0.3756731734110465,
-      "max_drawdown": -0.16849247792604916,
-      "enb": 1.9073506459165088,
-      "effective_n": 9.52593211184638,
-      "tracking_error": 0.049472370356352185,
+      "expected_return": 0.05823749555076212,
+      "ex_ante_vol": 0.06909294422004005,
+      "backtest_sharpe": 0.38659979518331183,
+      "max_drawdown": -0.170136452862918,
+      "enb": 1.8664859269199863,
+      "effective_n": 9.6314345839052,
+      "tracking_error": 0.048646871953994926,
       "hard_ok": true,
       "soft_missed": [
         "volatility_band"
       ],
-      "method_weight_entropy": 0.997442154970677,
-      "distance_to_centroid": 0.0014134011276309745
+      "method_weight_entropy": 0.9971445629516434,
+      "distance_to_centroid": 0.0013858088946415298,
+      "eligible": true,
+      "rank_among_eligible": {
+        "backtest_sharpe": "3 of 6",
+        "shallowest_drawdown": "4 of 6",
+        "expected_return": "1 of 6",
+        "effective_n": "3 of 6",
+        "closest_to_centroid": "2 of 6"
+      }
     },
     "meta_optimization": {
       "repairs": [],
-      "expected_return": 0.06614061066759538,
-      "ex_ante_vol": 0.08028475058630907,
-      "backtest_sharpe": 0.4181881930876665,
-      "max_drawdown": -0.19979500686473162,
-      "enb": 2.467308877183255,
-      "effective_n": 6.794854536089318,
-      "tracking_error": 0.0543224565460368,
+      "expected_return": 0.06475495280237747,
+      "ex_ante_vol": 0.07751631477065168,
+      "backtest_sharpe": 0.4349632235158193,
+      "max_drawdown": -0.18344390180927028,
+      "enb": 2.4676594224284862,
+      "effective_n": 4.889165924825054,
+      "tracking_error": 0.05273164324262958,
       "hard_ok": true,
-      "soft_missed": [],
-      "method_weight_entropy": 0.511592802020078,
-      "distance_to_centroid": 0.018440512937380835
+      "soft_missed": [
+        "volatility_band"
+      ],
+      "method_weight_entropy": 0.5054441517168387,
+      "distance_to_centroid": 0.016421026335454832,
+      "eligible": false,
+      "rank_among_eligible": null
     },
     "regime_conditional": {
       "repairs": [],
-      "expected_return": 0.056715757627969016,
-      "ex_ante_vol": 0.06728242858807892,
-      "backtest_sharpe": 0.3655762417431818,
-      "max_drawdown": -0.17355337921722158,
-      "enb": 1.7975222048149733,
-      "effective_n": 9.2161586887028,
-      "tracking_error": 0.049401976035103864,
+      "expected_return": 0.0574271334701548,
+      "ex_ante_vol": 0.06803502285203401,
+      "backtest_sharpe": 0.3755466527935843,
+      "max_drawdown": -0.17117077467167885,
+      "enb": 1.7738512995013531,
+      "effective_n": 9.14904132324631,
+      "tracking_error": 0.04853666105526966,
       "hard_ok": true,
       "soft_missed": [
         "volatility_band"
       ],
       "method_weight_entropy": 0.9717251052912189,
-      "distance_to_centroid": 0.0014867857744219589
+      "distance_to_centroid": 0.0019949162641001977,
+      "eligible": true,
+      "rank_among_eligible": {
+        "backtest_sharpe": "5 of 6",
+        "shallowest_drawdown": "5 of 6",
+        "expected_return": "3 of 6",
+        "effective_n": "5 of 6",
+        "closest_to_centroid": "3 of 6"
+      }
     },
     "composite_score": {
       "repairs": [],
-      "expected_return": 0.05623516681011933,
-      "ex_ante_vol": 0.0650168057068294,
-      "backtest_sharpe": 0.3777353870324413,
-      "max_drawdown": -0.15539976985712478,
-      "enb": 1.9835708158345087,
-      "effective_n": 9.890843441952548,
-      "tracking_error": 0.051033671967192266,
+      "expected_return": 0.05722038121779972,
+      "ex_ante_vol": 0.06659220426610861,
+      "backtest_sharpe": 0.3904985571437045,
+      "max_drawdown": -0.1538040339338308,
+      "enb": 1.982340656357991,
+      "effective_n": 10.025945013127489,
+      "tracking_error": 0.050556804679970126,
       "hard_ok": true,
       "soft_missed": [
         "volatility_band"
       ],
-      "method_weight_entropy": 0.976121644739479,
-      "distance_to_centroid": 0.004570096241801261
+      "method_weight_entropy": 0.9748030223351036,
+      "distance_to_centroid": 0.005158366640040747,
+      "eligible": true,
+      "rank_among_eligible": {
+        "backtest_sharpe": "2 of 6",
+        "shallowest_drawdown": "3 of 6",
+        "expected_return": "4 of 6",
+        "effective_n": "1 of 6",
+        "closest_to_centroid": "4 of 6"
+      }
     },
     "trimmed_mean": {
       "repairs": [],
-      "expected_return": 0.05555541443759302,
-      "ex_ante_vol": 0.06300842472785537,
-      "backtest_sharpe": 0.3775640242878373,
-      "max_drawdown": -0.1487614503578476,
-      "enb": 1.997204690416508,
-      "effective_n": 8.670875317430612,
-      "tracking_error": 0.05065886696375198,
+      "expected_return": 0.05653385630308705,
+      "ex_ante_vol": 0.0637895126502376,
+      "backtest_sharpe": 0.3913451303375228,
+      "max_drawdown": -0.14417219580675733,
+      "enb": 2.007482977153892,
+      "effective_n": 8.622134388563461,
+      "tracking_error": 0.050085910580385515,
       "hard_ok": true,
       "soft_missed": [
         "volatility_band"
       ],
       "method_weight_entropy": 1.0,
-      "distance_to_centroid": 0.006087686024345426
+      "distance_to_centroid": 0.007311782794849248,
+      "eligible": true,
+      "rank_among_eligible": {
+        "backtest_sharpe": "1 of 6",
+        "shallowest_drawdown": "1 of 6",
+        "expected_return": "5 of 6",
+        "effective_n": "6 of 6",
+        "closest_to_centroid": "6 of 6"
+      }
     },
     "single:pc.D.max_dd_constrained": {
       "repairs": [],
-      "expected_return": 0.06779653101054983,
-      "ex_ante_vol": 0.08590126262253907,
-      "backtest_sharpe": 0.46325048549136993,
-      "max_drawdown": -0.1946205608792434,
-      "enb": 2.9512405360322584,
-      "effective_n": 5.518887538232041,
-      "tracking_error": 0.05970000000000001,
+      "expected_return": 0.06785956997671676,
+      "ex_ante_vol": 0.09324684245213831,
+      "backtest_sharpe": 0.4819922982507539,
+      "max_drawdown": -0.1955251754920222,
+      "enb": 3.079228255194399,
+      "effective_n": 5.050773361572394,
+      "tracking_error": 0.057702528348836817,
       "hard_ok": true,
       "soft_missed": [],
       "method_weight_entropy": -0.0,
-      "distance_to_centroid": 0.02903233319641863
+      "distance_to_centroid": 0.03604284310707172,
+      "eligible": false,
+      "rank_among_eligible": null
     }
   }
 }

@@ -2,7 +2,7 @@
   "asset": "emerging_markets",
   "name": "Emerging Markets",
   "category": "equity",
-  "expected_return": 0.10035436075302008,
+  "expected_return": 0.0955242042290267,
   "volatility": 0.2512539477622863,
   "confidence": 0.3540475142129518,
   "horizon_years": 3,
@@ -27,11 +27,11 @@
       "rationale": "Historical ERP scaled for the late_cycle regime."
     },
     "bl_equilibrium": {
-      "estimate": 0.08578763418030205,
+      "estimate": 0.08578763418030204,
       "confidence": 0.6,
       "components": {
         "rf": 0.037,
-        "implied_premium": 0.048787634180302054
+        "implied_premium": 0.04878763418030204
       },
       "rationale": "Market-implied return from cap weights (delta=2.5)."
     },
@@ -66,18 +66,18 @@
   "judge": {
     "choice": "custom_blend",
     "weights": {
-      "historical_erp": 0.12217194570135746,
-      "regime_adjusted": 0.1990950226244344,
-      "bl_equilibrium": 0.16289592760180993,
-      "inverse_gordon": 0.23529411764705882,
-      "implied_erp": 0.1990950226244344,
-      "survey": 0.08144796380090498
+      "bl_equilibrium": 0.3,
+      "regime_adjusted": 0.2,
+      "historical_erp": 0.15,
+      "inverse_gordon": 0.15,
+      "implied_erp": 0.1,
+      "survey": 0.1
     },
-    "dispersion": "wide",
-    "rationale": "Method dispersion 7.8% (wide). Late-cycle: tilt to valuation and regime-adjusted methods. CAPE 13 is cheap: tilt toward historical and BL.",
-    "delta_vs_auto_blend": 0.0022668017661698348,
+    "dispersion": "wide (max-min > 6 pp)",
+    "rationale": "Dispersion is wide, so the auto-blend is not accepted by default. The spread is driven mainly by inverse_gordon, which sits at the top of the range because it reverts CAPE from 13x toward 20x. Regime is late_cycle, which tilts toward valuation and regime-adjusted methods. CAPE is below 14, which tilts toward historical and BL methods. Those two rules pull in partly different directions, so the weights blend them. BL equilibrium carries the largest weight (0.30) because it is market-implied and CAPE is low. Regime_adjusted (0.20) reflects the late-cycle regime and the stagflation flag, which argue for haircutting the historical ERP. Historical_erp (0.15) keeps a long-run anchor, but the 2026 max drawdown of about -75% and the China and geopolitical risk limit its weight. Inverse_gordon (0.15) is kept at a moderate weight so the valuation-reversion upside is included without letting it dominate. Implied_erp (0.10) and survey (0.10) are low-weight cross-checks. Signals are mixed to positive: 12-1 momentum and trend are both positive, and the 5-year z-score is below the |1| threshold, so there is no mean-reversion signal. The momentum and trend signals support the upper-middle of the range but do not justify the top. The final number is computed in code from these weights and clamped to the method range.",
+    "delta_vs_auto_blend": -0.002563354757823544,
     "clamped_to_method_range": false,
-    "source": "offline"
+    "source": "anthropic"
   },
   "signals": {
     "momentum_12_1": 0.6345906403718169,
@@ -99,7 +99,7 @@
   },
   "scenarios": {
     "bear": 0.07692307692307693,
-    "base": 0.10035436075302008,
+    "base": 0.0955242042290267,
     "bull": 0.1544373752175227
   }
 }

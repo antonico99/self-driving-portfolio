@@ -1,454 +1,454 @@
 {
-  "run_id": "example-2026-03",
-  "started": "2026-12-24T16:30:58",
+  "run_id": "claude-2",
+  "started": "2026-12-24T16:56:11",
   "seed": 20260331,
   "data_source": "synthetic",
   "data_range": [
     "1996-01-31",
     "2026-02-28"
   ],
-  "python": "3.12.3",
+  "python": "3.13.17",
   "ips_version": "2026.03",
   "models": {
     "macro": {
-      "provider": "offline",
-      "model": "none (rule-based)",
+      "provider": "anthropic",
+      "model": "claude-haiku-5-5",
       "temperature": null,
       "top_p": null,
       "max_tokens": 8000,
       "seed": 20260331,
       "web_search": false,
-      "base_url": ""
+      "base_url": "https://api.anthropic.com/v1/messages"
     },
     "covariance": {
-      "provider": "offline",
-      "model": "none (rule-based)",
+      "provider": "anthropic",
+      "model": "claude-haiku-5-5",
       "temperature": null,
       "top_p": null,
       "max_tokens": 8000,
       "seed": 20260331,
       "web_search": false,
-      "base_url": ""
+      "base_url": "https://api.anthropic.com/v1/messages"
     },
     "cro": {
-      "provider": "offline",
-      "model": "none (rule-based)",
+      "provider": "anthropic",
+      "model": "claude-haiku-5-5",
       "temperature": null,
       "top_p": null,
       "max_tokens": 8000,
       "seed": 20260331,
       "web_search": false,
-      "base_url": ""
+      "base_url": "https://api.anthropic.com/v1/messages"
     },
     "cio": {
-      "provider": "offline",
-      "model": "none (rule-based)",
+      "provider": "anthropic",
+      "model": "claude-haiku-5-5",
       "temperature": null,
       "top_p": null,
       "max_tokens": 8000,
       "seed": 20260331,
       "web_search": false,
-      "base_url": ""
+      "base_url": "https://api.anthropic.com/v1/messages"
     },
     "strategy_review": {
-      "provider": "offline",
-      "model": "none (rule-based)",
+      "provider": "anthropic",
+      "model": "claude-haiku-5-5",
       "temperature": null,
       "top_p": null,
       "max_tokens": 8000,
       "seed": 20260331,
       "web_search": false,
-      "base_url": ""
+      "base_url": "https://api.anthropic.com/v1/messages"
     },
     "ac.us_large_cap": {
-      "provider": "offline",
-      "model": "none (rule-based)",
+      "provider": "anthropic",
+      "model": "claude-haiku-5-5",
       "temperature": null,
       "top_p": null,
       "max_tokens": 8000,
       "seed": 20260331,
       "web_search": false,
-      "base_url": ""
+      "base_url": "https://api.anthropic.com/v1/messages"
     },
     "ac.us_small_cap": {
-      "provider": "offline",
-      "model": "none (rule-based)",
+      "provider": "anthropic",
+      "model": "claude-haiku-5-5",
       "temperature": null,
       "top_p": null,
       "max_tokens": 8000,
       "seed": 20260331,
       "web_search": false,
-      "base_url": ""
+      "base_url": "https://api.anthropic.com/v1/messages"
     },
     "ac.us_value": {
-      "provider": "offline",
-      "model": "none (rule-based)",
+      "provider": "anthropic",
+      "model": "claude-haiku-5-5",
       "temperature": null,
       "top_p": null,
       "max_tokens": 8000,
       "seed": 20260331,
       "web_search": false,
-      "base_url": ""
+      "base_url": "https://api.anthropic.com/v1/messages"
     },
     "ac.us_growth": {
-      "provider": "offline",
-      "model": "none (rule-based)",
+      "provider": "anthropic",
+      "model": "claude-haiku-5-5",
       "temperature": null,
       "top_p": null,
       "max_tokens": 8000,
       "seed": 20260331,
       "web_search": false,
-      "base_url": ""
+      "base_url": "https://api.anthropic.com/v1/messages"
     },
     "ac.intl_developed": {
-      "provider": "offline",
-      "model": "none (rule-based)",
+      "provider": "anthropic",
+      "model": "claude-haiku-5-5",
       "temperature": null,
       "top_p": null,
       "max_tokens": 8000,
       "seed": 20260331,
       "web_search": false,
-      "base_url": ""
+      "base_url": "https://api.anthropic.com/v1/messages"
     },
     "ac.emerging_markets": {
-      "provider": "offline",
-      "model": "none (rule-based)",
+      "provider": "anthropic",
+      "model": "claude-haiku-5-5",
       "temperature": null,
       "top_p": null,
       "max_tokens": 8000,
       "seed": 20260331,
       "web_search": false,
-      "base_url": ""
+      "base_url": "https://api.anthropic.com/v1/messages"
     },
     "ac.short_treasuries": {
-      "provider": "offline",
-      "model": "none (rule-based)",
+      "provider": "anthropic",
+      "model": "claude-haiku-5-5",
       "temperature": null,
       "top_p": null,
       "max_tokens": 8000,
       "seed": 20260331,
       "web_search": false,
-      "base_url": ""
+      "base_url": "https://api.anthropic.com/v1/messages"
     },
     "ac.intermediate_treasuries": {
-      "provider": "offline",
-      "model": "none (rule-based)",
+      "provider": "anthropic",
+      "model": "claude-haiku-5-5",
       "temperature": null,
       "top_p": null,
       "max_tokens": 8000,
       "seed": 20260331,
       "web_search": false,
-      "base_url": ""
+      "base_url": "https://api.anthropic.com/v1/messages"
     },
     "ac.long_treasuries": {
-      "provider": "offline",
-      "model": "none (rule-based)",
+      "provider": "anthropic",
+      "model": "claude-haiku-5-5",
       "temperature": null,
       "top_p": null,
       "max_tokens": 8000,
       "seed": 20260331,
       "web_search": false,
-      "base_url": ""
+      "base_url": "https://api.anthropic.com/v1/messages"
     },
     "ac.ig_corporates": {
-      "provider": "offline",
-      "model": "none (rule-based)",
+      "provider": "anthropic",
+      "model": "claude-haiku-5-5",
       "temperature": null,
       "top_p": null,
       "max_tokens": 8000,
       "seed": 20260331,
       "web_search": false,
-      "base_url": ""
+      "base_url": "https://api.anthropic.com/v1/messages"
     },
     "ac.hy_corporates": {
-      "provider": "offline",
-      "model": "none (rule-based)",
+      "provider": "anthropic",
+      "model": "claude-haiku-5-5",
       "temperature": null,
       "top_p": null,
       "max_tokens": 8000,
       "seed": 20260331,
       "web_search": false,
-      "base_url": ""
+      "base_url": "https://api.anthropic.com/v1/messages"
     },
     "ac.intl_sovereigns": {
-      "provider": "offline",
-      "model": "none (rule-based)",
+      "provider": "anthropic",
+      "model": "claude-haiku-5-5",
       "temperature": null,
       "top_p": null,
       "max_tokens": 8000,
       "seed": 20260331,
       "web_search": false,
-      "base_url": ""
+      "base_url": "https://api.anthropic.com/v1/messages"
     },
     "ac.intl_corporates": {
-      "provider": "offline",
-      "model": "none (rule-based)",
+      "provider": "anthropic",
+      "model": "claude-haiku-5-5",
       "temperature": null,
       "top_p": null,
       "max_tokens": 8000,
       "seed": 20260331,
       "web_search": false,
-      "base_url": ""
+      "base_url": "https://api.anthropic.com/v1/messages"
     },
     "ac.usd_em_debt": {
-      "provider": "offline",
-      "model": "none (rule-based)",
+      "provider": "anthropic",
+      "model": "claude-haiku-5-5",
       "temperature": null,
       "top_p": null,
       "max_tokens": 8000,
       "seed": 20260331,
       "web_search": false,
-      "base_url": ""
+      "base_url": "https://api.anthropic.com/v1/messages"
     },
     "ac.reits": {
-      "provider": "offline",
-      "model": "none (rule-based)",
+      "provider": "anthropic",
+      "model": "claude-haiku-5-5",
       "temperature": null,
       "top_p": null,
       "max_tokens": 8000,
       "seed": 20260331,
       "web_search": false,
-      "base_url": ""
+      "base_url": "https://api.anthropic.com/v1/messages"
     },
     "ac.gold": {
-      "provider": "offline",
-      "model": "none (rule-based)",
+      "provider": "anthropic",
+      "model": "claude-haiku-5-5",
       "temperature": null,
       "top_p": null,
       "max_tokens": 8000,
       "seed": 20260331,
       "web_search": false,
-      "base_url": ""
+      "base_url": "https://api.anthropic.com/v1/messages"
     },
     "ac.commodities": {
-      "provider": "offline",
-      "model": "none (rule-based)",
+      "provider": "anthropic",
+      "model": "claude-haiku-5-5",
       "temperature": null,
       "top_p": null,
       "max_tokens": 8000,
       "seed": 20260331,
       "web_search": false,
-      "base_url": ""
+      "base_url": "https://api.anthropic.com/v1/messages"
     },
     "ac.cash": {
-      "provider": "offline",
-      "model": "none (rule-based)",
+      "provider": "anthropic",
+      "model": "claude-haiku-5-5",
       "temperature": null,
       "top_p": null,
       "max_tokens": 8000,
       "seed": 20260331,
       "web_search": false,
-      "base_url": ""
+      "base_url": "https://api.anthropic.com/v1/messages"
     },
     "pc.A.equal_weight": {
-      "provider": "offline",
-      "model": "none (rule-based)",
+      "provider": "anthropic",
+      "model": "claude-haiku-5-5",
       "temperature": null,
       "top_p": null,
       "max_tokens": 8000,
       "seed": 20260331,
       "web_search": false,
-      "base_url": ""
+      "base_url": "https://api.anthropic.com/v1/messages"
     },
     "pc.A.market_cap": {
-      "provider": "offline",
-      "model": "none (rule-based)",
+      "provider": "anthropic",
+      "model": "claude-haiku-5-5",
       "temperature": null,
       "top_p": null,
       "max_tokens": 8000,
       "seed": 20260331,
       "web_search": false,
-      "base_url": ""
+      "base_url": "https://api.anthropic.com/v1/messages"
     },
     "pc.A.inverse_vol": {
-      "provider": "offline",
-      "model": "none (rule-based)",
+      "provider": "anthropic",
+      "model": "claude-haiku-5-5",
       "temperature": null,
       "top_p": null,
       "max_tokens": 8000,
       "seed": 20260331,
       "web_search": false,
-      "base_url": ""
+      "base_url": "https://api.anthropic.com/v1/messages"
     },
     "pc.A.inverse_variance": {
-      "provider": "offline",
-      "model": "none (rule-based)",
+      "provider": "anthropic",
+      "model": "claude-haiku-5-5",
       "temperature": null,
       "top_p": null,
       "max_tokens": 8000,
       "seed": 20260331,
       "web_search": false,
-      "base_url": ""
+      "base_url": "https://api.anthropic.com/v1/messages"
     },
     "pc.A.vol_targeting": {
-      "provider": "offline",
-      "model": "none (rule-based)",
+      "provider": "anthropic",
+      "model": "claude-haiku-5-5",
       "temperature": null,
       "top_p": null,
       "max_tokens": 8000,
       "seed": 20260331,
       "web_search": false,
-      "base_url": ""
+      "base_url": "https://api.anthropic.com/v1/messages"
     },
     "pc.B.max_sharpe": {
-      "provider": "offline",
-      "model": "none (rule-based)",
+      "provider": "anthropic",
+      "model": "claude-haiku-5-5",
       "temperature": null,
       "top_p": null,
       "max_tokens": 8000,
       "seed": 20260331,
       "web_search": false,
-      "base_url": ""
+      "base_url": "https://api.anthropic.com/v1/messages"
     },
     "pc.B.black_litterman": {
-      "provider": "offline",
-      "model": "none (rule-based)",
+      "provider": "anthropic",
+      "model": "claude-haiku-5-5",
       "temperature": null,
       "top_p": null,
       "max_tokens": 8000,
       "seed": 20260331,
       "web_search": false,
-      "base_url": ""
+      "base_url": "https://api.anthropic.com/v1/messages"
     },
     "pc.B.robust_mv": {
-      "provider": "offline",
-      "model": "none (rule-based)",
+      "provider": "anthropic",
+      "model": "claude-haiku-5-5",
       "temperature": null,
       "top_p": null,
       "max_tokens": 8000,
       "seed": 20260331,
       "web_search": false,
-      "base_url": ""
+      "base_url": "https://api.anthropic.com/v1/messages"
     },
     "pc.B.resampled_frontier": {
-      "provider": "offline",
-      "model": "none (rule-based)",
+      "provider": "anthropic",
+      "model": "claude-haiku-5-5",
       "temperature": null,
       "top_p": null,
       "max_tokens": 8000,
       "seed": 20260331,
       "web_search": false,
-      "base_url": ""
+      "base_url": "https://api.anthropic.com/v1/messages"
     },
     "pc.B.mean_downside": {
-      "provider": "offline",
-      "model": "none (rule-based)",
+      "provider": "anthropic",
+      "model": "claude-haiku-5-5",
       "temperature": null,
       "top_p": null,
       "max_tokens": 8000,
       "seed": 20260331,
       "web_search": false,
-      "base_url": ""
+      "base_url": "https://api.anthropic.com/v1/messages"
     },
     "pc.C.gmv": {
-      "provider": "offline",
-      "model": "none (rule-based)",
+      "provider": "anthropic",
+      "model": "claude-haiku-5-5",
       "temperature": null,
       "top_p": null,
       "max_tokens": 8000,
       "seed": 20260331,
       "web_search": false,
-      "base_url": ""
+      "base_url": "https://api.anthropic.com/v1/messages"
     },
     "pc.C.risk_parity": {
-      "provider": "offline",
-      "model": "none (rule-based)",
+      "provider": "anthropic",
+      "model": "claude-haiku-5-5",
       "temperature": null,
       "top_p": null,
       "max_tokens": 8000,
       "seed": 20260331,
       "web_search": false,
-      "base_url": ""
+      "base_url": "https://api.anthropic.com/v1/messages"
     },
     "pc.C.hrp": {
-      "provider": "offline",
-      "model": "none (rule-based)",
+      "provider": "anthropic",
+      "model": "claude-haiku-5-5",
       "temperature": null,
       "top_p": null,
       "max_tokens": 8000,
       "seed": 20260331,
       "web_search": false,
-      "base_url": ""
+      "base_url": "https://api.anthropic.com/v1/messages"
     },
     "pc.C.max_diversification": {
-      "provider": "offline",
-      "model": "none (rule-based)",
+      "provider": "anthropic",
+      "model": "claude-haiku-5-5",
       "temperature": null,
       "top_p": null,
       "max_tokens": 8000,
       "seed": 20260331,
       "web_search": false,
-      "base_url": ""
+      "base_url": "https://api.anthropic.com/v1/messages"
     },
     "pc.C.min_correlation": {
-      "provider": "offline",
-      "model": "none (rule-based)",
+      "provider": "anthropic",
+      "model": "claude-haiku-5-5",
       "temperature": null,
       "top_p": null,
       "max_tokens": 8000,
       "seed": 20260331,
       "web_search": false,
-      "base_url": ""
+      "base_url": "https://api.anthropic.com/v1/messages"
     },
     "pc.D.cvar_min": {
-      "provider": "offline",
-      "model": "none (rule-based)",
+      "provider": "anthropic",
+      "model": "claude-haiku-5-5",
       "temperature": null,
       "top_p": null,
       "max_tokens": 8000,
       "seed": 20260331,
       "web_search": false,
-      "base_url": ""
+      "base_url": "https://api.anthropic.com/v1/messages"
     },
     "pc.D.max_dd_constrained": {
-      "provider": "offline",
-      "model": "none (rule-based)",
+      "provider": "anthropic",
+      "model": "claude-haiku-5-5",
       "temperature": null,
       "top_p": null,
       "max_tokens": 8000,
       "seed": 20260331,
       "web_search": false,
-      "base_url": ""
+      "base_url": "https://api.anthropic.com/v1/messages"
     },
     "pc.D.tail_risk_parity": {
-      "provider": "offline",
-      "model": "none (rule-based)",
+      "provider": "anthropic",
+      "model": "claude-haiku-5-5",
       "temperature": null,
       "top_p": null,
       "max_tokens": 8000,
       "seed": 20260331,
       "web_search": false,
-      "base_url": ""
+      "base_url": "https://api.anthropic.com/v1/messages"
     },
     "pc.D.tpa_two_factor": {
-      "provider": "offline",
-      "model": "none (rule-based)",
+      "provider": "anthropic",
+      "model": "claude-haiku-5-5",
       "temperature": null,
       "top_p": null,
       "max_tokens": 8000,
       "seed": 20260331,
       "web_search": false,
-      "base_url": ""
+      "base_url": "https://api.anthropic.com/v1/messages"
     },
     "pc.E.researcher": {
-      "provider": "offline",
-      "model": "none (rule-based)",
+      "provider": "anthropic",
+      "model": "claude-haiku-5-5",
       "temperature": null,
       "top_p": null,
       "max_tokens": 8000,
       "seed": 20260331,
       "web_search": false,
-      "base_url": ""
+      "base_url": "https://api.anthropic.com/v1/messages"
     },
     "pc.E.adversarial_diversifier": {
-      "provider": "offline",
-      "model": "none (rule-based)",
+      "provider": "anthropic",
+      "model": "claude-haiku-5-5",
       "temperature": null,
       "top_p": null,
       "max_tokens": 8000,
       "seed": 20260331,
       "web_search": false,
-      "base_url": ""
+      "base_url": "https://api.anthropic.com/v1/messages"
     }
   },
   "params_snapshot": {
@@ -541,10 +541,10 @@
   "n_agents": 44,
   "llm_calls": {
     "by_source": {
-      "offline": 116
+      "anthropic": 115
     },
     "first_error": null
   },
-  "finished": "2026-12-24T16:31:00",
-  "seconds": 1.2
+  "finished": "2026-12-24T16:59:41",
+  "seconds": 210.2
 }

@@ -48,10 +48,10 @@
   "params": {},
   "ips_repairs": [],
   "stats": {
-    "expected_return": 0.05874276474172091,
-    "ex_ante_vol": 0.08984801719280973,
-    "ex_ante_sharpe": 0.24199493122994506,
-    "tracking_error": 0.051726906407225534,
+    "expected_return": 0.059584030145106,
+    "ex_ante_vol": 0.08984801719280969,
+    "ex_ante_sharpe": 0.2513581362251069,
+    "tracking_error": 0.05172690640722555,
     "backtest": {
       "ann_return": 0.06148673367741808,
       "ann_vol": 0.08203473042220218,
@@ -60,11 +60,11 @@
       "var95_monthly": 0.03161598964114875,
       "cvar95_monthly": 0.046998423070953754
     },
-    "enb": 1.3982135142078627,
+    "enb": 1.3982135142078618,
     "effective_n": 18.0,
     "max_weight": 0.05555555555555555
   },
-  "rationale": "Equal Weight (DeMiguel, Garlappi & Uppal (2009)) in a late_cycle regime. Largest positions: us_large_cap 6%, us_small_cap 6%, us_value 6%. Ex-ante vol 9.0%, TE 5.2%.",
+  "rationale": "Equal weight (1/N) allocates 5.56% to each of the 18 universe assets, with no optimization and no estimation inputs. Expected return is 5.96%, about 3.5% real after 2.5% inflation, inside the 3\u20134% real target. Ex-ante volatility of 8.98% sits within the 8\u201312% band. Tracking error of 5.17% is within the 6% limit, and the 5.56% weights are far below the 40% cap, so no IPS repairs were needed. The main weakness is the backtest max drawdown of \u221226.4%, which breaches the \u221225% limit. Effective N is 18, but ENB is only 1.40, so risk is concentrated in a few common factors, mainly equity and credit beta. The method is robust to estimation error but ignores the risk structure.",
   "revision": 0,
   "revision_note": ""
 }

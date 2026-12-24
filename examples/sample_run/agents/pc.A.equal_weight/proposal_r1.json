@@ -48,10 +48,10 @@
   "params": {},
   "ips_repairs": [],
   "stats": {
-    "expected_return": 0.05874276474172091,
-    "ex_ante_vol": 0.08984801719280973,
-    "ex_ante_sharpe": 0.24199493122994506,
-    "tracking_error": 0.051726906407225534,
+    "expected_return": 0.059584030145106,
+    "ex_ante_vol": 0.08984801719280969,
+    "ex_ante_sharpe": 0.2513581362251069,
+    "tracking_error": 0.05172690640722555,
     "backtest": {
       "ann_return": 0.06148673367741808,
       "ann_vol": 0.08203473042220218,
@@ -60,11 +60,11 @@
       "var95_monthly": 0.03161598964114875,
       "cvar95_monthly": 0.046998423070953754
     },
-    "enb": 1.3982135142078627,
+    "enb": 1.3982135142078618,
     "effective_n": 18.0,
     "max_weight": 0.05555555555555555
   },
-  "rationale": "Equal Weight (DeMiguel, Garlappi & Uppal (2009)) in a late_cycle regime. Largest positions: us_large_cap 6%, us_small_cap 6%, us_value 6%. Ex-ante vol 9.0%, TE 5.2%.",
+  "rationale": "Equal weight allocates 1/18 to each universe asset, optimizing nothing, and serves as an estimation-free robustness benchmark. Ex-ante return of 5.96% and volatility of 8.98% sit within the IPS volatility band, and tracking error of 5.17% is inside the 6% limit, so no repair was required. The backtest maximum drawdown of -26.4% breaches the -25% soft target, and the method has no drawdown control to correct it. Effective N of 1.40 and a 61% equity risk share mean the 18 names overstate diversification. Equal weight has no revisable parameter, so revision cannot change the allocation. The committee should treat it as a baseline against optimized candidates.",
   "revision": 1,
-  "revision_note": "no material change warranted"
+  "revision_note": "Equal weight has no tunable parameter that changes its output. Every weight is 1/18 by construction, so no bound in the revisable set can alter the allocation, and I have left params empty rather than set inert values that would imply a tuning lever. The reviews are right on the substance. The drawdown breach (-26.4% vs -25%) is the only soft-target miss, and it persists at revision 1 because the method has no drawdown control. ENB of 1.40 and 61% equity risk share mean the 18-name count overstates diversification, and the CMA utilization of 0.15 is a deliberate feature of a 1/N baseline, not something a parameter can fix. I accept the peer criticism that the 'diversified' label should be qualified. The 'max_dd_limit' and 'exposure_tolerance' parameters could govern a drawdown overlay, but that overlay is not part of this method and I am not adding it here, since it would change the method's identity. Recommendation to the committee: use equal weight as the estimation-robustness benchmark and treat the drawdown flag as a finding about the 18-asset universe, not a repairable defect in this proposal."
 }

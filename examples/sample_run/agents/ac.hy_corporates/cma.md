@@ -5,7 +5,7 @@
 **Confidence:** 0.80
 
 ## Macro context
-Regime: late_cycle — Scores: growth -0.69, inflation +0.65, policy -0.39, financial conditions -0.04. Classified as late-cycle with stagflationary risk. Context: Oil supply shock from Middle East conflict pushing Brent crude higher; Most recent GDP revision shows deceleration; Major forecasters place 12-month recession probability around 25–35%
+Regime: late_cycle — Late-cycle regime (code arg-max probability 0.72; no override). Growth is decelerating: real GDP growth 1.40% YoY versus 2.10% previously, nonfarm payrolls -25,000 jobs, unemployment 4.40% versus a 4.00% 12-month low (+40bp), and ISM manufacturing 48.5. Inflation is firm: CPI 2.40% YoY, core CPI 2.50%, 5-year expectations 2.80%, and Brent up 22.00% over 3 months on a Middle East supply shock. Stag
 
 ## CMA methods
 | Method | Estimate | Confidence | Rationale |
@@ -18,7 +18,7 @@ Regime: late_cycle — Scores: growth -0.69, inflation +0.65, policy -0.39, fina
 
 ## Judge
 Choice: auto_blend; weights: yield_based 38%, regime_adjusted 22%, bl_equilibrium 22%, historical 18%.  
-Method dispersion 2.4% (tight). Methods broadly agree: accept auto-blend.  
+Dispersion across the four methods is tight, so rule 1 directs acceptance of the auto-blend. The confidence-weighted weights reproduce the auto-blend and are shown explicitly for transparency. Late-cycle logic (regime rule 2) is already reflected: yield-based carries the largest weight (0.375) as the valuation method, and regime-adjusted receives a meaningful share. Historical (6.28%) is not overweighted, since its 1996–2026 sample includes a benign spread-compression period and the current environment shows spread compression against late-cycle default risk. Stagflation risk (flag = True) argues against leaning on historical premia. Signals are mixed: momentum (+) and trend (+) confirm, while the 5-year return z-score of 1.37 fires a mean-reversion sell, which hedges against upside tilts. Energy sector concentration is a downside risk not captured by any method, so no upward adjustment is made. The default-loss assumption of 2% may be light for a late-cycle regime; this is flagged for committee review but not adjusted in the judge weights. Fixed income has no CAPE, so the equity valuation rule does not apply. Code computes the final number from these weights and clamps it to the method range.  
 Final vs auto-blend: +0.00%
 
 ## Signals

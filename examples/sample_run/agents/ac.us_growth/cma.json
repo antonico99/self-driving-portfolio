@@ -2,7 +2,7 @@
   "asset": "us_growth",
   "name": "US Growth",
   "category": "equity",
-  "expected_return": 0.05420662641119314,
+  "expected_return": 0.0631865187279288,
   "volatility": 0.1838724042519938,
   "confidence": 0.2,
   "horizon_years": 3,
@@ -66,18 +66,18 @@
   "judge": {
     "choice": "custom_blend",
     "weights": {
-      "historical_erp": 0.050980392156862744,
-      "regime_adjusted": 0.1725490196078432,
-      "bl_equilibrium": 0.09411764705882353,
-      "inverse_gordon": 0.3313725490196078,
-      "implied_erp": 0.28039215686274505,
-      "survey": 0.07058823529411766
+      "inverse_gordon": 0.3,
+      "implied_erp": 0.15,
+      "bl_equilibrium": 0.15,
+      "regime_adjusted": 0.25,
+      "survey": 0.1,
+      "historical_erp": 0.05
     },
-    "dispersion": "wide",
-    "rationale": "Method dispersion 9.7% (wide). Late-cycle: tilt to valuation and regime-adjusted methods. CAPE 31 > 30: 60% weight to valuation methods, historical ERP capped at 5%.",
-    "delta_vs_auto_blend": -0.014068585356203589,
+    "dispersion": "wide (max 12.5% minus min 2.8% is about 9.7 pp, above the 6 pp threshold)",
+    "rationale": "Dispersion is wide, so the auto-blend is not accepted as-is. CAPE is 31.0, above 30, so about 60% of weight goes to valuation methods (inverse Gordon 30%, implied ERP 15%, BL equilibrium 15%). Historical ERP is capped at 5% weight because its 12.5% estimate rests on an 8.8% historical premium that the CAPE > 30 rule says to limit. The late_cycle regime with stagflation_risk=True tilts toward regime-adjusted (25%), and survey (10%) anchors the blend to consensus. Signals are mixed: 12-1 momentum (+32%) and trend vs 10-month MA (+15%) are positive, which supports the upside against valuation headwinds, while the 5-year return z-score of -0.36 does not fire a mean-reversion signal. Momentum and trend confirm the blend but do not set it. The inverse Gordon estimate is depressed by the 7 pp valuation-compression term, consistent with the asset's long-duration exposure to multiple compression. Weights sum to 1.0 and the resulting estimate should fall inside the method range.",
+    "delta_vs_auto_blend": -0.005088693039467934,
     "clamped_to_method_range": false,
-    "source": "offline"
+    "source": "anthropic"
   },
   "signals": {
     "momentum_12_1": 0.3242821143576826,
@@ -99,7 +99,7 @@
   },
   "scenarios": {
     "bear": 0.02756133353067161,
-    "base": 0.05420662641119314,
+    "base": 0.0631865187279288,
     "bull": 0.125
   }
 }

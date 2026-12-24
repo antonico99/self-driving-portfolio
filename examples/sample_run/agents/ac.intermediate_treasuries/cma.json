@@ -2,7 +2,7 @@
   "asset": "intermediate_treasuries",
   "name": "Intermediate Treasuries",
   "category": "fixed_income",
-  "expected_return": 0.046319419062098244,
+  "expected_return": 0.04707761509124485,
   "volatility": 0.059305775710912126,
   "confidence": 0.7771493166817279,
   "horizon_years": 3,
@@ -45,18 +45,18 @@
   },
   "auto_blend": 0.046319419062098244,
   "judge": {
-    "choice": "auto_blend",
+    "choice": "custom_blend",
     "weights": {
-      "yield_based": 0.375,
-      "historical": 0.175,
-      "regime_adjusted": 0.225,
-      "bl_equilibrium": 0.225
+      "yield_based": 0.5,
+      "regime_adjusted": 0.2,
+      "bl_equilibrium": 0.15,
+      "historical": 0.15
     },
-    "dispersion": "tight",
-    "rationale": "Method dispersion 2.7% (tight). Methods broadly agree: accept auto-blend.",
-    "delta_vs_auto_blend": 0.0,
+    "dispersion": "tight (max-min below 3 pp; accept blend-level agreement)",
+    "rationale": "The macro regime is late-cycle, so the judge tilts toward the valuation method (yield_based) and the regime-adjusted method, per rule 2. Yield_based gets the largest weight (0.5) because the starting yield of 4.1% and 7.3 duration are the most direct, observable inputs for a fixed-income asset. Regime_adjusted gets 0.2 rather than more because its 6.1% estimate depends on a duration-benefit assumption and a 0.8 multiplier, and the stagflation_risk flag (True) argues against assuming a full late-cycle duration tailwind. Its excess term is also a judgment, not a measured input. BL equilibrium (0.15) anchors the estimate to market-implied returns, and historical (0.15) reflects the realized 4.1% return over 30 years. Signals are mixed and do not set the CMA: negative 12-1 momentum and negative trend (both -1) argue for a lower estimate, while the mean-reversion signal (+1, 5-year z of -2.06) argues for a higher one. The blend sits near the middle of the method range, which balances these, and the 0.5 weight on yield_based keeps the result tied to current yields. Expected default loss is zero for Treasuries, so no default adjustment applies. The Treasury hedge role in a non-inflationary shock is not a return input and is noted for the memo only.",
+    "delta_vs_auto_blend": 0.0007581960291466044,
     "clamped_to_method_range": false,
-    "source": "offline"
+    "source": "anthropic"
   },
   "signals": {
     "momentum_12_1": -0.042525562532755856,
@@ -78,7 +78,7 @@
   },
   "scenarios": {
     "bear": 0.03425791800180735,
-    "base": 0.046319419062098244,
+    "base": 0.04707761509124485,
     "bull": 0.061
   }
 }

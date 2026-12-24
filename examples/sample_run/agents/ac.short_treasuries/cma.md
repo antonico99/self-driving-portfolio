@@ -5,7 +5,7 @@
 **Confidence:** 0.87
 
 ## Macro context
-Regime: late_cycle — Scores: growth -0.69, inflation +0.65, policy -0.39, financial conditions -0.04. Classified as late-cycle with stagflationary risk. Context: Oil supply shock from Middle East conflict pushing Brent crude higher; Most recent GDP revision shows deceleration; Major forecasters place 12-month recession probability around 25–35%
+Regime: late_cycle — Late-cycle regime (code arg-max probability 0.72; no override). Growth is decelerating: real GDP growth 1.40% YoY versus 2.10% previously, nonfarm payrolls -25,000 jobs, unemployment 4.40% versus a 4.00% 12-month low (+40bp), and ISM manufacturing 48.5. Inflation is firm: CPI 2.40% YoY, core CPI 2.50%, 5-year expectations 2.80%, and Brent up 22.00% over 3 months on a Middle East supply shock. Stag
 
 ## CMA methods
 | Method | Estimate | Confidence | Rationale |
@@ -18,7 +18,7 @@ Regime: late_cycle — Scores: growth -0.69, inflation +0.65, policy -0.39, fina
 
 ## Judge
 Choice: auto_blend; weights: yield_based 38%, regime_adjusted 22%, bl_equilibrium 22%, historical 18%.  
-Method dispersion 1.6% (tight). Methods broadly agree: accept auto-blend.  
+Dispersion is tight, so the judge rules call for accepting the auto-blend. The weights mirror the confidence-weighted blend. The yield-based method carries the most weight because it is the most direct valuation anchor for a near-cash asset: the 3.8% starting yield, 1.9 duration and zero expected default loss make it the primary driver. Regime-adjusted and BL are weighted in the middle, consistent with a late-cycle regime (confidence 0.72) that favors valuation and regime-aware methods. Historical is weighted lowest, since it reflects a full-sample average that includes very different policy-rate environments. Signals are mixed in direction: momentum and trend are positive, while the 5-year return z-score of -2.08 flags a mean-reversion signal that argues for a modest hedge against an overly optimistic blend. The stagflation flag is set, but for short Treasuries it mainly raises the risk that the policy-rate path stays higher for longer, which the yield-based method already reflects through the -25 bp expected yield change. The final number is computed in code and clamped to the method range.  
 Final vs auto-blend: +0.00%
 
 ## Signals

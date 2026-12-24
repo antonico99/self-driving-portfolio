@@ -52,11 +52,11 @@
       "regime_adjusted": 0.225,
       "bl_equilibrium": 0.225
     },
-    "dispersion": "tight",
-    "rationale": "Method dispersion 1.6% (tight). Methods broadly agree: accept auto-blend.",
+    "dispersion": "tight (max-min across the four methods is below the 3 pp threshold)",
+    "rationale": "Dispersion is tight, so the judge rules call for accepting the auto-blend. The weights mirror the confidence-weighted blend. The yield-based method carries the most weight because it is the most direct valuation anchor for a near-cash asset: the 3.8% starting yield, 1.9 duration and zero expected default loss make it the primary driver. Regime-adjusted and BL are weighted in the middle, consistent with a late-cycle regime (confidence 0.72) that favors valuation and regime-aware methods. Historical is weighted lowest, since it reflects a full-sample average that includes very different policy-rate environments. Signals are mixed in direction: momentum and trend are positive, while the 5-year return z-score of -2.08 flags a mean-reversion signal that argues for a modest hedge against an overly optimistic blend. The stagflation flag is set, but for short Treasuries it mainly raises the risk that the policy-rate path stays higher for longer, which the yield-based method already reflects through the -25 bp expected yield change. The final number is computed in code and clamped to the method range.",
     "delta_vs_auto_blend": 0.0,
     "clamped_to_method_range": false,
-    "source": "offline"
+    "source": "anthropic"
   },
   "signals": {
     "momentum_12_1": 0.0008465673651871786,

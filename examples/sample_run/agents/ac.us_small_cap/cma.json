@@ -2,7 +2,7 @@
   "asset": "us_small_cap",
   "name": "US Small Cap",
   "category": "equity",
-  "expected_return": 0.07909712540628111,
+  "expected_return": 0.08644854234380184,
   "volatility": 0.22125168471284384,
   "confidence": 0.4999999999999999,
   "horizon_years": 3,
@@ -27,11 +27,11 @@
       "rationale": "Historical ERP scaled for the late_cycle regime."
     },
     "bl_equilibrium": {
-      "estimate": 0.08049271171900915,
+      "estimate": 0.08049271171900914,
       "confidence": 0.6,
       "components": {
         "rf": 0.037,
-        "implied_premium": 0.043492711719009154
+        "implied_premium": 0.04349271171900914
       },
       "rationale": "Market-implied return from cap weights (delta=2.5)."
     },
@@ -66,18 +66,18 @@
   "judge": {
     "choice": "custom_blend",
     "weights": {
-      "historical_erp": 0.09,
-      "regime_adjusted": 0.22000000000000003,
-      "bl_equilibrium": 0.12,
-      "inverse_gordon": 0.26,
-      "implied_erp": 0.22000000000000003,
-      "survey": 0.09
+      "inverse_gordon": 0.35,
+      "regime_adjusted": 0.25,
+      "bl_equilibrium": 0.2,
+      "survey": 0.1,
+      "historical_erp": 0.1,
+      "implied_erp": 0.0
     },
-    "dispersion": "wide",
-    "rationale": "Method dispersion 6.0% (wide). Late-cycle: tilt to valuation and regime-adjusted methods.",
-    "delta_vs_auto_blend": -0.0019846059879975175,
+    "dispersion": "Max-min spread is 6.0 pp (0.110 historical_erp vs 0.050 implied_erp). This sits at the wide/moderate boundary, so the blend is not accepted as-is. Method spread is flagged for committee review.",
+    "rationale": "Regime is late_cycle with stagflation_risk=True, so the rules favour valuation-based and regime-adjusted methods. CAPE is 20, which is neither above 30 nor below 14, so no CAPE cap applies, but the method disagreement is flagged. Inverse Gordon (dividend, buyback, and growth building blocks) gets the largest weight because it is grounded in current snapshot fundamentals. Regime-adjusted gets the second-largest weight to reflect the late-cycle haircut. BL equilibrium is included as the cap-weight anchor. Survey and historical ERP get modest weights as cross-checks; historical ERP is down-weighted because it ignores the current regime and valuation. Implied ERP gets zero weight: its earnings-yield proxy omits growth and is the low outlier. Signals: momentum (12-1) and trend are positive, supporting the upper half of the range. The 5-year mean-reversion z-score of 1.30 fires -1, which hedges against extrapolating momentum. Net, the blend tilts toward the middle of the method range. Small-cap rate sensitivity (floating-rate debt share, refinancing risk versus large cap and corporate debt) argues against the upper-tail historical ERP, so the historical ERP weight is capped at 10%. The code-computed blend should be checked against the method range, and the wide dispersion and the rate-sensitivity flag should be escalated to the committee.",
+    "delta_vs_auto_blend": 0.00536681094952321,
     "clamped_to_method_range": false,
-    "source": "offline"
+    "source": "anthropic"
   },
   "signals": {
     "momentum_12_1": 0.5583239233180137,
@@ -99,7 +99,7 @@
   },
   "scenarios": {
     "bear": 0.05,
-    "base": 0.07909712540628111,
+    "base": 0.08644854234380184,
     "bull": 0.11000000000000001
   }
 }

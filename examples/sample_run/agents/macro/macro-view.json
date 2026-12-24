@@ -1,7 +1,7 @@
 {
   "as_of": "2026-03-31",
   "regime": "late_cycle",
-  "confidence": 0.7199528155266032,
+  "confidence": 0.72,
   "confidence_label": "high",
   "stagflation_risk": true,
   "scores": {
@@ -19,11 +19,14 @@
     "recovery": 0.0689623480946257
   },
   "recession_probability": 0.3179952884012545,
-  "narrative": "Scores: growth -0.69, inflation +0.65, policy -0.39, financial conditions -0.04. Classified as late-cycle with stagflationary risk. Context: Oil supply shock from Middle East conflict pushing Brent crude higher; Most recent GDP revision shows deceleration; Major forecasters place 12-month recession probability around 25\u201335%",
+  "narrative": "Late-cycle regime (code arg-max probability 0.72; no override). Growth is decelerating: real GDP growth 1.40% YoY versus 2.10% previously, nonfarm payrolls -25,000 jobs, unemployment 4.40% versus a 4.00% 12-month low (+40bp), and ISM manufacturing 48.5. Inflation is firm: CPI 2.40% YoY, core CPI 2.50%, 5-year expectations 2.80%, and Brent up 22.00% over 3 months on a Middle East supply shock. Stagflation risk is flagged because the inflation score (0.655) is positive while the growth score (-0.69) is negative. The policy rate fell 50bp over 6 months to 3.75%, the 10y-2y curve is 40bp, and HY spreads widened +30bp to 320bp, with the financial conditions index at 0.1. Textual evidence shows the latest GDP revision decelerated, and major forecasters put 12-month recession probability at 25-35%, consistent with the model's 0.32. The recession regime probability is 0.194. No web refresh was performed, so all readings are as of 2026-03-31.",
   "key_risks": [
-    "Oil supply shock from Middle East conflict pushing Brent crude higher",
-    "Most recent GDP revision shows deceleration",
-    "Major forecasters place 12-month recession probability around 25\u201335%"
+    "Stagflation: positive inflation score with negative growth score",
+    "Oil supply shock from Middle East conflict pushing Brent higher (+22.00% over 3 months)",
+    "Labor market deterioration: payrolls -25,000 and unemployment up 40bp from 12-month low",
+    "Recession probability 0.32 (model) vs 25-35% (forecasters)",
+    "Credit spread widening: HY spread 320bp, +30bp over 6 months",
+    "Growth deceleration: real GDP growth 1.40% vs 2.10% prior"
   ],
-  "source": "offline"
+  "source": "anthropic"
 }

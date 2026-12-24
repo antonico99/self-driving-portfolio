@@ -3,21 +3,21 @@
   "method": "Tail Risk Parity",
   "revision": 0,
   "metrics": {
-    "ex_ante_vol": 0.0707560039875051,
-    "backtest_vol": 0.06446122173456631,
-    "var95_monthly": 0.025035714110439672,
-    "cvar95_monthly": 0.03706218747951509,
-    "max_drawdown": -0.21122996008536932,
-    "tracking_error": 0.0501624406955293,
-    "max_weight": 0.37502799290822597,
-    "hhi": 0.18310705449005488,
-    "enb": 1.2715007440779973,
-    "effective_n_assets": 5.461286037203515,
+    "ex_ante_vol": 0.07093631551104852,
+    "backtest_vol": 0.06462572094585274,
+    "var95_monthly": 0.025085942734343374,
+    "cvar95_monthly": 0.03716219690738923,
+    "max_drawdown": -0.21176393404138383,
+    "tracking_error": 0.05006913614468021,
+    "max_weight": 0.37416926911791165,
+    "hhi": 0.1825815715340838,
+    "enb": 1.2692012425349997,
+    "effective_n_assets": 5.477004013043687,
     "top_risk_contributor": "commodities",
-    "top_risk_share": 0.15547006910240166,
-    "equity_weight": 0.3186238533556184,
-    "equity_risk_share": 0.7550431748593777,
-    "portfolio_duration": 2.2922207991228736
+    "top_risk_share": 0.1555117088036898,
+    "equity_weight": 0.31957863735865805,
+    "equity_risk_share": 0.7554355172225065,
+    "portfolio_duration": 2.2862195951520126
   },
   "ips": {
     "hard_ok": true,
@@ -30,8 +30,8 @@
     },
     "soft": {
       "real_return_target": {
-        "ok": false,
-        "value": 0.028945794930259165,
+        "ok": true,
+        "value": 0.030066618390229415,
         "target": [
           0.03,
           0.04
@@ -39,7 +39,7 @@
       },
       "volatility_band": {
         "ok": false,
-        "value": 0.0707560039875051,
+        "value": 0.07093631551104852,
         "target": [
           0.08,
           0.12
@@ -47,18 +47,17 @@
       },
       "max_drawdown_limit": {
         "ok": true,
-        "value": -0.21122996008536932,
+        "value": -0.21176393404138383,
         "target": -0.25
       }
     },
-    "compliance_score": 0.7000000000000001,
-    "tracking_error": 0.0501624406955293,
-    "ex_ante_vol": 0.0707560039875051,
-    "expected_return": 0.05394579493025917
+    "compliance_score": 0.8500000000000001,
+    "tracking_error": 0.05006913614468021,
+    "ex_ante_vol": 0.07093631551104852,
+    "expected_return": 0.055066618390229416
   },
   "flags": [
-    "soft target missed: real_return_target = 2.89% vs [0.03, 0.04]",
-    "soft target missed: volatility_band = 7.08% vs [0.08, 0.12]"
+    "soft target missed: volatility_band = 7.09% vs [0.08, 0.12]"
   ],
-  "commentary": "Tail Risk Parity: vol 7.1%, max DD -21.1%, TE 5.0%, eff. N 5.5, equity risk share 76%. Flags: soft target missed: real_return_target = 2.89% vs [0.03, 0.04]; soft target missed: volatility_band = 7.08% vs [0.08, 0.12]"
+  "commentary": "Tail Risk Parity: vol 7.1%, max DD -21.2%, TE 5.0%, eff. N 5.5, equity risk share 76%. Flags: soft target missed: volatility_band = 7.09% vs [0.08, 0.12]"
 }

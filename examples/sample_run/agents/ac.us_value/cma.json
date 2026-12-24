@@ -2,7 +2,7 @@
   "asset": "us_value",
   "name": "US Value",
   "category": "equity",
-  "expected_return": 0.08024404049702014,
+  "expected_return": 0.08127618573855196,
   "volatility": 0.1706390058579357,
   "confidence": 0.5219298245614034,
   "horizon_years": 3,
@@ -66,18 +66,18 @@
   "judge": {
     "choice": "custom_blend",
     "weights": {
-      "historical_erp": 0.09,
-      "regime_adjusted": 0.22000000000000003,
-      "bl_equilibrium": 0.12,
-      "inverse_gordon": 0.26,
-      "implied_erp": 0.22000000000000003,
-      "survey": 0.09
+      "inverse_gordon": 0.35,
+      "regime_adjusted": 0.25,
+      "bl_equilibrium": 0.2,
+      "survey": 0.1,
+      "implied_erp": 0.1,
+      "historical_erp": 0.0
     },
-    "dispersion": "moderate",
-    "rationale": "Method dispersion 5.7% (moderate). Late-cycle: tilt to valuation and regime-adjusted methods.",
-    "delta_vs_auto_blend": -0.0006397258334469164,
+    "dispersion": "moderate (max 11.0% historical_erp minus min 5.3% implied_erp = 5.7 pp)",
+    "rationale": "Regime is late_cycle with stagflation_risk=True, so the judge tilts toward valuation methods and regime-adjusted estimates and gives no weight to the historical ERP estimate (11.0%). CAPE is 19, below the 30 threshold, so no historical ERP cap applies, but the CAPE<14 tilt also does not apply. Inverse Gordon (8.8%) carries the largest weight because its building blocks (2.2% dividend yield, 1.2% buyback yield, 4.5% earnings growth, and a modest valuation drag from 50% CAPE reversion) are current and grounded in the snapshot. Regime-adjusted (9.5%) and BL equilibrium (7.3%) follow as the regime and market-implied anchors. Implied ERP (5.3%) is the low outlier, reflecting the CAPE earnings yield, and is kept at 10% to flag the disagreement rather than ignore it. Survey (7.0%) is a consensus cross-check at 10%. Flagged disagreements: the historical ERP sits about 6 pp above the implied ERP, and the spread should be explained to the committee. Signals are mixed for the CMA: 12-1 momentum (+33.6%) and trend (+12.9% vs 10-month MA) are positive, while the 5-year z-score (0.75) does not fire mean reversion, so signals neither confirm nor materially hedge the blend. Value's financials and energy weight with a steeper curve is a modest support for the value premium, but stagflation risk argues against leaning on the historical premia. The blend lands near 8.1%, inside the method range.",
+    "delta_vs_auto_blend": 0.00039241940808490416,
     "clamped_to_method_range": false,
-    "source": "offline"
+    "source": "anthropic"
   },
   "signals": {
     "momentum_12_1": 0.33637510910046453,
@@ -99,7 +99,7 @@
   },
   "scenarios": {
     "bear": 0.05263157894736842,
-    "base": 0.08024404049702014,
+    "base": 0.08127618573855196,
     "bull": 0.11000000000000001
   }
 }

@@ -3,21 +3,21 @@
   "method": "Resampled Efficient Frontier",
   "revision": 0,
   "metrics": {
-    "ex_ante_vol": 0.057504747746938936,
-    "backtest_vol": 0.052614965811064826,
-    "var95_monthly": 0.01922459218878795,
-    "cvar95_monthly": 0.02828823011399432,
-    "max_drawdown": -0.1294325647070409,
-    "tracking_error": 0.059699999999999975,
-    "max_weight": 0.19255399145564422,
-    "hhi": 0.0929765638353661,
-    "enb": 2.299941427919438,
-    "effective_n_assets": 10.755398551517814,
+    "ex_ante_vol": 0.056569891194725865,
+    "backtest_vol": 0.051728063643498294,
+    "var95_monthly": 0.018729875550687378,
+    "cvar95_monthly": 0.027781865572210494,
+    "max_drawdown": -0.12708803563515803,
+    "tracking_error": 0.05969999999999999,
+    "max_weight": 0.20676491117378282,
+    "hhi": 0.09653664506128641,
+    "enb": 2.2472910140674474,
+    "effective_n_assets": 10.35876064850968,
     "top_risk_contributor": "us_large_cap",
-    "top_risk_share": 0.18964674590941877,
-    "equity_weight": 0.228519822024273,
-    "equity_risk_share": 0.5605299079523197,
-    "portfolio_duration": 4.13523071019464
+    "top_risk_share": 0.17577320974261992,
+    "equity_weight": 0.2252473868762881,
+    "equity_risk_share": 0.5634567919961391,
+    "portfolio_duration": 4.009811067447785
   },
   "ips": {
     "hard_ok": true,
@@ -31,7 +31,7 @@
     "soft": {
       "real_return_target": {
         "ok": false,
-        "value": 0.028500316480199656,
+        "value": 0.028689433822960485,
         "target": [
           0.03,
           0.04
@@ -39,7 +39,7 @@
       },
       "volatility_band": {
         "ok": false,
-        "value": 0.057504747746938936,
+        "value": 0.056569891194725865,
         "target": [
           0.08,
           0.12
@@ -47,18 +47,18 @@
       },
       "max_drawdown_limit": {
         "ok": true,
-        "value": -0.1294325647070409,
+        "value": -0.12708803563515803,
         "target": -0.25
       }
     },
     "compliance_score": 0.7000000000000001,
-    "tracking_error": 0.059699999999999975,
-    "ex_ante_vol": 0.057504747746938936,
-    "expected_return": 0.05350031648019966
+    "tracking_error": 0.05969999999999999,
+    "ex_ante_vol": 0.056569891194725865,
+    "expected_return": 0.053689433822960486
   },
   "flags": [
-    "soft target missed: real_return_target = 2.85% vs [0.03, 0.04]",
-    "soft target missed: volatility_band = 5.75% vs [0.08, 0.12]"
+    "soft target missed: real_return_target = 2.87% vs [0.03, 0.04]",
+    "soft target missed: volatility_band = 5.66% vs [0.08, 0.12]"
   ],
-  "commentary": "Resampled Efficient Frontier: vol 5.8%, max DD -12.9%, TE 6.0%, eff. N 10.8, equity risk share 56%. Flags: soft target missed: real_return_target = 2.85% vs [0.03, 0.04]; soft target missed: volatility_band = 5.75% vs [0.08, 0.12]"
+  "commentary": "Resampled Efficient Frontier: vol 5.7%, max DD -12.7%, TE 6.0%, eff. N 10.4, equity risk share 56%. Flags: soft target missed: real_return_target = 2.87% vs [0.03, 0.04]; soft target missed: volatility_band = 5.66% vs [0.08, 0.12]"
 }

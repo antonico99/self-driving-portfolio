@@ -52,11 +52,11 @@
       "regime_adjusted": 0.225,
       "bl_equilibrium": 0.225
     },
-    "dispersion": "tight",
-    "rationale": "Method dispersion 1.7% (tight). Methods broadly agree: accept auto-blend.",
+    "dispersion": 0.0172,
+    "rationale": "Method spread is about 1.7 pp (range 4.2% to 5.9%), which is tight under the judge rules, so the auto-blend is accepted. The weights replicate the confidence-weighted blend (about 4.90%). The late-cycle regime would argue for a tilt toward yield_based and regime_adjusted, but the tight dispersion does not justify overriding the blend. The yield_based method (5.0% starting yield less 0.2% default loss and a small duration price effect) is the most defensible anchor, and the regime_adjusted estimate of 5.9% rests on a modest sample. Stagflation_risk=True is a headwind for the inflation-sensitive (\u2212) credit component and, combined with the 8.3 duration, adds rate-sensitivity risk. The BBB concentration and credit-spread duration are not captured by any method, so they bias the estimate toward downside risk rather than upside. Momentum (+1) and trend (+1) confirm mild positive carry; mean reversion is neutral (z = \u22120.43, below the |z| > 1 threshold). Net: accept the auto-blend of about 4.9% with a downside-skewed risk note.",
     "delta_vs_auto_blend": 0.0,
     "clamped_to_method_range": false,
-    "source": "offline"
+    "source": "anthropic"
   },
   "signals": {
     "momentum_12_1": 0.02460219168327038,

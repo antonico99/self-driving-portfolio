@@ -2,7 +2,7 @@
   "asset": "us_large_cap",
   "name": "US Large Cap",
   "category": "equity",
-  "expected_return": 0.0679811698741841,
+  "expected_return": 0.07179499439049089,
   "volatility": 0.17456200494292406,
   "confidence": 0.37500000000000033,
   "horizon_years": 3,
@@ -66,18 +66,18 @@
   "judge": {
     "choice": "custom_blend",
     "weights": {
-      "historical_erp": 0.09,
-      "regime_adjusted": 0.22000000000000003,
-      "bl_equilibrium": 0.12,
-      "inverse_gordon": 0.26,
-      "implied_erp": 0.22000000000000003,
-      "survey": 0.09
+      "inverse_gordon": 0.25,
+      "bl_equilibrium": 0.2,
+      "regime_adjusted": 0.2,
+      "survey": 0.15,
+      "implied_erp": 0.1,
+      "historical_erp": 0.1
     },
-    "dispersion": "wide",
-    "rationale": "Method dispersion 7.5% (wide). Late-cycle: tilt to valuation and regime-adjusted methods.",
-    "delta_vs_auto_blend": -0.0037159792862999086,
+    "dispersion": "wide (max 11.5% historical_erp, min 4.0% implied_erp; spread ~7.5 pp > 6 pp)",
+    "rationale": "Dispersion is wide, so the auto-blend alone is not accepted; a custom blend is used. The late_cycle regime (confidence 0.72) with stagflation_risk=True favours valuation-based and regime-adjusted methods, so inverse_gordon (0.25) and regime_adjusted (0.20) carry the most weight. Inverse Gordon captures the explicit building blocks (1.3% dividend yield, 1.5% buyback yield, 5.5% earnings growth) and the 50% CAPE reversion to 20x, which penalises the current CAPE of 25. Buyback yield is a material component, consistent with the asset guidance of roughly 1-3% p.a. CAPE is 25, which is between 14 and 30, so the 60% valuation-weight rule does not strictly apply. The disagreement between valuation methods and historical ERP is therefore flagged, not resolved by rule. Historical_erp (11.5%) is kept at only 0.10 because it assumes the 1996-2026 realised premium persists and ignores the current valuation starting point. Implied_erp (4.0%) is kept at 0.10 because it is a crude earnings-yield proxy that ignores growth. Bl_equilibrium (0.20) anchors to cap-weighted market-implied returns, consistent with the recession/late-cycle guidance. Survey (0.15) provides an external consensus check at 6.5%. Signals are mildly bullish (momentum 12-1 +24%, trend +12.9% vs 10m MA, mean-reversion inactive at |z|=0.16 < 1), so they support modest upside but do not set the CMA. Concentration risk (top-10 possibly above 30% of index) argues against a higher point estimate because index returns depend on a few mega-cap names. The blend sits near the auto-blend (about 7.2%) but is tilted lower by the valuation weighting, giving a more conservative estimate. The committee should respond to the flagged valuation-versus-history disagreement.",
+    "delta_vs_auto_blend": 9.784523000688772e-05,
     "clamped_to_method_range": false,
-    "source": "offline"
+    "source": "anthropic"
   },
   "signals": {
     "momentum_12_1": 0.2398499390174813,
@@ -99,7 +99,7 @@
   },
   "scenarios": {
     "bear": 0.04,
-    "base": 0.0679811698741841,
+    "base": 0.07179499439049089,
     "bull": 0.11499999999999996
   }
 }

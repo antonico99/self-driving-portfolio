@@ -3,21 +3,21 @@
   "method": "Robust Mean-Variance",
   "revision": 0,
   "metrics": {
-    "ex_ante_vol": 0.0691700872077301,
-    "backtest_vol": 0.06331835381776374,
-    "var95_monthly": 0.023313268395182232,
-    "cvar95_monthly": 0.03412873714110232,
-    "max_drawdown": -0.1676309313961386,
-    "tracking_error": 0.05969999999999998,
-    "max_weight": 0.3212610351480279,
-    "hhi": 0.16868288820737892,
-    "enb": 2.8015483542200497,
-    "effective_n_assets": 5.928283601420192,
+    "ex_ante_vol": 0.06685496478180587,
+    "backtest_vol": 0.061116473693426314,
+    "var95_monthly": 0.022057693363175604,
+    "cvar95_monthly": 0.03292598892981767,
+    "max_drawdown": -0.1613109192202843,
+    "tracking_error": 0.05970000000000001,
+    "max_weight": 0.3716357024069668,
+    "hhi": 0.18567086467936203,
+    "enb": 2.669686926419305,
+    "effective_n_assets": 5.385874632118054,
     "top_risk_contributor": "us_value",
-    "top_risk_share": 0.1932143837796702,
-    "equity_weight": 0.33554489626904405,
-    "equity_risk_share": 0.6793092595868533,
-    "portfolio_duration": 5.825365664836323
+    "top_risk_share": 0.19086797831555627,
+    "equity_weight": 0.3218584209962217,
+    "equity_risk_share": 0.6775664829861187,
+    "portfolio_duration": 5.524859247834516
   },
   "ips": {
     "hard_ok": true,
@@ -31,7 +31,7 @@
     "soft": {
       "real_return_target": {
         "ok": true,
-        "value": 0.03710768788284567,
+        "value": 0.03609091956801738,
         "target": [
           0.03,
           0.04
@@ -39,7 +39,7 @@
       },
       "volatility_band": {
         "ok": false,
-        "value": 0.0691700872077301,
+        "value": 0.06685496478180587,
         "target": [
           0.08,
           0.12
@@ -47,17 +47,17 @@
       },
       "max_drawdown_limit": {
         "ok": true,
-        "value": -0.1676309313961386,
+        "value": -0.1613109192202843,
         "target": -0.25
       }
     },
     "compliance_score": 0.8500000000000001,
-    "tracking_error": 0.05969999999999998,
-    "ex_ante_vol": 0.0691700872077301,
-    "expected_return": 0.06210768788284567
+    "tracking_error": 0.05970000000000001,
+    "ex_ante_vol": 0.06685496478180587,
+    "expected_return": 0.061090919568017384
   },
   "flags": [
-    "soft target missed: volatility_band = 6.92% vs [0.08, 0.12]"
+    "soft target missed: volatility_band = 6.69% vs [0.08, 0.12]"
   ],
-  "commentary": "Robust Mean-Variance: vol 6.9%, max DD -16.8%, TE 6.0%, eff. N 5.9, equity risk share 68%. Flags: soft target missed: volatility_band = 6.92% vs [0.08, 0.12]"
+  "commentary": "Robust Mean-Variance: vol 6.7%, max DD -16.1%, TE 6.0%, eff. N 5.4, equity risk share 68%. Flags: soft target missed: volatility_band = 6.69% vs [0.08, 0.12]"
 }

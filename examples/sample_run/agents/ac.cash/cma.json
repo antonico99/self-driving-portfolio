@@ -30,11 +30,11 @@
       "yield_based": 0.7727272727272726,
       "historical": 0.22727272727272727
     },
-    "dispersion": "tight",
-    "rationale": "Method dispersion 1.1% (tight). Methods broadly agree: accept auto-blend.",
+    "dispersion": 0.0108,
+    "rationale": "Dispersion across the two candidate methods is about 1.1 pp (33.0% yield-based vs 2.2% historical), which is tight under the under-3 pp rule, so the auto-blend is accepted. The late-cycle regime favors valuation-based methods, and the blend already gives yield-based the dominant weight, consistent with that tilt. Yield-based reflects the current policy-rate level directly, while the historical realized return (about 2.2%) spans periods of near-zero policy rates and so is a weaker guide to the forward 3-year cash return. Signals are mixed in meaning for cash: momentum and trend are positive, but mean reversion does not fire (z about 0.98, below the |z| > 1 threshold), so they neither confirm nor hedge the estimate materially. Stagflation risk (flag true) points to a policy-rate path that may ease, which is captured by the -0.4 pp policy-path adjustment already in the yield-based method. Weights are the confidence-weighted shares (0.85 and 0.25 normalized over 1.10), matching the auto-blend construction. Final number is computed in code and must lie within the method range [2.22%, 3.30%].",
     "delta_vs_auto_blend": -6.938893903907228e-18,
     "clamped_to_method_range": false,
-    "source": "offline"
+    "source": "anthropic"
   },
   "signals": {
     "momentum_12_1": 0.020974323521883553,

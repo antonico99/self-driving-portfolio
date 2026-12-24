@@ -2,7 +2,7 @@
   "asset": "reits",
   "name": "REITs",
   "category": "real_assets",
-  "expected_return": 0.06990653972529615,
+  "expected_return": 0.06979701846570646,
   "volatility": 0.21428290053540017,
   "confidence": 0.5037878787878787,
   "horizon_years": 3,
@@ -27,11 +27,11 @@
       "rationale": "Historical ERP scaled for the late_cycle regime."
     },
     "bl_equilibrium": {
-      "estimate": 0.07638347567297302,
+      "estimate": 0.076383475672973,
       "confidence": 0.6,
       "components": {
         "rf": 0.037,
-        "implied_premium": 0.03938347567297302
+        "implied_premium": 0.039383475672973005
       },
       "rationale": "Market-implied return from cap weights (delta=2.5)."
     },
@@ -66,18 +66,18 @@
   "judge": {
     "choice": "custom_blend",
     "weights": {
-      "historical_erp": 0.09,
-      "regime_adjusted": 0.22000000000000003,
-      "bl_equilibrium": 0.12,
-      "inverse_gordon": 0.26,
-      "implied_erp": 0.22000000000000003,
-      "survey": 0.09
+      "inverse_gordon": 0.3,
+      "implied_erp": 0.15,
+      "bl_equilibrium": 0.2,
+      "regime_adjusted": 0.2,
+      "survey": 0.1,
+      "historical_erp": 0.05
     },
-    "dispersion": "moderate",
-    "rationale": "Method dispersion 6.0% (moderate). Late-cycle: tilt to valuation and regime-adjusted methods.",
-    "delta_vs_auto_blend": -0.0030338885870522386,
+    "dispersion": "moderate (max 10.5% \u2212 min 4.5% \u2248 5.9 pp)",
+    "rationale": "Dispersion is moderate at about 5.9 pp, so the auto-blend (7.3%) is not accepted by default. The regime is late_cycle with stagflation_risk=True, which the judge rules point to valuation methods and regime-adjusted estimates. CAPE is 22, which is neither above 30 nor below 14, so the rule-3 disagreement flag applies. The historical ERP (10.5%) is the most optimistic candidate and rests on long-run realized premia that do not reflect the current valuation, so it gets only a small weight of 5%. Inverse Gordon (5.7%) is the main anchor, since it builds the return from the 3.8% dividend yield, 3.5% earnings growth and a valuation drag from CAPE reverting toward 20x. Implied ERP (4.5%) is weighted at 15% as a second valuation check. BL equilibrium (7.6%) and regime-adjusted (9.1%) are weighted at 20% each: the first reflects the market-implied return and the second accounts for the late-cycle regime, and both sit above the valuation anchors, which is consistent with REIT rate sensitivity and office/data-centre dispersion being partly priced. Survey (7.0%) gets 10% as an external cross-check. Signals are positive (12-1 momentum, trend above the 10-month MA) but per the skill they only confirm or hedge the CMA and do not set it. Momentum confirms some near-term upside, while the stagflation flag and rate sensitivity argue against leaning on the historical premium. The blend is about 7.0%, a modest haircut to the auto-blend, and falls inside the method range [4.5%, 10.5%].",
+    "delta_vs_auto_blend": -0.003143409846641923,
     "clamped_to_method_range": false,
-    "source": "offline"
+    "source": "anthropic"
   },
   "signals": {
     "momentum_12_1": 0.32600156271583014,
@@ -99,7 +99,7 @@
   },
   "scenarios": {
     "bear": 0.045454545454545456,
-    "base": 0.06990653972529615,
+    "base": 0.06979701846570646,
     "bull": 0.10500000000000001
   }
 }
