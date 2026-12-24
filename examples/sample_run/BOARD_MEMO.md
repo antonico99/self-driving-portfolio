@@ -2,6 +2,8 @@
 
 **As of:** 2026-03-31 · **Prepared by:** CIO agent (agentic SAA pipeline) · **For:** Investment Committee
 
+> **Synthetic market data:** generated for demonstration, not real prices. All decisions were made by fixed rules, without a language model. Not investment advice.
+
 ## 1. Recommendation
 Adopt the allocation below, constructed with the **composite score** ensemble of 21 portfolio-construction methods.
 

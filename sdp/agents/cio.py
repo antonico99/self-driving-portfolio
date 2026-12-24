@@ -191,6 +191,18 @@ class CIOAgent(Agent):
             return None
         return json.loads(Path(runs[-1]).read_text(encoding="utf-8"))["weights"]
 
+    def _provenance(self) -> str:
+        """State what the numbers rest on, so the memo can't be mistaken for real advice when read on its own."""
+        data = self.ctx.data.source
+        market = ("**Synthetic market data:** generated for demonstration, not real prices."
+                  if data == "synthetic" else f"Market data source: {data}.")
+        log = self.ctx.run_dir / "llm_calls.jsonl"
+        sources = [json.loads(line)["source"] for line in log.read_text(encoding="utf-8").splitlines()] if log.exists() else []
+        by_model = sum(s not in ("offline", "fallback") for s in sources)
+        how = (f"A language model made {by_model} of the {len(sources)} decisions, fixed rules made the rest."
+               if by_model else "All decisions were made by fixed rules, without a language model.")
+        return f"> {market} {how} Not investment advice."
+
     def _board_memo(self, o, macro, review, I) -> str:
         ips = self.ctx.ips
         alloc_rows = "".join(f"| {x['name']} | {x['category'].replace('_', ' ')} | {x['weight']:.1%} | {x['risk_contribution']:.1%} |\n"
@@ -206,6 +218,8 @@ class CIOAgent(Agent):
         fallback_memo = f"""# Board Memo — Strategic Asset Allocation Recommendation
 
 **As of:** {macro['as_of']} · **Prepared by:** CIO agent (agentic SAA pipeline) · **For:** {ips['owner']}
+
+{self._provenance()}
 
 ## 1. Recommendation
 Adopt the allocation below, constructed with the **{o['selected_method'].replace('_', ' ')}** ensemble of {len(review['ranking'])} portfolio-construction methods.

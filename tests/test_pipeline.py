@@ -153,4 +153,6 @@ def test_failed_model_calls_are_reported(tmp_path, monkeypatch, capsys):
     ctx = workflow.make_context("t-fail", "synthetic", provider="anthropic", runs_dir=tmp_path)
     workflow.run_pipeline(ctx)
     assert "WARNING" in capsys.readouterr().out
+    memo = (ctx.run_dir / "BOARD_MEMO.md").read_text(encoding="utf-8")
+    assert "Synthetic market data" in memo and "without a language model" in memo
     assert json.loads((ctx.run_dir / "manifest.json").read_text(encoding="utf-8"))["llm_calls"]["by_source"]["fallback"] > 60

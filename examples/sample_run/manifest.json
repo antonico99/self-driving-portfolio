@@ -1,6 +1,6 @@
 {
   "run_id": "example-2026-03",
-  "started": "2026-12-24T11:43:11",
+  "started": "2026-12-24T16:30:58",
   "seed": 20260331,
   "data_source": "synthetic",
   "data_range": [
@@ -545,6 +545,6 @@
     },
     "first_error": null
   },
-  "finished": "2026-12-24T11:43:12",
-  "seconds": 1.4
+  "finished": "2026-12-24T16:31:00",
+  "seconds": 1.2
 }
