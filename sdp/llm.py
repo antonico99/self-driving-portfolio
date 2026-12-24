@@ -61,6 +61,9 @@ class LLMError(RuntimeError):
     pass
 
 
+# Shared by all clients: every agent has its own client, but a run has one log file.
+_LOG_LOCK = threading.Lock()
+
 RETRY_STATUS = {429, 500, 502, 503, 529}
 MAX_ATTEMPTS = 4
 
@@ -85,7 +88,6 @@ def _post(url: str, **kw) -> dict:
 class LLMClient:
     spec: ModelSpec
     log_path: str | None = None
-    _lock: threading.Lock = field(default_factory=threading.Lock, repr=False)
 
     # ------------------------------------------------------------------ public
     def judge(self, *, agent_id: str, system: str, prompt: str,
@@ -171,7 +173,7 @@ class LLMClient:
                "source": source, "error": err, "seconds": round(secs, 2),
                "system_chars": len(system), "prompt": prompt[:20000], "raw_response": raw,
                "parsed": _jsonable(out)}
-        with self._lock, open(self.log_path, "a", encoding="utf-8") as f:
+        with _LOG_LOCK, open(self.log_path, "a", encoding="utf-8") as f:
             f.write(json.dumps(rec, default=str) + "\n")
 
 

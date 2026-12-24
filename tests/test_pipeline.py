@@ -1,6 +1,7 @@
 """End-to-end and governance tests.  Run:  python -m pytest -q"""
 import json
 import sys
+from concurrent.futures import ThreadPoolExecutor
 from collections import Counter
 from pathlib import Path
 
@@ -156,3 +157,17 @@ def test_failed_model_calls_are_reported(tmp_path, monkeypatch, capsys):
     memo = (ctx.run_dir / "BOARD_MEMO.md").read_text(encoding="utf-8")
     assert "Synthetic market data" in memo and "without a language model" in memo
     assert json.loads((ctx.run_dir / "manifest.json").read_text(encoding="utf-8"))["llm_calls"]["by_source"]["fallback"] > 60
+
+
+def test_parallel_agents_do_not_corrupt_the_log(tmp_path):
+    """Each agent has its own client but all write to one file. On Windows, lines were once mixed up."""
+    log = tmp_path / "log.jsonl"
+
+    def write(i):
+        client = LLMClient(ModelSpec(), log_path=str(log))
+        for _ in range(20):
+            client._log(f"agent-{i}", "s", "x" * 15000, "raw", {}, "offline", None, 0.0)
+    with ThreadPoolExecutor(8) as pool:
+        list(pool.map(write, range(8)))
+    lines = log.read_text(encoding="utf-8").splitlines()
+    assert len(lines) == 160 and all(json.loads(line)["source"] == "offline" for line in lines)
