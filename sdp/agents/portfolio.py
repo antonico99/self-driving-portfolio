@@ -130,6 +130,14 @@ class PCAgent(Agent):
         return json.loads((self.out_dir / "proposal_r0.json").read_text(encoding="utf-8"))
 
 
+MIN_ACTIVE_SHARE = 0.02  # half the sum of the weight differences to any registered method
+
+
+def registered_functions(reg: dict) -> list:
+    ids = [k for k in [*reg.get("active", []), *reg.get("researcher_added", [])] if k not in reg.get("decommissioned", [])]
+    return [M.FIXED[k][3] if k in M.FIXED else M.RESEARCH_LIBRARY[k][2] for k in ids]
+
+
 class PCResearcherAgent(PCAgent):
     """20th PC agent: proposes a method not spanned by the current registry."""
     description_file = "pc_researcher.md"
@@ -142,6 +150,11 @@ class PCResearcherAgent(PCAgent):
         avail = {k: v for k, v in M.RESEARCH_LIBRARY.items()
                  if k not in reg.get("active", []) and k not in reg.get("researcher_added", [])
                  and k not in reg.get("decommissioned", [])}
+        # A new objective can still end in an existing portfolio: without a binding Sharpe floor, maximum entropy is
+        # equal weight. Such a candidate would only double an opinion in the vote.
+        present = [fn(I, {}) for fn in registered_functions(reg)]
+        distinct = {k: v for k, v in avail.items() if all(np.abs(v[2](I, {}) - w).sum() / 2 > MIN_ACTIVE_SHARE for w in present)}
+        avail = distinct or avail
         lib = {k: {"name": v[0], "reference": v[1], "objective": v[3]} for k, v in avail.items()}
 
         def fallback():

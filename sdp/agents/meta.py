@@ -137,10 +137,11 @@ class MetaAgent(Agent):
             if m not in mult:
                 continue
             new = float(np.clip(float(new), 0.3, 2.0))
-            rel = abs(new - mult[m]) / max(mult[m], 1e-9)
+            base = approved_value(m, mult[m])
+            rel = abs(new - base) / max(base, 1e-9)
             changes.append(self._propose("config/method_params.yaml", "param",
                                          {"path": ["cma", "method_confidence_multiplier", m], "old": mult[m], "new": new},
-                                         evidence={"method_mae": by_method[m], "median_mae": med},
+                                         evidence={"method_mae": by_method[m], "median_mae": med, "last_approved_value": base},
                                          reasoning=j.get("reasoning", ""), material=rel > thr))
         amend = (j.get("skill_amendment") or "").strip()
         if amend:
@@ -174,6 +175,25 @@ class MetaAgent(Agent):
         with open(META_DIR / "changelog.jsonl", "a", encoding="utf-8") as f:
             f.write(json.dumps(to_jsonable(rec)) + "\n")
         return rec
+
+
+def approved_value(parameter: str, current: float) -> float:
+    """
+    The value a person last approved, or the one before the meta agent's first change.
+
+    Materiality is measured from here. Measured from the current value, repeated 9% steps would never need approval.
+    """
+    log = META_DIR / "changelog.jsonl"
+    base = None
+    for line in log.read_text(encoding="utf-8").splitlines() if log.exists() else []:
+        rec = json.loads(line)
+        if rec["kind"] != "param" or rec["spec"]["path"][-1] != parameter:
+            continue
+        if rec["status"] == "approved":
+            base = rec["spec"]["new"]
+        elif rec["status"] == "applied" and base is None:
+            base = rec["spec"]["old"]
+    return float(current if base is None else base)
 
 
 def _apply(text: str, kind: str, spec: dict) -> str:

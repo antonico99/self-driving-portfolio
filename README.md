@@ -29,7 +29,7 @@ python -m pytest -q
 
 A run with a real model makes over 100 calls and sends roughly 350,000 input tokens, so check the price of the model in `config/models.yaml` first.
 
-Output lands in `runs/<run-id>/`. Start with `BOARD_MEMO.md`. `examples/sample_run/` holds a complete run with Claude Haiku 5.5 (about 4 minutes).
+Output lands in `runs/<run-id>/`. Start with `BOARD_MEMO.md`. `examples/sample_run/` holds a complete run with Claude Haiku 5.5 (about 4 minutes), made before the fixes of 28 December 2026 described in its [review](examples/sample_run/REVIEW.md).
 
 ## Architecture
 
@@ -69,13 +69,13 @@ The LLM handles judgment, interpretation and narrative. Every LLM decision has a
 | AC agents: six CMA methods, auto-blend, CMA judge clamped to the method range | `sdp/agents/asset_class.py`, skills `cma-methods`, `cma-judge` (Exhibit A.2) |
 | Covariance agent | Ledoit–Wolf + EWMA, rescaled to the AC agents' forward vols (`covariance.py`) |
 | 19 PC methods (Exhibit 3) | `sdp/pc_methods.py`: equal/cap/inverse-vol/inverse-variance/vol-target, max Sharpe, BL, robust MV, resampled, Sortino, GMV, ERC, HRP, max-diversification, min-correlation, CVaR (LP), max-DD-constrained, tail-risk parity, TPA two-factor |
-| PC researcher | Picks an objective the registry doesn't span from `RESEARCH_LIBRARY` (max entropy, diversified risk parity, min tail dependence, fractional Kelly). A human promotes it with `run.py promote` |
+| PC researcher | Picks an objective the registry doesn't span from `RESEARCH_LIBRARY` (max entropy, diversified risk parity, min tail dependence, fractional Kelly). Methods whose portfolio repeats a registered one are left out. A human promotes it with `run.py promote` |
 | Adversarial diversifier | Maximizes (w−c)ᵀΣ(w−c) subject to Sharpe ≥ 75% of max Sharpe. Never repaired to the IPS; flagged instead |
 | CRO agent | Neutral risk report and IPS check per candidate and per revision. Does not vote |
 | Strategy review (Exhibit 4) | Seeded intra- plus inter-category reviews (42), simultaneous release, top-5 (5…1) plus bottom flag (−2), regime-weighted blend with metrics, ≥3 families in the top five, top five revise, dissent reports |
 | CIO (Exhibit 5) | 7 ensembles plus the best single method, the same diagnostics, the six-dimension rubric (25/15/15/20/15/10), non-negotiable hard IPS, board memo with committee checkboxes |
 | Hard vs soft IPS (§4.1) | `analytics.ips_check` / `repair_to_ips`. The CIO output contract rejects `hard_ok = false` |
-| Meta agent (§6.2) | `sdp/agents/meta.py`: regime accuracy, rank IC, hit rates, per-method MAE → confidence-multiplier edits under a materiality threshold. Larger edits wait in `runs/_meta/pending/` (`run.py approve <id>`). The IPS is never writable |
+| Meta agent (§6.2) | `sdp/agents/meta.py`: regime accuracy, rank IC, hit rates, per-method MAE → confidence-multiplier edits under a materiality threshold, counted from the last value a person approved, so small steps cannot add up unnoticed. Larger edits wait in `runs/_meta/pending/` (`run.py approve <id>`). The IPS is never writable |
 | Monoculture mitigation (§5.2) | `config/models.yaml`: a different provider or model per agent or per PC family |
 | Audit trail (§5.3) | `manifest.json` (seed, params, models, data range), every agent's JSON and markdown, every prompt and response in `llm_calls.jsonl` |
 

@@ -1,6 +1,7 @@
 # Tunable parameters. This is one of the files in the meta agent's DECLARED write set.
-# Changes below the IPS materiality threshold are applied automatically and logged;
-# larger changes are written to runs/_pending_changes/ for human approval.
+# Changes below the IPS materiality threshold are applied automatically and logged; larger changes are
+# written to runs/_meta/pending/ for human approval. The threshold counts all changes since a person last
+# approved the parameter, so several small steps cannot add up to a large one.
 
 cma:
   # confidence multipliers per CMA method (meta agent down-weights methods that mis-forecast)

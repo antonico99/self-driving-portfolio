@@ -187,3 +187,32 @@ def test_cio_is_told_how_candidates_rank(offline_run):
     ens = {k: v for k, v in s["cio"]["ensembles"].items() if v["eligible"]}
     first = [k for k, v in ens.items() if v["rank_among_eligible"]["shallowest_drawdown"].startswith("1 of")]
     assert first and ens[first[0]]["max_drawdown"] == max(v["max_drawdown"] for v in ens.values())
+
+
+def test_every_candidate_portfolio_is_different(offline_run):
+    """Two identical methods would count one opinion twice in the vote."""
+    ctx, _ = offline_run
+    files = sorted((ctx.run_dir / "agents").glob("pc.*/proposal_r0.json"))
+    weights = {f.parent.name: json.loads(f.read_text(encoding="utf-8"))["weights"] for f in files}
+    names = list(weights)
+    for i, a in enumerate(names):
+        for b in names[i + 1:]:
+            assert max(abs(weights[a][k] - weights[b][k]) for k in weights[a]) > 1e-3, (a, b)
+
+
+def test_small_steps_add_up_to_a_material_change(tmp_path, monkeypatch):
+    monkeypatch.setattr(meta, "META_DIR", tmp_path)
+
+    def log(status, old, new):
+        rec = {"kind": "param", "status": status, "spec": {"path": ["cma", "method_confidence_multiplier", "survey"], "old": old, "new": new}}
+        with open(tmp_path / "changelog.jsonl", "a", encoding="utf-8") as f:
+            f.write(json.dumps(rec) + "\n")
+
+    assert meta.approved_value("survey", 1.0) == 1.0
+    log("applied", 1.0, 1.08)
+    log("applied", 1.08, 1.09)
+    log("pending_approval", 1.09, 1.2)
+    assert meta.approved_value("survey", 1.09) == 1.0  # so 1.17 is a 17% change, not 7%
+    log("approved", 1.09, 1.2)
+    assert meta.approved_value("survey", 1.2) == 1.2
+    assert meta.approved_value("carry_model", 0.9) == 0.9

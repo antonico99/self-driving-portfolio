@@ -55,8 +55,11 @@ class CovarianceAgent(Agent):
         out = {"assets": assets, "covariance": cov, "correlation": corr, "volatility": np.sqrt(np.diag(cov)),
                "method": {"ledoit_wolf_shrinkage": delta, "ewma_halflife_months": hl, "ewma_blend": P["ewma_blend"],
                           "vol_source": "AC agent forward volatilities (regime-scaled)", "regime": macro["regime"]},
-               "condition_number": float(np.linalg.cond(cov))}
+               "condition_number": float(np.linalg.cond(cov)),
+               # The covariance figure is large just because cash barely moves. This one shows how alike the assets are.
+               "correlation_condition_number": float(np.linalg.cond(corr))}
         md = (f"# Covariance estimate\n\nLedoit–Wolf shrinkage δ={delta:.3f}; EWMA half-life {hl}m blended at "
               f"{P['ewma_blend']:.0%}; diagonals rescaled to AC-agent forward vols; regime {macro['regime']}.\n"
-              f"Condition number {out['condition_number']:.1f}.\n")
+              f"Condition number {out['condition_number']:.1f} (covariance), "
+              f"{out['correlation_condition_number']:.1f} (correlation).\n")
         return self.emit(out, md, name="covariance")

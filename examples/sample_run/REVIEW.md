@@ -19,12 +19,13 @@ A model wrote the reasoning in this memo, so its text was checked against the nu
 
 - **Section 2 contradicts itself.** It says the portfolio is "close to the consensus", then that it is the furthest from it among the eligible candidates. The second statement is true, but the distances are all small (0.7% tracking error at most). It does not follow that this candidate "carries more method disagreement".
 - **"Method-weight entropy is 1.00" says nothing here.** The trimmed mean works on each asset, not on each method, so it has no method weights. The code assigns it 1.0 by definition. The "n/a" for the largest method weights has the same cause.
+- **Two of the 21 candidates were the same portfolio.** "Volatility Targeting" never reached its target, so it was never scaled and repeated "Inverse Volatility". That opinion counted twice in the vote. Found on 28 December 2026 and fixed: the method now scales the market portfolio, and a test compares all candidates. This run was not repeated.
 
 ## What an earlier run got wrong
 
 The first run with this model called a spread of 320bp "32 basis points" and a drawdown "the shallowest" that ranked third. The code now gives the model units and rankings, and no longer lets it rewrite the finished memo.
 
-## Compared with the rule-based offline mode
+## Compared with the rule-based offline mode, same version of the code
 
 | | This run | Offline |
 |---|---|---|

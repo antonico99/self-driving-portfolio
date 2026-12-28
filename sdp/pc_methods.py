@@ -93,10 +93,13 @@ def inverse_variance(I, p):
 
 
 def vol_targeting(I, p):
-    """Moreira–Muir style: inverse-vol risky sleeve scaled to the target vol; residual in cash."""
+    """Moreira–Muir style: the risky market portfolio scaled down to the target vol; residual in cash.
+
+    The sleeve was once inverse-vol. That stayed below the target, was never scaled, and so repeated `inverse_vol` exactly.
+    """
     risky = [i for i, a in enumerate(I.assets) if a != "cash"]
     w = np.zeros(I.n)
-    w[risky] = normalize(1 / np.sqrt(np.diag(I.cov)[risky]))
+    w[risky] = normalize(I.mkt[risky])
     tgt = p.get("vol_target", I.params["vol_target"])
     scale = min(1.0, tgt / np.sqrt(w @ I.cov @ w))
     w *= scale
